@@ -1,0 +1,3585 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#f5f5f7" id="metaThemeColor" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="Planejamento Financeiro" />
+  <title>Planejamento Financeiro</title>
+  <link id="faviconLink" rel="icon" type="image/svg+xml" href="" />
+  <link id="appleTouchIcon" rel="apple-touch-icon" href="" />
+  <link id="manifestLink" rel="manifest" href="" />
+  <style>
+    :root {
+      --bg: #f5f5f7;
+      --surface: #ffffff;
+      --surface-alt: #f8f9fb;
+      --border: #e5e7eb;
+      --border-strong: #d1d5db;
+      --text: #111827;
+      --text-secondary: #4b5563;
+      --text-muted: #6b7280;
+      --gold: #c9a227;
+      --gold-accent: #d4af37;
+      --gold-soft: rgba(201, 162, 39, 0.14);
+      --gold-border: rgba(201, 162, 39, 0.45);
+      --green: #10b981;
+      --green-soft: rgba(16, 185, 129, 0.13);
+      --red: #ef4444;
+      --red-soft: rgba(239, 68, 68, 0.12);
+      --blue: #3b82f6;
+      --blue-soft: rgba(59, 130, 246, 0.12);
+      --shadow-sm: 0 2px 8px rgba(15, 23, 42, 0.05);
+      --shadow-md: 0 12px 32px rgba(15, 23, 42, 0.16);
+      --radius: 16px;
+      --radius-sm: 10px;
+      --header-bg: rgba(255, 255, 255, 0.92);
+      --nav-bg: rgba(255, 255, 255, 0.96);
+    }
+
+    html[data-theme="dark"] {
+      --bg: #0f1115;
+      --surface: #181b22;
+      --surface-alt: #1f242e;
+      --border: #2a303c;
+      --border-strong: #3a4252;
+      --text: #f3f4f6;
+      --text-secondary: #cbd5e1;
+      --text-muted: #94a3b8;
+      --gold: #d4af37;
+      --gold-accent: #e5c158;
+      --gold-soft: rgba(212, 175, 55, 0.16);
+      --gold-border: rgba(212, 175, 55, 0.48);
+      --green: #10b981;
+      --green-soft: rgba(16, 185, 129, 0.16);
+      --red: #ef4444;
+      --red-soft: rgba(239, 68, 68, 0.16);
+      --blue: #60a5fa;
+      --blue-soft: rgba(96, 165, 250, 0.16);
+      --shadow-sm: 0 2px 10px rgba(0, 0, 0, 0.3);
+      --shadow-md: 0 16px 40px rgba(0, 0, 0, 0.55);
+      --header-bg: rgba(24, 27, 34, 0.92);
+      --nav-bg: rgba(24, 27, 34, 0.96);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+      font-size: 14px;
+      line-height: 1.45;
+      min-height: 100%;
+      overflow-x: hidden;
+    }
+
+    .app-shell {
+      max-width: 480px;
+      margin: 0 auto;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* CABEÇALHO FIXO COMPACTO */
+    .app-header {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: var(--header-bg);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      padding: calc(10px + env(safe-area-inset-top, 0px)) 14px 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .header-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .logo-avatar {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      border: 2px solid var(--gold-accent);
+      background: #fdfaf2;
+      overflow: hidden;
+      flex-shrink: 0;
+      box-shadow: 0 2px 8px rgba(201, 162, 39, 0.25);
+      pointer-events: none;
+      user-select: none;
+    }
+
+    .logo-avatar img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .app-title {
+      font-size: 16px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      margin: 0;
+    }
+
+    .icon-btn {
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--text);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+
+    .icon-btn:hover { border-color: var(--gold-border); }
+    .icon-btn:disabled { opacity: 0.35; cursor: not-allowed; }
+
+    /* CONTEÚDO PRINCIPAL E BARRA DE MÊS */
+    .app-main {
+      padding: 16px 14px 96px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .month-bar {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 6px 8px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .month-nav-btn {
+      width: 38px;
+      height: 38px;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--text);
+      border-radius: 12px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+      font-weight: 700;
+    }
+
+    .month-nav-btn:hover { border-color: var(--gold-border); }
+
+    .month-center-btn {
+      flex: 1;
+      height: 38px;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--text);
+      border-radius: 12px;
+      font-size: 15px;
+      font-weight: 700;
+      font-family: inherit;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .month-center-btn:hover {
+      background: var(--surface-alt);
+      border-color: var(--gold-border);
+    }
+
+    .month-center-chevron {
+      color: var(--gold);
+      font-size: 12px;
+    }
+
+    .view-section {
+      display: none;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .view-section.active { display: flex; }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+      flex-wrap: wrap;
+    }
+
+    .card-title {
+      font-size: 15px;
+      font-weight: 700;
+      margin: 0;
+      color: var(--text);
+    }
+
+    .card-subtitle {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin: 2px 0 0;
+    }
+
+    /* CONTROLES, BOTÕES, INPUTS E PICKLIST TRIGGER */
+    .segmented {
+      display: inline-flex;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 3px;
+      gap: 3px;
+    }
+
+    .segmented.full { display: flex; width: 100%; }
+
+    .seg-btn {
+      flex: 1;
+      border: none;
+      background: transparent;
+      color: var(--text-secondary);
+      font-size: 12.5px;
+      font-weight: 600;
+      padding: 7px 10px;
+      border-radius: 9px;
+      cursor: pointer;
+      white-space: nowrap;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      font-family: inherit;
+    }
+
+    .seg-btn.active {
+      background: var(--surface);
+      color: var(--text);
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.1);
+    }
+
+    .btn {
+      border: none;
+      border-radius: 12px;
+      padding: 10px 14px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      font-family: inherit;
+      transition: transform 0.1s ease, opacity 0.15s ease;
+    }
+
+    .btn:active { transform: scale(0.98); }
+    .btn-sm { padding: 7px 11px; font-size: 12px; border-radius: 10px; }
+    .btn-primary { background: var(--gold); color: #ffffff; }
+    .btn-secondary { background: var(--surface-alt); color: var(--text); border: 1px solid var(--border); }
+    .btn-danger { background: var(--red); color: #ffffff; }
+    .btn-outline-danger { background: transparent; color: var(--red); border: 1px solid var(--red-soft); }
+
+    .input {
+      width: 100%;
+      background: var(--surface-alt);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 9px 10px;
+      font-size: 13.5px;
+      font-family: inherit;
+      outline: none;
+    }
+
+    .input:focus { border-color: var(--gold); }
+    .input-num { text-align: right; font-variant-numeric: tabular-nums; }
+
+    .picklist-trigger {
+      width: 100%;
+      background: var(--surface-alt);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 9px 11px;
+      font-size: 13.5px;
+      font-family: inherit;
+      font-weight: 500;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      text-align: left;
+    }
+
+    .picklist-trigger:hover { border-color: var(--gold-border); }
+    .picklist-trigger.compact {
+      padding: 5px 9px;
+      font-size: 12px;
+      border-radius: 8px;
+      width: auto;
+      min-width: 124px;
+    }
+
+    .picklist-trigger-text {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .picklist-trigger-arrow {
+      color: var(--gold);
+      font-size: 11px;
+      flex-shrink: 0;
+    }
+
+    .field-group { display: flex; flex-direction: column; gap: 5px; }
+    .field-label {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-secondary);
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+    .muted-note { font-size: 12px; color: var(--text-muted); }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    .badge-gold { background: var(--gold-soft); color: var(--gold); }
+    .badge-green { background: var(--green-soft); color: var(--green); }
+    .badge-red { background: var(--red-soft); color: var(--red); }
+    .badge-blue { background: var(--blue-soft); color: var(--blue); }
+    .badge-muted { background: var(--surface-alt); color: var(--text-muted); border: 1px solid var(--border); }
+
+    .del-btn {
+      width: 32px;
+      height: 32px;
+      border-radius: 10px;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--text-muted);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    .del-btn:hover { background: var(--red-soft); color: var(--red); }
+
+    /* KPIs 2x2 */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+
+    .kpi-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      min-width: 0;
+    }
+
+    .kpi-label { font-size: 12px; font-weight: 600; color: var(--text-muted); }
+    .kpi-value {
+      font-size: 17px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      font-variant-numeric: tabular-nums;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    .kpi-sub { font-size: 11.5px; color: var(--text-muted); line-height: 1.3; }
+    .val-green { color: var(--green); }
+    .val-red { color: var(--red); }
+    .val-gold { color: var(--gold); }
+
+    /* DIVISÃO DO CONSUMO E CONSUMO PESSOAL */
+    .division-controls {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-bottom: 14px;
+      padding: 12px;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+    }
+
+    .div-inputs-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .div-quick-row { display: flex; gap: 8px; flex-wrap: wrap; }
+    .range-slider { width: 100%; accent-color: var(--gold); cursor: pointer; }
+
+    .status-bar {
+      padding: 10px 12px;
+      border-radius: 10px;
+      font-size: 12.5px;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .status-ok { background: var(--green-soft); color: var(--green); }
+    .status-warn { background: var(--gold-soft); color: var(--gold); }
+    .status-err { background: var(--red-soft); color: var(--red); }
+
+    .person-cards { display: flex; flex-direction: column; gap: 12px; }
+    .person-card {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+    }
+
+    .person-top {
+      padding: 14px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .person-name { font-size: 15px; font-weight: 700; }
+    .person-meta { font-size: 12px; color: var(--text-muted); margin-top: 3px; }
+    .person-free-wrap { text-align: right; flex-shrink: 0; }
+    .person-free-label { font-size: 11px; color: var(--text-muted); font-weight: 600; text-transform: uppercase; }
+    .person-free-val { font-size: 17px; font-weight: 800; font-variant-numeric: tabular-nums; }
+
+    .accordion-toggle {
+      width: 100%;
+      border: none;
+      border-top: 1px solid var(--border);
+      background: transparent;
+      color: var(--text-secondary);
+      padding: 10px 16px;
+      font-size: 12.5px;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      cursor: pointer;
+      font-family: inherit;
+    }
+
+    .accordion-arrow { transition: transform 0.2s ease; display: inline-block; }
+    .accordion-toggle[aria-expanded="true"] .accordion-arrow { transform: rotate(180deg); }
+
+    .accordion-body {
+      padding: 12px 16px 14px;
+      border-top: 1px solid var(--border);
+      background: var(--surface);
+      display: none;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .accordion-body.open { display: flex; }
+
+    /* ORÇAMENTO POR CATEGORIA */
+    .cat-budget-list { display: flex; flex-direction: column; gap: 12px; }
+    .cat-budget-row { display: flex; flex-direction: column; gap: 5px; }
+    .cat-budget-row.remainder-row { padding-top: 10px; border-top: 1px dashed var(--border-strong); }
+    .cat-budget-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 13px; }
+    .cat-budget-name { font-weight: 600; display: flex; align-items: center; gap: 6px; min-width: 0; }
+    .cat-budget-vals { display: flex; align-items: center; gap: 8px; flex-shrink: 0; font-variant-numeric: tabular-nums; }
+    .cat-budget-pct { font-size: 11.5px; color: var(--text-muted); }
+    .cat-budget-amt { font-weight: 700; }
+
+    .progress-track {
+      height: 7px;
+      border-radius: 999px;
+      background: var(--surface-alt);
+      overflow: hidden;
+      border: 1px solid var(--border);
+    }
+    .progress-fill { height: 100%; border-radius: 999px; background: var(--gold); transition: width 0.2s ease; }
+    .progress-fill.green { background: var(--green); }
+    .progress-fill.red { background: var(--red); }
+
+    .toggle-inline {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      color: var(--text-secondary);
+      cursor: pointer;
+      user-select: none;
+    }
+    .toggle-inline input { accent-color: var(--gold); width: 15px; height: 15px; cursor: pointer; }
+
+    /* REGISTROS */
+    .record-row {
+      display: grid;
+      grid-template-columns: 1fr 96px 32px;
+      gap: 8px;
+      align-items: center;
+      margin-bottom: 10px;
+    }
+    .record-row:last-child { margin-bottom: 0; }
+
+    .expense-toolbar {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 14px;
+      flex-wrap: wrap;
+    }
+    .expense-toolbar .picklist-trigger { flex: 1; min-width: 140px; }
+
+    .sort-btn {
+      height: 38px;
+      padding: 0 11px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--text-secondary);
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-family: inherit;
+    }
+    .sort-btn.active {
+      border-color: var(--gold);
+      background: var(--gold-soft);
+      color: var(--gold);
+    }
+
+    .expense-group {
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      margin-bottom: 12px;
+      background: var(--surface-alt);
+    }
+    .expense-group:last-child { margin-bottom: 0; }
+
+    .expense-group-header {
+      padding: 10px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      border-bottom: 1px solid var(--border);
+    }
+    .expense-group-title { font-size: 13px; font-weight: 700; display: flex; align-items: center; gap: 6px; }
+    .expense-group-body {
+      padding: 12px;
+      background: var(--surface);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .expense-item-row {
+      display: grid;
+      grid-template-columns: 1fr 94px 32px;
+      gap: 8px;
+      align-items: center;
+    }
+    .expense-cat-mini {
+      grid-column: 1 / -1;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: -2px;
+      margin-bottom: 4px;
+    }
+
+    /* PARCELAMENTOS */
+    .parc-summary-bar {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    .parc-summary-item {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+    .parc-summary-item span { font-size: 11px; color: var(--text-muted); font-weight: 600; }
+    .parc-summary-item strong { font-size: 13px; font-weight: 800; font-variant-numeric: tabular-nums; }
+
+    .parc-list { display: flex; flex-direction: column; gap: 12px; }
+    .parc-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px 16px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .parc-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; }
+    .parc-title { font-size: 14.5px; font-weight: 700; margin: 0 0 5px; }
+    .parc-badges { display: flex; flex-wrap: wrap; gap: 6px; }
+    .parc-val { font-size: 15px; font-weight: 800; font-variant-numeric: tabular-nums; text-align: right; white-space: nowrap; }
+    .parc-meta-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      padding: 10px;
+      background: var(--surface-alt);
+      border-radius: 10px;
+      font-size: 11.5px;
+    }
+    .parc-meta-item span { display: block; color: var(--text-muted); margin-bottom: 2px; }
+    .parc-meta-item strong { font-size: 12px; font-variant-numeric: tabular-nums; }
+    .parc-actions { display: flex; justify-content: flex-end; gap: 8px; }
+
+    /* GRÁFICOS SVG */
+    .chart-wrap { width: 100%; overflow-x: auto; }
+    .chart-svg { width: 100%; height: auto; display: block; }
+    .chart-legend {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      margin-top: 10px;
+      font-size: 12px;
+      color: var(--text-secondary);
+      flex-wrap: wrap;
+    }
+    .legend-dot { width: 10px; height: 10px; border-radius: 3px; display: inline-block; margin-right: 5px; }
+
+    /* BARRA INFERIOR */
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      z-index: 30;
+      background: var(--nav-bg);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-top: 1px solid var(--border);
+      padding: 8px 12px calc(8px + env(safe-area-inset-bottom, 0px));
+    }
+    .bottom-nav-inner {
+      max-width: 480px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+    .nav-btn {
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      padding: 6px 4px;
+      border-radius: 12px;
+      font-size: 11.5px;
+      font-weight: 600;
+      cursor: pointer;
+      font-family: inherit;
+    }
+    .nav-btn.active { color: var(--gold); background: var(--gold-soft); }
+
+    /* MODAIS E PICKLISTS */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      background: rgba(0, 0, 0, 0.56);
+      backdrop-filter: blur(4px);
+      -webkit-backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-backdrop.sheet-backdrop { z-index: 65; align-items: flex-end; padding: 0; }
+    @media (min-width: 520px) {
+      .modal-backdrop.sheet-backdrop { align-items: center; padding: 16px; }
+    }
+
+    .modal-panel {
+      width: 100%;
+      max-width: 460px;
+      max-height: 88vh;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      box-shadow: var(--shadow-md);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .sheet-panel {
+      width: 100%;
+      max-width: 460px;
+      max-height: 78vh;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 22px 22px 0 0;
+      box-shadow: var(--shadow-md);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      padding-bottom: env(safe-area-inset-bottom, 0px);
+    }
+    @media (min-width: 520px) {
+      .sheet-panel { border-radius: 20px; padding-bottom: 0; }
+    }
+
+    .sheet-handle {
+      width: 38px;
+      height: 4px;
+      border-radius: 999px;
+      background: var(--border-strong);
+      margin: 10px auto 2px;
+    }
+
+    .modal-header {
+      padding: 14px 16px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .modal-title { font-size: 16px; font-weight: 700; margin: 0; }
+    .modal-body {
+      padding: 16px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+    .modal-footer {
+      padding: 12px 16px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
+    }
+
+    .picklist-options {
+      padding: 10px 12px 16px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .picklist-option {
+      width: 100%;
+      border: 1px solid transparent;
+      background: var(--surface-alt);
+      color: var(--text);
+      border-radius: 12px;
+      padding: 12px 14px;
+      font-size: 14px;
+      font-weight: 600;
+      font-family: inherit;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      text-align: left;
+    }
+    .picklist-option:hover { border-color: var(--gold-border); }
+    .picklist-option.selected { background: var(--gold-soft); border-color: var(--gold); color: var(--gold); }
+    .picklist-check { font-size: 15px; font-weight: 800; color: var(--gold); }
+
+    .ym-year-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 16px 8px;
+      gap: 10px;
+    }
+    .ym-year-label { font-size: 17px; font-weight: 800; color: var(--text); }
+    .ym-months-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      padding: 8px 16px 18px;
+    }
+    .ym-month-btn {
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--text);
+      border-radius: 12px;
+      padding: 12px 8px;
+      font-size: 13.5px;
+      font-weight: 600;
+      font-family: inherit;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+    }
+    .ym-month-btn:hover { border-color: var(--gold-border); }
+    .ym-month-btn.selected { background: var(--gold-soft); border-color: var(--gold); color: var(--gold); }
+    .ym-saved-dot { width: 5px; height: 5px; border-radius: 50%; background: var(--green); }
+
+    /* DEFINIÇÕES */
+    .settings-section {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--border);
+    }
+    .settings-section:last-child { padding-bottom: 0; border-bottom: none; }
+
+    .backup-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .backup-grid .btn-full-span { grid-column: 1 / -1; }
+
+    .icon-box {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .icon-preview-row { display: flex; align-items: center; gap: 12px; }
+    .icon-preview-img {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      border: 2px solid var(--gold-accent);
+      background: #fdfaf2;
+      object-fit: cover;
+      flex-shrink: 0;
+    }
+
+    .cat-manage-row { display: flex; align-items: center; gap: 6px; }
+    .cat-manage-row .input { flex: 1; padding: 7px 10px; font-size: 13px; }
+    .month-manage-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 9px 12px;
+      border-radius: 12px;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 24px 16px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+    }
+    .empty-state-actions { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; width: 100%; }
+    .form-grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+
+    .toast {
+      position: fixed;
+      bottom: 84px;
+      left: 50%;
+      transform: translateX(-50%) translateY(16px);
+      z-index: 80;
+      background: var(--text);
+      color: var(--surface);
+      padding: 10px 16px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      box-shadow: var(--shadow-md);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+      max-width: 90vw;
+      text-align: center;
+    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- CABEÇALHO FIXO COMPACTO -->
+    <header class="app-header">
+      <div class="header-left">
+        <div class="logo-avatar" aria-hidden="true">
+          <img id="headerLogoImg" alt="Ícone do casal" />
+        </div>
+        <h1 class="app-title">Planejamento Financeiro</h1>
+      </div>
+      <button id="btnOpenSettings" type="button" class="icon-btn" aria-label="Definições" title="Definições">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="3"></circle>
+          <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+        </svg>
+      </button>
+    </header>
+
+    <!-- CONTEÚDO PRINCIPAL -->
+    <main class="app-main">
+      <!-- CONTROLE DE MÊS LOGO ABAIXO DO CABEÇALHO -->
+      <div class="month-bar" role="region" aria-label="Seleção de mês">
+        <button id="btnPrevMonth" type="button" class="month-nav-btn" aria-label="Mês anterior">‹</button>
+        <button id="btnOpenMonthPicker" type="button" class="month-center-btn" aria-label="Escolher mês e ano">
+          <span id="currentMonthLabel">Dez 2026</span>
+          <span class="month-center-chevron">▾</span>
+        </button>
+        <button id="btnNextMonth" type="button" class="month-nav-btn" aria-label="Próximo mês">›</button>
+      </div>
+
+      <section id="tabIndicadores" class="view-section active"></section>
+      <section id="tabRegistros" class="view-section"></section>
+      <section id="tabParcelamentos" class="view-section"></section>
+    </main>
+
+    <!-- NAVEGAÇÃO INFERIOR FIXA -->
+    <nav class="bottom-nav" aria-label="Navegação principal">
+      <div class="bottom-nav-inner">
+        <button type="button" class="nav-btn active" data-tab="indicadores">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="18" y1="20" x2="18" y2="10"></line>
+            <line x1="12" y1="20" x2="12" y2="4"></line>
+            <line x1="6" y1="20" x2="6" y2="14"></line>
+          </svg>
+          <span>Indicadores</span>
+        </button>
+        <button type="button" class="nav-btn" data-tab="registros">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+            <polyline points="14 2 14 8 20 8"></polyline>
+            <line x1="16" y1="13" x2="8" y2="13"></line>
+            <line x1="16" y1="17" x2="8" y2="17"></line>
+          </svg>
+          <span>Registros</span>
+        </button>
+        <button type="button" class="nav-btn" data-tab="parcelamentos">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="1" y="4" width="22" height="16" rx="2" ry="2"></rect>
+            <line x1="1" y1="10" x2="23" y2="10"></line>
+          </svg>
+          <span>Parcelamentos</span>
+        </button>
+      </div>
+    </nav>
+  </div>
+
+  <!-- MODAL DE DEFINIÇÕES -->
+  <div id="settingsModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-label="Definições">
+    <div class="modal-panel">
+      <div class="modal-header">
+        <h2 class="modal-title">Definições</h2>
+        <button type="button" class="icon-btn" data-close-modal="settingsModal" aria-label="Fechar">×</button>
+      </div>
+      <div class="modal-body">
+        <!-- 1. Tema -->
+        <div class="settings-section">
+          <span class="field-label">Tema</span>
+          <div class="segmented full">
+            <button type="button" class="seg-btn" id="btnThemeLight" data-action="set-theme" data-val="light">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="12" cy="12" r="5"></circle>
+                <line x1="12" y1="1" x2="12" y2="3"></line>
+                <line x1="12" y1="21" x2="12" y2="23"></line>
+                <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+                <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+                <line x1="1" y1="12" x2="3" y2="12"></line>
+                <line x1="21" y1="12" x2="23" y2="12"></line>
+                <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+                <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+              </svg>
+              <span>Claro</span>
+            </button>
+            <button type="button" class="seg-btn" id="btnThemeDark" data-action="set-theme" data-val="dark">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+              </svg>
+              <span>Escuro</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- 2. Nomes do casal -->
+        <div class="settings-section">
+          <span class="field-label">Nomes do casal</span>
+          <div class="form-grid-2">
+            <div class="field-group">
+              <label class="muted-note" for="inputPerson1Name">Pessoa 1</label>
+              <input id="inputPerson1Name" type="text" class="input" placeholder="Pessoa 1" />
+            </div>
+            <div class="field-group">
+              <label class="muted-note" for="inputPerson2Name">Pessoa 2</label>
+              <input id="inputPerson2Name" type="text" class="input" placeholder="Pessoa 2" />
+            </div>
+          </div>
+        </div>
+
+        <!-- 3. Definir ícone -->
+        <div class="settings-section">
+          <span class="field-label">Definir ícone</span>
+          <input id="inputCustomLogoFile" type="file" accept="image/*" style="display:none;" />
+          <div id="iconSettingsBox" class="icon-box"></div>
+        </div>
+
+        <!-- 4. Categoria do restante do orçamento -->
+        <div class="settings-section">
+          <span class="field-label">Categoria do restante do orçamento</span>
+          <button id="btnPickRemainderCat" type="button" class="picklist-trigger" data-action="pick-remainder-cat">
+            <span id="lblRemainderCat" class="picklist-trigger-text">Consumo</span>
+            <span class="picklist-trigger-arrow">▾</span>
+          </button>
+          <span id="remainderHint" class="muted-note"></span>
+        </div>
+
+        <!-- 5. Categorias -->
+        <div class="settings-section">
+          <span class="field-label">Categorias</span>
+          <div id="categoriesManageList" style="display:flex;flex-direction:column;gap:8px;"></div>
+          <div style="display:flex;gap:8px;margin-top:4px;">
+            <input id="inputNewCategory" type="text" class="input" placeholder="Nova categoria..." />
+            <button id="btnAddCategory" type="button" class="btn btn-primary btn-sm">Adicionar</button>
+          </div>
+        </div>
+
+        <!-- 6. Meses salvos -->
+        <div class="settings-section">
+          <span class="field-label">Meses salvos</span>
+          <div id="savedMonthsList" style="display:flex;flex-direction:column;gap:8px;"></div>
+        </div>
+
+        <!-- 7. Backup de Dados -->
+        <div class="settings-section">
+          <span class="field-label">Backup de Dados</span>
+          <input id="inputImportBackup" type="file" accept=".json,.csv,application/json,text/csv" style="display:none;" />
+          <div class="backup-grid">
+            <button type="button" class="btn btn-secondary btn-sm" data-action="export-json">Exportar JSON</button>
+            <button type="button" class="btn btn-secondary btn-sm" data-action="export-csv">Exportar CSV</button>
+            <button type="button" class="btn btn-primary btn-sm btn-full-span" data-action="import-backup">Importar (JSON / CSV)</button>
+          </div>
+          <span class="muted-note">Salva e restaura 100% dos dados: nomes, tema, ícone, categorias, meses, receitas, despesas, divisão, consumo pessoal e parcelamentos.</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL DE PARCELAMENTO -->
+  <div id="parcelModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-label="Parcelamento">
+    <div class="modal-panel">
+      <div class="modal-header">
+        <h2 id="parcelModalTitle" class="modal-title">Novo parcelamento</h2>
+        <button type="button" class="icon-btn" data-close-modal="parcelModal" aria-label="Fechar">×</button>
+      </div>
+      <div class="modal-body">
+        <input type="hidden" id="parcId" />
+        <input type="hidden" id="parcCatVal" />
+        <input type="hidden" id="parcPessoaVal" />
+        <input type="hidden" id="parcStartVal" />
+
+        <div class="field-group">
+          <label class="field-label" for="parcDesc">Descrição</label>
+          <input id="parcDesc" type="text" class="input" placeholder="Ex: Televisão, Passagens..." />
+        </div>
+
+        <div class="form-grid-2">
+          <div class="field-group">
+            <span class="field-label">Categoria</span>
+            <button type="button" class="picklist-trigger" data-action="pick-parc-cat">
+              <span id="lblParcCat" class="picklist-trigger-text">Compras</span>
+              <span class="picklist-trigger-arrow">▾</span>
+            </button>
+          </div>
+          <div class="field-group">
+            <span class="field-label">Pessoa</span>
+            <button type="button" class="picklist-trigger" data-action="pick-parc-pessoa">
+              <span id="lblParcPessoa" class="picklist-trigger-text">Ambos</span>
+              <span class="picklist-trigger-arrow">▾</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="form-grid-2">
+          <div class="field-group">
+            <label class="field-label" for="parcVal">Valor da parcela (R$)</label>
+            <input id="parcVal" type="number" step="0.01" min="0" class="input input-num" placeholder="0,00" />
+          </div>
+          <div class="field-group">
+            <span class="field-label">1ª parcela</span>
+            <button type="button" class="picklist-trigger" data-action="pick-parc-start">
+              <span id="lblParcStart" class="picklist-trigger-text">Dez 2026</span>
+              <span class="picklist-trigger-arrow">▾</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="form-grid-2">
+          <div class="field-group">
+            <label class="field-label" for="parcQtd">Qtd parcelas</label>
+            <input id="parcQtd" type="number" step="1" min="1" class="input input-num" value="1" />
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="parcAdv">Adiantadas</label>
+            <input id="parcAdv" type="number" step="1" min="0" class="input input-num" value="0" />
+          </div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-close-modal="parcelModal">Cancelar</button>
+        <button id="btnSaveParcel" type="button" class="btn btn-primary">Salvar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- PICKLIST GENÉRICA ESTILIZADA -->
+  <div id="picklistModal" class="modal-backdrop sheet-backdrop" role="dialog" aria-modal="true" aria-label="Selecionar opção">
+    <div class="sheet-panel">
+      <div class="sheet-handle"></div>
+      <div class="modal-header">
+        <h2 id="picklistTitle" class="modal-title">Selecionar</h2>
+        <button type="button" class="icon-btn" data-close-modal="picklistModal" aria-label="Fechar">×</button>
+      </div>
+      <div id="picklistOptions" class="picklist-options"></div>
+    </div>
+  </div>
+
+  <!-- PICKLIST DE MÊS E ANO -->
+  <div id="monthPickerModal" class="modal-backdrop sheet-backdrop" role="dialog" aria-modal="true" aria-label="Selecionar mês e ano">
+    <div class="sheet-panel">
+      <div class="sheet-handle"></div>
+      <div class="modal-header">
+        <h2 id="monthPickerTitle" class="modal-title">Selecionar Mês e Ano</h2>
+        <button type="button" class="icon-btn" data-close-modal="monthPickerModal" aria-label="Fechar">×</button>
+      </div>
+      <div class="ym-year-bar">
+        <button id="btnYmPrevYear" type="button" class="month-nav-btn" aria-label="Ano anterior">‹</button>
+        <span id="ymPickerYearLabel" class="ym-year-label">2026</span>
+        <button id="btnYmNextYear" type="button" class="month-nav-btn" aria-label="Próximo ano">›</button>
+      </div>
+      <div id="ymMonthsGrid" class="ym-months-grid"></div>
+    </div>
+  </div>
+
+  <!-- MODAL DE CONFIRMAÇÃO UNIVERSAL -->
+  <div id="confirmModal" class="modal-backdrop" style="z-index:70;" role="dialog" aria-modal="true" aria-label="Confirmação">
+    <div class="modal-panel" style="max-width:390px;">
+      <div class="modal-header">
+        <h2 id="confirmTitle" class="modal-title">Confirmar ação</h2>
+        <button type="button" class="icon-btn" data-close-modal="confirmModal" aria-label="Fechar">×</button>
+      </div>
+      <div class="modal-body">
+        <p id="confirmMessage" style="margin:0;color:var(--text-secondary);font-size:14px;white-space:pre-line;"></p>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-close-modal="confirmModal">Cancelar</button>
+        <button id="btnConfirmOk" type="button" class="btn btn-danger">Confirmar</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toastEl" class="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (() => {
+      'use strict';
+
+      // =========================================================================
+      // CONSTANTES E ÍCONE SVG DOURADO DO CASAL
+      // =========================================================================
+      const STORAGE_KEY = 'pf_casal_v7';
+      const MONTH_NAMES = ['Jan', 'Fev', 'Mar', 'Abr', 'Mai', 'Jun', 'Jul', 'Ago', 'Set', 'Out', 'Nov', 'Dez'];
+      const DEFAULT_CATEGORIES = [
+        'Moradia', 'Contas', 'Alimentação', 'Educação', 'Saúde',
+        'Assinaturas', 'Compras', 'Lazer', 'Investimento', 'Consumo'
+      ];
+
+      function getCurrentYm() {
+        try {
+          const d = new Date();
+          const y = d.getFullYear();
+          const m = d.getMonth() + 1;
+          if (y >= 2020 && y <= 2100) return y + '-' + String(m).padStart(2, '0');
+        } catch (_) {}
+        return '2026-12';
+      }
+
+      const DEFAULT_MONTH = getCurrentYm();
+
+      const DEFAULT_LOGO_SVG = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256">
+        <defs>
+          <linearGradient id="gBorder" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#f4e2a6"/>
+            <stop offset="50%" stop-color="#d4af37"/>
+            <stop offset="100%" stop-color="#a67c14"/>
+          </linearGradient>
+          <linearGradient id="gFill" x1="0%" y1="0%" x2="0%" y2="100%">
+            <stop offset="0%" stop-color="#e3c567"/>
+            <stop offset="55%" stop-color="#c9a227"/>
+            <stop offset="100%" stop-color="#9c7615"/>
+          </linearGradient>
+          <radialGradient id="gBg" cx="50%" cy="38%" r="65%">
+            <stop offset="0%" stop-color="#fffdf8"/>
+            <stop offset="100%" stop-color="#f5ecd6"/>
+          </radialGradient>
+          <clipPath id="gClip"><circle cx="128" cy="128" r="106"/></clipPath>
+        </defs>
+        <circle cx="128" cy="128" r="124" fill="url(#gBorder)"/>
+        <circle cx="128" cy="128" r="115" fill="#fdfaf2"/>
+        <circle cx="128" cy="128" r="110" fill="none" stroke="url(#gBorder)" stroke-width="3.5"/>
+        <circle cx="128" cy="128" r="106" fill="url(#gBg)"/>
+        <g clip-path="url(#gClip)">
+          <circle cx="92" cy="98" r="24" fill="url(#gFill)"/>
+          <path d="M44 198 C44 156 64 134 92 134 C120 134 140 156 140 198 Z" fill="url(#gFill)"/>
+          <circle cx="164" cy="100" r="23" fill="url(#gFill)" stroke="#fdfaf2" stroke-width="3"/>
+          <path d="M116 198 C116 158 136 136 164 136 C192 136 212 158 212 198 Z" fill="url(#gFill)" stroke="#fdfaf2" stroke-width="3"/>
+          <path d="M128 74 C128 74 120 66 116 70 C112 74 116 81 128 89 C140 81 144 74 140 70 C136 66 128 74 128 74 Z" fill="#d4af37" opacity="0.88"/>
+        </g>
+      </svg>`;
+
+      const DEFAULT_LOGO_URI = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(DEFAULT_LOGO_SVG.replace(/\s+/g, ' ').trim());
+
+      // =========================================================================
+      // UTILITÁRIOS SEGUROS
+      // =========================================================================
+      const memStorage = {};
+
+      function safeGetItem(key) {
+        try { return window.localStorage.getItem(key); }
+        catch (_) { return Object.prototype.hasOwnProperty.call(memStorage, key) ? memStorage[key] : null; }
+      }
+
+      function safeSetItem(key, val) {
+        memStorage[key] = val;
+        try { window.localStorage.setItem(key, val); } catch (_) {}
+      }
+
+      function safeJsonParse(str) {
+        if (!str || typeof str !== 'string') return null;
+        try { return JSON.parse(str); } catch (_) { return null; }
+      }
+
+      function uid(prefix) {
+        return (prefix || 'id') + '_' + Math.random().toString(36).slice(2, 9) + Date.now().toString(36).slice(-4);
+      }
+
+      function toNum(v) {
+        if (typeof v === 'number') return Number.isFinite(v) ? v : 0;
+        if (typeof v === 'string') {
+          const n = parseFloat(v.replace(',', '.').trim());
+          return Number.isFinite(n) ? n : 0;
+        }
+        return 0;
+      }
+
+      function inputValAttr(n) {
+        const num = toNum(n);
+        return num === 0 ? '' : String(num);
+      }
+
+      function fmtBRL(n) {
+        const val = toNum(n);
+        try { return val.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' }); }
+        catch (_) { return 'R$ ' + val.toFixed(2).replace('.', ','); }
+      }
+
+      function escapeHtml(str) {
+        return String(str == null ? '' : str)
+          .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+      }
+
+      function ymToIndex(ym) {
+        const parts = String(ym || DEFAULT_MONTH).split('-');
+        const y = parseInt(parts[0], 10) || 2026;
+        const m = parseInt(parts[1], 10) || 12;
+        return y * 12 + (m - 1);
+      }
+
+      function indexToYm(idx) {
+        const y = Math.floor(idx / 12);
+        const m = (idx % 12) + 1;
+        return y + '-' + String(m).padStart(2, '0');
+      }
+
+      function shiftYm(ym, delta) {
+        return indexToYm(ymToIndex(ym) + delta);
+      }
+
+      function formatYmLabel(ym) {
+        const parts = String(ym || DEFAULT_MONTH).split('-');
+        const y = parseInt(parts[0], 10) || 2026;
+        const m = Math.max(1, Math.min(12, parseInt(parts[1], 10) || 12));
+        return MONTH_NAMES[m - 1] + ' ' + y;
+      }
+
+      let toastTimer = null;
+      function showToast(msg) {
+        const el = document.getElementById('toastEl');
+        if (!el) return;
+        el.textContent = msg;
+        el.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => el.classList.remove('show'), 2500);
+      }
+
+      // =========================================================================
+      // DADOS PADRÃO E SANITIZAÇÃO
+      // =========================================================================
+      function createDefaultBudget() {
+        return {
+          receitas: [
+            { id: uid('rec'), desc: 'Salários', value: 0 }
+          ],
+          despesas: [
+            { id: uid('desp'), desc: 'Aluguel', categoria: 'Moradia', value: 0 },
+            { id: uid('desp'), desc: 'Conta de luz', categoria: 'Contas', value: 0 },
+            { id: uid('desp'), desc: 'Conta de água', categoria: 'Contas', value: 0 },
+            { id: uid('desp'), desc: 'Internet', categoria: 'Contas', value: 0 },
+            { id: uid('desp'), desc: 'Supermercado', categoria: 'Alimentação', value: 0 },
+            { id: uid('desp'), desc: 'Escola', categoria: 'Educação', value: 0 },
+            { id: uid('desp'), desc: 'Plano de saúde', categoria: 'Saúde', value: 0 },
+            { id: uid('desp'), desc: 'Assinaturas', categoria: 'Assinaturas', value: 0 }
+          ],
+          division: { mode: 'percent', pctP1: 50, pctP2: 50, fixedP1: 0, fixedP2: 0 },
+          personalP1: [],
+          personalP2: []
+        };
+      }
+
+      function normalizeCategories(rawCats, rawRem) {
+        const list = Array.isArray(rawCats)
+          ? rawCats.map(c => String(c || '').trim()).filter(Boolean)
+          : DEFAULT_CATEGORIES.slice();
+        const unique = [];
+        list.forEach(c => { if (!unique.includes(c)) unique.push(c); });
+        if (unique.length === 0) unique.push('Consumo');
+        const rem = (rawRem && unique.includes(rawRem))
+          ? rawRem
+          : (unique.includes('Consumo') ? 'Consumo' : unique[unique.length - 1]);
+        const ordered = unique.filter(c => c !== rem);
+        ordered.push(rem);
+        return { categories: ordered, remainderCategory: rem };
+      }
+
+      function normalizeMonthBudget(raw, categories) {
+        const obj = raw && typeof raw === 'object' ? raw : {};
+        const fallbackCat = categories[0] || 'Consumo';
+
+        const receitas = Array.isArray(obj.receitas)
+          ? obj.receitas.map(r => ({
+              id: (r && r.id) ? String(r.id) : uid('rec'),
+              desc: String((r && (r.desc ?? r.descricao)) || ''),
+              value: toNum(r && (r.value ?? r.valor))
+            }))
+          : [];
+
+        const despesas = Array.isArray(obj.despesas)
+          ? obj.despesas.map(d => {
+              const cat = String((d && (d.categoria ?? d.category)) || fallbackCat);
+              return {
+                id: (d && d.id) ? String(d.id) : uid('desp'),
+                desc: String((d && (d.desc ?? d.descricao)) || ''),
+                categoria: categories.includes(cat) ? cat : fallbackCat,
+                value: toNum(d && (d.value ?? d.valor))
+              };
+            })
+          : [];
+
+        const rawDiv = obj.division && typeof obj.division === 'object' ? obj.division : {};
+        const pctP1 = Math.max(0, Math.min(100, toNum(rawDiv.pctP1 ?? rawDiv.pct1 ?? rawDiv.p1Pct ?? 50)));
+        const division = {
+          mode: rawDiv.mode === 'fixed' ? 'fixed' : 'percent',
+          pctP1: pctP1,
+          pctP2: Number((100 - pctP1).toFixed(2)),
+          fixedP1: Math.max(0, toNum(rawDiv.fixedP1 ?? rawDiv.fixed1 ?? rawDiv.p1Fixed)),
+          fixedP2: Math.max(0, toNum(rawDiv.fixedP2 ?? rawDiv.fixed2 ?? rawDiv.p2Fixed))
+        };
+
+        const rawP1 = Array.isArray(obj.personalP1) ? obj.personalP1 : (obj.personal && Array.isArray(obj.personal.p1) ? obj.personal.p1 : []);
+        const rawP2 = Array.isArray(obj.personalP2) ? obj.personalP2 : (obj.personal && Array.isArray(obj.personal.p2) ? obj.personal.p2 : []);
+        const normP = (arr) => arr.map(it => ({
+          id: (it && it.id) ? String(it.id) : uid('per'),
+          desc: String((it && (it.desc ?? it.descricao)) || ''),
+          value: toNum(it && (it.value ?? it.valor))
+        }));
+
+        return {
+          receitas,
+          despesas,
+          division,
+          personalP1: normP(rawP1),
+          personalP2: normP(rawP2)
+        };
+      }
+
+      function mapPersonCodeToDisplay(rawPessoa, p1Name, p2Name) {
+        const s = String(rawPessoa || '').trim();
+        const low = s.toLowerCase();
+        if (!s || low === 'both' || low === 'ambos') return 'Ambos';
+        if (low === 'p1') return p1Name;
+        if (low === 'p2') return p2Name;
+        return s;
+      }
+
+      function mapDisplayToPersonCode(pessoa, p1Name, p2Name) {
+        const s = String(pessoa || '').trim();
+        const low = s.toLowerCase();
+        if (!s || low === 'both' || low === 'ambos') return 'both';
+        if (low === 'p1' || s === p1Name) return 'p1';
+        if (low === 'p2' || s === p2Name) return 'p2';
+        return s;
+      }
+
+      function sanitizeState(raw) {
+        const obj = raw && typeof raw === 'object' ? raw : {};
+        const normCats = normalizeCategories(obj.categories, obj.remainderCategory);
+        const categories = normCats.categories;
+        const remainderCategory = normCats.remainderCategory;
+        const fallbackCat = categories[0] || remainderCategory;
+
+        const person1Name = String(obj.person1Name || (obj.coupleNames && obj.coupleNames.p1) || 'Pessoa 1').trim() || 'Pessoa 1';
+        const person2Name = String(obj.person2Name || (obj.coupleNames && obj.coupleNames.p2) || 'Pessoa 2').trim() || 'Pessoa 2';
+        const theme = obj.theme === 'dark' ? 'dark' : 'light';
+        const rawLogo = obj.customLogo || obj.customIcon || '';
+        const customLogo = (typeof rawLogo === 'string' && rawLogo.startsWith('data:image/')) ? rawLogo : '';
+
+        const hideZeroCats = Boolean(obj.hideZeroCats ?? (obj.ui && obj.ui.hideZeroCats) ?? false);
+        const sortBy = (obj.sortBy || (obj.ui && obj.ui.sortBy)) === 'value' ? 'value' : 'alpha';
+        const sortDir = (obj.sortDir || (obj.ui && obj.ui.sortDir)) === 'desc' ? 'desc' : 'asc';
+
+        const budgets = {};
+        const rawBudgets = obj.budgets && typeof obj.budgets === 'object' ? obj.budgets : {};
+        Object.keys(rawBudgets).forEach(ym => {
+          if (/^\d{4}-\d{2}$/.test(ym) && rawBudgets[ym]) {
+            budgets[ym] = normalizeMonthBudget(rawBudgets[ym], categories);
+          }
+        });
+        if (Object.keys(budgets).length === 0) {
+          budgets[DEFAULT_MONTH] = createDefaultBudget();
+        }
+
+        const currentMonthVal = (obj.currentMonth && /^\d{4}-\d{2}$/.test(obj.currentMonth))
+          ? obj.currentMonth
+          : (budgets[DEFAULT_MONTH] ? DEFAULT_MONTH : (Object.keys(budgets).sort().pop() || DEFAULT_MONTH));
+
+        const rawInst = Array.isArray(obj.installments) ? obj.installments : [];
+        const installments = rawInst.map(p => {
+          const cat = String((p && (p.categoria ?? p.category)) || fallbackCat);
+          return {
+            id: (p && p.id) ? String(p.id) : uid('parc'),
+            desc: String((p && (p.desc ?? p.descricao)) || ''),
+            categoria: categories.includes(cat) ? cat : fallbackCat,
+            pessoa: mapPersonCodeToDisplay(p && p.pessoa, person1Name, person2Name),
+            value: Math.max(0, toNum(p && (p.value ?? p.valor))),
+            qtdParcelas: Math.max(1, parseInt(p && (p.qtdParcelas ?? 1), 10) || 1),
+            adiantadas: Math.max(0, parseInt(p && (p.adiantadas ?? 0), 10) || 0),
+            inicio: (p && /^\d{4}-\d{2}$/.test(p.inicio)) ? p.inicio : DEFAULT_MONTH
+          };
+        });
+
+        return {
+          person1Name,
+          person2Name,
+          theme,
+          currentMonth: currentMonthVal,
+          remainderCategory,
+          customLogo,
+          hideZeroCats,
+          sortBy,
+          sortDir,
+          categories,
+          budgets,
+          installments
+        };
+      }
+
+      let state = sanitizeState(safeJsonParse(safeGetItem(STORAGE_KEY)));
+
+      function saveState() {
+        try { safeSetItem(STORAGE_KEY, JSON.stringify(state)); } catch (_) {}
+      }
+
+      // Estado transitório de UI
+      let activeTab = 'indicadores';
+      let indicatorSubTab = 'mensal';
+      let geralCatMode = 'avg';
+      let expenseFilterCat = 'ALL';
+      let parcelFilter = 'ALL';
+      const personalAccordionOpen = { p1: false, p2: false };
+
+      let confirmCallback = null;
+      let picklistCallback = null;
+      let ymPickerYear = 2026;
+      let ymPickerSelectedYm = state.currentMonth;
+      let ymPickerCallback = null;
+      let manifestBlobUrl = null;
+
+      // =========================================================================
+      // TEMA, ÍCONE E MANIFEST SILENCIOSO
+      // =========================================================================
+      function getLogoUri() {
+        return state.customLogo || DEFAULT_LOGO_URI;
+      }
+
+      function applyTheme() {
+        const isDark = state.theme === 'dark';
+        document.documentElement.setAttribute('data-theme', isDark ? 'dark' : 'light');
+        const meta = document.getElementById('metaThemeColor');
+        if (meta) meta.setAttribute('content', isDark ? '#0f1115' : '#f5f5f7');
+        const btnL = document.getElementById('btnThemeLight');
+        const btnD = document.getElementById('btnThemeDark');
+        if (btnL) btnL.classList.toggle('active', !isDark);
+        if (btnD) btnD.classList.toggle('active', isDark);
+        updateManifestSilently();
+      }
+
+      function applyLogoEverywhere() {
+        const uri = getLogoUri();
+        const headerImg = document.getElementById('headerLogoImg');
+        const favLink = document.getElementById('faviconLink');
+        const appleLink = document.getElementById('appleTouchIcon');
+        if (headerImg) headerImg.src = uri;
+        if (favLink) {
+          favLink.type = uri.startsWith('data:image/svg+xml') ? 'image/svg+xml' : 'image/jpeg';
+          favLink.href = uri;
+        }
+        if (appleLink) appleLink.href = uri;
+        renderIconSettingsBox();
+        updateManifestSilently();
+      }
+
+      function renderPngIcon(uri, size, cb) {
+        try {
+          const img = new Image();
+          img.onload = () => {
+            try {
+              const canvas = document.createElement('canvas');
+              canvas.width = size;
+              canvas.height = size;
+              const ctx = canvas.getContext('2d');
+              ctx.fillStyle = '#fdfaf2';
+              ctx.fillRect(0, 0, size, size);
+              ctx.drawImage(img, 0, 0, size, size);
+              cb(canvas.toDataURL('image/png'));
+            } catch (_) { cb(uri); }
+          };
+          img.onerror = () => cb(uri);
+          img.src = uri;
+        } catch (_) { cb(uri); }
+      }
+
+      function updateManifestSilently() {
+        try {
+          if (typeof Blob === 'undefined' || typeof URL === 'undefined' || !URL.createObjectURL) return;
+          const uri = getLogoUri();
+          const bg = state.theme === 'dark' ? '#0f1115' : '#f5f5f7';
+          renderPngIcon(uri, 192, (png192) => {
+            renderPngIcon(uri, 512, (png512) => {
+              try {
+                const appleLink = document.getElementById('appleTouchIcon');
+                if (appleLink && png192.startsWith('data:image/png')) appleLink.href = png192;
+                const manifest = {
+                  name: 'Planejamento Financeiro',
+                  short_name: 'Planejamento',
+                  start_url: '.',
+                  display: 'standalone',
+                  background_color: bg,
+                  theme_color: bg,
+                  icons: [
+                    { src: png192, sizes: '192x192', type: 'image/png', purpose: 'any' },
+                    { src: png512, sizes: '512x512', type: 'image/png', purpose: 'any maskable' }
+                  ]
+                };
+                const blob = new Blob([JSON.stringify(manifest)], { type: 'application/manifest+json' });
+                if (manifestBlobUrl) { try { URL.revokeObjectURL(manifestBlobUrl); } catch (_) {} }
+                manifestBlobUrl = URL.createObjectURL(blob);
+                const link = document.getElementById('manifestLink');
+                if (link) link.href = manifestBlobUrl;
+              } catch (_) {}
+            });
+          });
+        } catch (_) {}
+      }
+
+      function handleCustomLogoFile(file) {
+        if (!file || !file.type || !file.type.startsWith('image/')) return;
+        try {
+          const reader = new FileReader();
+          reader.onload = (ev) => {
+            const img = new Image();
+            img.onload = () => {
+              try {
+                const size = 512;
+                const canvas = document.createElement('canvas');
+                canvas.width = size;
+                canvas.height = size;
+                const ctx = canvas.getContext('2d');
+                ctx.fillStyle = '#fdfaf2';
+                ctx.fillRect(0, 0, size, size);
+                const iw = img.naturalWidth || size;
+                const ih = img.naturalHeight || size;
+                const scale = Math.max(size / iw, size / ih);
+                const dw = iw * scale;
+                const dh = ih * scale;
+                ctx.drawImage(img, (size - dw) / 2, (size - dh) / 2, dw, dh);
+                state.customLogo = canvas.toDataURL('image/jpeg', 0.85);
+                saveState();
+                applyLogoEverywhere();
+                showToast('Ícone atualizado!');
+              } catch (_) {}
+            };
+            img.src = ev.target.result;
+          };
+          reader.readAsDataURL(file);
+        } catch (_) {}
+      }
+
+      // =========================================================================
+      // CÁLCULOS FINANCEIROS
+      // =========================================================================
+      function getInstallmentInfo(parc, targetYm) {
+        const efetivas = Math.max(0, parc.qtdParcelas - parc.adiantadas);
+        const startIdx = ymToIndex(parc.inicio);
+        const curIdx = ymToIndex(targetYm);
+        const idx = curIdx - startIdx + 1;
+
+        let status = 'quitada';
+        let parcelaAtual = 0;
+        let restantes = 0;
+
+        if (efetivas === 0 || idx > efetivas) {
+          status = 'quitada';
+          parcelaAtual = efetivas;
+          restantes = 0;
+        } else if (idx < 1) {
+          status = 'futura';
+          parcelaAtual = 0;
+          restantes = efetivas;
+        } else {
+          status = 'ativa';
+          parcelaAtual = idx;
+          restantes = efetivas - idx;
+        }
+
+        const ultimoMes = efetivas > 0 ? indexToYm(startIdx + efetivas - 1) : parc.inicio;
+        return {
+          parc,
+          efetivas,
+          ultimoMes,
+          status,
+          parcelaAtual,
+          restantes,
+          valorRestante: restantes * toNum(parc.value)
+        };
+      }
+
+      function getActiveInstallmentsForMonth(ym) {
+        return state.installments
+          .map(p => getInstallmentInfo(p, ym))
+          .filter(info => info.status === 'ativa');
+      }
+
+      function computeMonthStats(ym) {
+        const m = state.budgets[ym];
+        if (!m) return null;
+
+        const totalReceitas = m.receitas.reduce((s, r) => s + toNum(r.value), 0);
+        const totalDespesasFixas = m.despesas.reduce((s, d) => s + toNum(d.value), 0);
+        const activeParcs = getActiveInstallmentsForMonth(ym);
+        const totalParcelas = activeParcs.reduce((s, info) => s + toNum(info.parc.value), 0);
+        const totalDespesas = totalDespesasFixas + totalParcelas;
+        const saldo = totalReceitas - totalDespesas;
+
+        const byCat = {};
+        state.categories.forEach(c => { byCat[c] = 0; });
+        const fallbackCat = state.categories[0] || state.remainderCategory;
+
+        m.despesas.forEach(d => {
+          const c = Object.prototype.hasOwnProperty.call(byCat, d.categoria) ? d.categoria : fallbackCat;
+          byCat[c] += toNum(d.value);
+        });
+        activeParcs.forEach(info => {
+          const c = Object.prototype.hasOwnProperty.call(byCat, info.parc.categoria) ? info.parc.categoria : fallbackCat;
+          byCat[c] += toNum(info.parc.value);
+        });
+
+        const remCat = state.remainderCategory || 'Consumo';
+        byCat[remCat] = (byCat[remCat] || 0) + saldo;
+
+        let cota1 = 0;
+        let cota2 = 0;
+        if (m.division.mode === 'fixed') {
+          cota1 = toNum(m.division.fixedP1);
+          cota2 = toNum(m.division.fixedP2);
+        } else {
+          cota1 = saldo * (toNum(m.division.pctP1) / 100);
+          cota2 = saldo * (toNum(m.division.pctP2) / 100);
+        }
+
+        const totalPersonal1 = m.personalP1.reduce((s, it) => s + toNum(it.value), 0);
+        const totalPersonal2 = m.personalP2.reduce((s, it) => s + toNum(it.value), 0);
+        const livre1 = cota1 - totalPersonal1;
+        const livre2 = cota2 - totalPersonal2;
+
+        return {
+          m,
+          totalReceitas,
+          totalDespesasFixas,
+          totalParcelas,
+          totalDespesas,
+          saldo,
+          activeParcs,
+          byCat,
+          cota1,
+          cota2,
+          totalPersonal1,
+          totalPersonal2,
+          livre1,
+          livre2
+        };
+      }
+
+      // =========================================================================
+      // EXPORTAÇÃO E IMPORTAÇÃO 100% DOS DADOS (JSON & CSV RFC 4180)
+      // =========================================================================
+      function getDateStamp() {
+        try {
+          const d = new Date();
+          return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+        } catch (_) { return '2026-12-27'; }
+      }
+
+      function triggerDownload(filename, content, mime) {
+        try {
+          const blob = new Blob([content], { type: mime });
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement('a');
+          a.href = url;
+          a.download = filename;
+          document.body.appendChild(a);
+          a.click();
+          document.body.removeChild(a);
+          setTimeout(() => { try { URL.revokeObjectURL(url); } catch (_) {} }, 1000);
+        } catch (_) {
+          showToast('Não foi possível baixar o arquivo.');
+        }
+      }
+
+      function exportJSON() {
+        const payload = {
+          app: 'Planejamento Financeiro',
+          schemaVersion: 3,
+          exportedAt: new Date().toISOString(),
+          person1Name: state.person1Name,
+          person2Name: state.person2Name,
+          theme: state.theme,
+          currentMonth: state.currentMonth,
+          remainderCategory: state.remainderCategory,
+          customLogo: state.customLogo || '',
+          hideZeroCats: state.hideZeroCats,
+          sortBy: state.sortBy,
+          sortDir: state.sortDir,
+          categories: state.categories.slice(),
+          budgets: state.budgets,
+          installments: state.installments.map(p => ({
+            id: p.id,
+            desc: p.desc,
+            categoria: p.categoria,
+            pessoa: mapDisplayToPersonCode(p.pessoa, state.person1Name, state.person2Name),
+            value: toNum(p.value),
+            qtdParcelas: p.qtdParcelas,
+            adiantadas: p.adiantadas,
+            inicio: p.inicio
+          }))
+        };
+        triggerDownload(`planejamento-financeiro-${getDateStamp()}.json`, JSON.stringify(payload, null, 2), 'application/json;charset=utf-8');
+        showToast('Backup JSON exportado!');
+      }
+
+      function csvEscape(val) {
+        const str = String(val == null ? '' : val);
+        return /[",\r\n;]/.test(str) ? '"' + str.replace(/"/g, '""') + '"' : str;
+      }
+
+      function exportCSV() {
+        const header = [
+          'Tipo', 'Mes', 'Pessoa', 'Categoria', 'Descricao', 'Valor',
+          'QtdParcelas', 'Adiantadas', 'PrimeiraParcela',
+          'ModoDivisao', 'PctP1', 'PctP2', 'FixoP1', 'FixoP2',
+          'ChaveConfig', 'ValorConfig'
+        ];
+        const rows = [header.join(',')];
+        const pushRow = (arr) => rows.push(arr.map(csvEscape).join(','));
+
+        const configs = [
+          ['person1Name', state.person1Name],
+          ['person2Name', state.person2Name],
+          ['theme', state.theme],
+          ['currentMonth', state.currentMonth],
+          ['remainderCategory', state.remainderCategory],
+          ['customLogo', state.customLogo || ''],
+          ['hideZeroCats', state.hideZeroCats ? 'true' : 'false'],
+          ['sortBy', state.sortBy],
+          ['sortDir', state.sortDir]
+        ];
+        configs.forEach(([k, v]) => pushRow(['CONFIG', '', '', '', '', '', '', '', '', '', '', '', '', '', k, v]));
+
+        state.categories.forEach(cat => pushRow(['CATEGORY', '', '', cat, '', '', '', '', '', '', '', '', '', '', '', '']));
+
+        Object.keys(state.budgets).sort().forEach(ym => {
+          const b = state.budgets[ym];
+          pushRow([
+            'MONTH_DIV', ym, '', '', '', '', '', '', '',
+            b.division.mode, toNum(b.division.pctP1), toNum(b.division.pctP2),
+            toNum(b.division.fixedP1).toFixed(2), toNum(b.division.fixedP2).toFixed(2), '', ''
+          ]);
+          b.receitas.forEach(r => pushRow(['RECEITA', ym, '', '', r.desc, toNum(r.value).toFixed(2), '', '', '', '', '', '', '', '', '', '']));
+          b.despesas.forEach(d => pushRow(['DESPESA', ym, '', d.categoria, d.desc, toNum(d.value).toFixed(2), '', '', '', '', '', '', '', '', '', '']));
+          b.personalP1.forEach(p => pushRow(['PERSONAL_P1', ym, 'p1', '', p.desc, toNum(p.value).toFixed(2), '', '', '', '', '', '', '', '', '', '']));
+          b.personalP2.forEach(p => pushRow(['PERSONAL_P2', ym, 'p2', '', p.desc, toNum(p.value).toFixed(2), '', '', '', '', '', '', '', '', '', '']));
+        });
+
+        state.installments.forEach(p => {
+          pushRow([
+            'INSTALLMENT', '', mapDisplayToPersonCode(p.pessoa, state.person1Name, state.person2Name),
+            p.categoria, p.desc, toNum(p.value).toFixed(2),
+            p.qtdParcelas, p.adiantadas, p.inicio, '', '', '', '', '', '', ''
+          ]);
+        });
+
+        triggerDownload(`planejamento-financeiro-${getDateStamp()}.csv`, '\uFEFF' + rows.join('\r\n'), 'text/csv;charset=utf-8');
+        showToast('Backup CSV exportado!');
+      }
+
+      function parseCSVText(text) {
+        const clean = String(text || '').replace(/^\uFEFF/, '');
+        const firstLine = clean.split(/\r?\n/)[0] || '';
+        const sep = (firstLine.split(';').length > firstLine.split(',').length) ? ';' : ',';
+        const rows = [];
+        let row = [];
+        let field = '';
+        let inQuotes = false;
+
+        for (let i = 0; i < clean.length; i++) {
+          const ch = clean[i];
+          const next = clean[i + 1];
+          if (inQuotes) {
+            if (ch === '"' && next === '"') { field += '"'; i++; }
+            else if (ch === '"') { inQuotes = false; }
+            else { field += ch; }
+          } else {
+            if (ch === '"') { inQuotes = true; }
+            else if (ch === sep) { row.push(field); field = ''; }
+            else if (ch === '\r' && next === '\n') { row.push(field); rows.push(row); row = []; field = ''; i++; }
+            else if (ch === '\n' || ch === '\r') { row.push(field); rows.push(row); row = []; field = ''; }
+            else { field += ch; }
+          }
+        }
+        if (field.length > 0 || row.length > 0) { row.push(field); rows.push(row); }
+        return rows.filter(r => r.some(c => String(c).trim() !== ''));
+      }
+
+      function buildStateFromCSV(text) {
+        const rows = parseCSVText(text);
+        if (rows.length < 2) throw new Error('CSV vazio');
+
+        const header = rows[0].map(h => String(h || '').trim().toLowerCase());
+        const idxOf = (names) => {
+          for (let i = 0; i < names.length; i++) {
+            const p = header.indexOf(names[i]);
+            if (p !== -1) return p;
+          }
+          return -1;
+        };
+
+        const cTipo = idxOf(['tipo']);
+        const cMes = idxOf(['mes']);
+        const cPessoa = idxOf(['pessoa']);
+        const cCat = idxOf(['categoria']);
+        const cDesc = idxOf(['descricao']);
+        const cVal = idxOf(['valor']);
+        const cQtd = idxOf(['qtdparcelas']);
+        const cAdv = idxOf(['adiantadas']);
+        const cIni = idxOf(['primeiraparcela']);
+        const cModo = idxOf(['mododivisao']);
+        const cPct1 = idxOf(['pctp1']);
+        const cPct2 = idxOf(['pctp2']);
+        const cFix1 = idxOf(['fixop1']);
+        const cFix2 = idxOf(['fixop2']);
+        const cCfgK = idxOf(['chaveconfig']);
+        const cCfgV = idxOf(['valorconfig']);
+
+        const cell = (r, idx) => (idx >= 0 && idx < r.length) ? String(r[idx] == null ? '' : r[idx]) : '';
+
+        const out = {
+          person1Name: 'Pessoa 1',
+          person2Name: 'Pessoa 2',
+          theme: state.theme,
+          currentMonth: '',
+          remainderCategory: 'Consumo',
+          customLogo: '',
+          hideZeroCats: false,
+          sortBy: 'alpha',
+          sortDir: 'asc',
+          categories: [],
+          budgets: {},
+          installments: []
+        };
+
+        const ensureM = (ym) => {
+          if (!/^\d{4}-\d{2}$/.test(ym)) return null;
+          if (!out.budgets[ym]) {
+            out.budgets[ym] = {
+              receitas: [], despesas: [],
+              division: { mode: 'percent', pctP1: 50, pctP2: 50, fixedP1: 0, fixedP2: 0 },
+              personalP1: [], personalP2: []
+            };
+          }
+          return out.budgets[ym];
+        };
+
+        for (let i = 1; i < rows.length; i++) {
+          const r = rows[i];
+          const tipo = cell(r, cTipo).trim().toUpperCase();
+          const mes = cell(r, cMes).trim();
+          const pessoa = cell(r, cPessoa).trim();
+          const cat = cell(r, cCat).trim();
+          const desc = cell(r, cDesc).trim();
+          const val = toNum(cell(r, cVal));
+
+          if (tipo === 'CONFIG') {
+            const k = cell(r, cCfgK).trim();
+            const v = cell(r, cCfgV);
+            if (k === 'person1Name' && v.trim()) out.person1Name = v.trim();
+            else if (k === 'person2Name' && v.trim()) out.person2Name = v.trim();
+            else if (k === 'theme' && (v.trim() === 'dark' || v.trim() === 'light')) out.theme = v.trim();
+            else if ((k === 'currentMonth' || k === 'activeMonth') && /^\d{4}-\d{2}$/.test(v.trim())) out.currentMonth = v.trim();
+            else if (k === 'remainderCategory' && v.trim()) out.remainderCategory = v.trim();
+            else if (k === 'customLogo') out.customLogo = v.trim();
+            else if (k === 'hideZeroCats') out.hideZeroCats = v.trim().toLowerCase() === 'true';
+            else if (k === 'sortBy') out.sortBy = v.trim() === 'value' ? 'value' : 'alpha';
+            else if (k === 'sortDir') out.sortDir = v.trim() === 'desc' ? 'desc' : 'asc';
+          } else if (tipo === 'CATEGORY' || tipo === 'CATEGORIA') {
+            const name = cat || desc;
+            if (name && !out.categories.includes(name)) out.categories.push(name);
+          } else if (tipo === 'MONTH_DIV' || tipo === 'MES_DIVISAO') {
+            const b = ensureM(mes);
+            if (b) {
+              const p1 = Math.max(0, Math.min(100, toNum(cell(r, cPct1) || 50)));
+              const p2Str = cell(r, cPct2).trim();
+              const p2 = p2Str !== '' ? Math.max(0, Math.min(100, toNum(p2Str))) : Number((100 - p1).toFixed(2));
+              b.division = {
+                mode: cell(r, cModo).trim() === 'fixed' ? 'fixed' : 'percent',
+                pctP1: p1, pctP2: p2,
+                fixedP1: Math.max(0, toNum(cell(r, cFix1))),
+                fixedP2: Math.max(0, toNum(cell(r, cFix2)))
+              };
+            }
+          } else if (tipo === 'RECEITA') {
+            const b = ensureM(mes);
+            if (b) b.receitas.push({ id: uid('rec'), desc, value: val });
+          } else if (tipo === 'DESPESA') {
+            const b = ensureM(mes);
+            if (b) {
+              if (cat && !out.categories.includes(cat)) out.categories.push(cat);
+              b.despesas.push({ id: uid('desp'), desc, categoria: cat || 'Consumo', value: val });
+            }
+          } else if (tipo === 'PERSONAL_P1') {
+            const b = ensureM(mes);
+            if (b) b.personalP1.push({ id: uid('per'), desc, value: val });
+          } else if (tipo === 'PERSONAL_P2') {
+            const b = ensureM(mes);
+            if (b) b.personalP2.push({ id: uid('per'), desc, value: val });
+          } else if (tipo === 'CONSUMO_PESSOAL') {
+            const b = ensureM(mes);
+            if (b) {
+              const target = (pessoa.toLowerCase() === 'p1' || pessoa === out.person1Name) ? 'personalP1' : 'personalP2';
+              b[target].push({ id: uid('per'), desc, value: val });
+            }
+          } else if (tipo === 'INSTALLMENT' || tipo === 'PARCELAMENTO') {
+            if (cat && !out.categories.includes(cat)) out.categories.push(cat);
+            const ini = cell(r, cIni).trim();
+            out.installments.push({
+              id: uid('parc'),
+              desc,
+              categoria: cat || 'Compras',
+              pessoa: pessoa || 'both',
+              value: Math.max(0, val),
+              qtdParcelas: Math.max(1, parseInt(cell(r, cQtd), 10) || 1),
+              adiantadas: Math.max(0, parseInt(cell(r, cAdv), 10) || 0),
+              inicio: /^\d{4}-\d{2}$/.test(ini) ? ini : DEFAULT_MONTH
+            });
+          }
+        }
+
+        if (out.categories.length === 0) out.categories = DEFAULT_CATEGORIES.slice();
+        return sanitizeState(out);
+      }
+
+      function handleImportFile(file) {
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = (ev) => {
+          try {
+            const text = String(ev.target.result || '');
+            const isJson = file.name.toLowerCase().endsWith('.json') || text.trim().startsWith('{');
+            let nextState = null;
+
+            if (isJson) {
+              const parsed = safeJsonParse(text);
+              if (!parsed || typeof parsed !== 'object' || (!parsed.budgets && !parsed.categories && !parsed.installments)) {
+                throw new Error('JSON inválido');
+              }
+              nextState = sanitizeState(parsed);
+            } else {
+              nextState = buildStateFromCSV(text);
+            }
+
+            const monthKeys = Object.keys(nextState.budgets);
+            let nRec = 0, nDesp = 0, nPers = 0;
+            monthKeys.forEach(ym => {
+              const b = nextState.budgets[ym];
+              nRec += b.receitas.length;
+              nDesp += b.despesas.length;
+              nPers += b.personalP1.length + b.personalP2.length;
+            });
+
+            const summary =
+              `Casal: ${nextState.person1Name} & ${nextState.person2Name}\n` +
+              `• ${monthKeys.length} mês(es), ${nextState.categories.length} categoria(s)\n` +
+              `• ${nRec} receita(s), ${nDesp} despesa(s), ${nPers} consumo(s) pessoal(is)\n` +
+              `• ${nextState.installments.length} parcelamento(s)\n` +
+              `• Restante: ${nextState.remainderCategory} | Tema: ${nextState.theme === 'dark' ? 'Escuro' : 'Claro'}\n\n` +
+              `Deseja substituir todos os dados atuais por este backup?`;
+
+            openConfirm('Importar backup', summary, () => {
+              state = nextState;
+              expenseFilterCat = 'ALL';
+              saveState();
+              applyTheme();
+              applyLogoEverywhere();
+              renderSettingsLists();
+              renderAll();
+              showToast('Backup importado com sucesso!');
+            }, 'Importar');
+          } catch (_) {
+            showToast('Erro ao importar: arquivo inválido.');
+          }
+        };
+        reader.readAsText(file, 'utf-8');
+      }
+
+      // =========================================================================
+      // MODAIS E PICKLISTS ESTILIZADAS
+      // =========================================================================
+      function openModal(id) {
+        const el = document.getElementById(id);
+        if (el) el.classList.add('open');
+      }
+
+      function closeModal(id) {
+        const el = document.getElementById(id);
+        if (el) el.classList.remove('open');
+      }
+
+      function openConfirm(title, message, onConfirm, okLabel) {
+        document.getElementById('confirmTitle').textContent = title;
+        document.getElementById('confirmMessage').textContent = message;
+        document.getElementById('btnConfirmOk').textContent = okLabel || 'Confirmar';
+        confirmCallback = onConfirm;
+        openModal('confirmModal');
+      }
+
+      function openPicklist(title, options, selectedValue, onSelect) {
+        document.getElementById('picklistTitle').textContent = title;
+        picklistCallback = onSelect;
+        const container = document.getElementById('picklistOptions');
+        container.innerHTML = options.map(opt => {
+          const val = typeof opt === 'object' ? opt.value : opt;
+          const label = typeof opt === 'object' ? opt.label : opt;
+          const isSel = String(val) === String(selectedValue);
+          return `
+            <button type="button" class="picklist-option ${isSel ? 'selected' : ''}" data-pick-val="${escapeHtml(val)}">
+              <span>${escapeHtml(label)}</span>
+              ${isSel ? '<span class="picklist-check">✓</span>' : ''}
+            </button>
+          `;
+        }).join('');
+        openModal('picklistModal');
+      }
+
+      function renderMonthPickerGrid() {
+        document.getElementById('ymPickerYearLabel').textContent = String(ymPickerYear);
+        const grid = document.getElementById('ymMonthsGrid');
+        grid.innerHTML = MONTH_NAMES.map((name, idx) => {
+          const ym = ymPickerYear + '-' + String(idx + 1).padStart(2, '0');
+          const isSel = ym === ymPickerSelectedYm;
+          const hasData = Boolean(state.budgets[ym]);
+          return `
+            <button type="button" class="ym-month-btn ${isSel ? 'selected' : ''}" data-pick-ym="${ym}">
+              <span>${name}</span>
+              ${hasData ? '<span class="ym-saved-dot"></span>' : '<span style="height:5px;"></span>'}
+            </button>
+          `;
+        }).join('');
+      }
+
+      function openMonthPicker(title, initialYm, onSelect) {
+        document.getElementById('monthPickerTitle').textContent = title || 'Selecionar Mês e Ano';
+        ymPickerSelectedYm = initialYm || state.currentMonth;
+        ymPickerYear = parseInt(ymPickerSelectedYm.split('-')[0], 10) || 2026;
+        ymPickerCallback = onSelect;
+        renderMonthPickerGrid();
+        openModal('monthPickerModal');
+      }
+
+      function openParcelModal(parcId) {
+        const existing = parcId ? state.installments.find(p => p.id === parcId) : null;
+        const cat = existing ? existing.categoria : (state.categories.includes('Compras') ? 'Compras' : (state.categories[0] || state.remainderCategory));
+        const pessoa = existing ? (existing.pessoa || 'Ambos') : 'Ambos';
+        const startYm = existing ? existing.inicio : state.currentMonth;
+
+        document.getElementById('parcelModalTitle').textContent = existing ? 'Editar parcelamento' : 'Novo parcelamento';
+        document.getElementById('parcId').value = existing ? existing.id : '';
+        document.getElementById('parcDesc').value = existing ? existing.desc : '';
+        document.getElementById('parcCatVal').value = cat;
+        document.getElementById('lblParcCat').textContent = cat;
+        document.getElementById('parcPessoaVal').value = pessoa;
+        document.getElementById('lblParcPessoa').textContent = pessoa;
+        document.getElementById('parcVal').value = existing ? inputValAttr(existing.value) : '';
+        document.getElementById('parcStartVal').value = startYm;
+        document.getElementById('lblParcStart').textContent = formatYmLabel(startYm);
+        document.getElementById('parcQtd').value = existing ? existing.qtdParcelas : 1;
+        document.getElementById('parcAdv').value = existing ? existing.adiantadas : 0;
+        openModal('parcelModal');
+      }
+
+      // =========================================================================
+      // ATUALIZAÇÃO EM TEMPO REAL SEM PERDER FOCO (LIVE NUMBERS)
+      // =========================================================================
+      function refreshLiveNumbers() {
+        const calc = computeMonthStats(state.currentMonth);
+        if (!calc) return;
+
+        const setTxt = (sel, txt) => {
+          const el = document.querySelector(sel);
+          if (el) el.textContent = txt;
+        };
+
+        // Registros totais
+        setTxt('[data-live="reg-total-rec"]', fmtBRL(calc.totalReceitas));
+        setTxt('[data-live="reg-total-desp"]', fmtBRL(calc.totalDespesasFixas));
+
+        // Subtotais de grupos de despesas
+        document.querySelectorAll('[data-live-cat-sub]').forEach(el => {
+          const cat = el.dataset.liveCatSub;
+          const sum = calc.m.despesas.filter(d => d.categoria === cat).reduce((s, d) => s + toNum(d.value), 0);
+          el.textContent = fmtBRL(sum);
+        });
+
+        // Indicadores - Divisão e Pessoas
+        const m = calc.m;
+        setTxt('[data-live="div-summary"]', m.division.mode === 'fixed' ? 'Valores fixos' : `${m.division.pctP1}% / ${m.division.pctP2}%`);
+        setTxt('[data-live="p1-cota"]', fmtBRL(calc.cota1));
+        setTxt('[data-live="p2-cota"]', fmtBRL(calc.cota2));
+        setTxt('[data-live="p1-pers-label"]', `Consumo pessoal (${m.personalP1.length}) • ${fmtBRL(calc.totalPersonal1)}`);
+        setTxt('[data-live="p2-pers-label"]', `Consumo pessoal (${m.personalP2.length}) • ${fmtBRL(calc.totalPersonal2)}`);
+
+        const p1Free = document.querySelector('[data-live="p1-free"]');
+        if (p1Free) {
+          p1Free.textContent = fmtBRL(calc.livre1);
+          p1Free.className = 'person-free-val ' + (calc.livre1 >= 0 ? 'val-green' : 'val-red');
+        }
+        const p2Free = document.querySelector('[data-live="p2-free"]');
+        if (p2Free) {
+          p2Free.textContent = fmtBRL(calc.livre2);
+          p2Free.className = 'person-free-val ' + (calc.livre2 >= 0 ? 'val-green' : 'val-red');
+        }
+
+        // Status bar do modo fixo
+        const statusHost = document.querySelector('[data-live="fixed-status-host"]');
+        if (statusHost && m.division.mode === 'fixed') {
+          const diff = calc.saldo - (calc.cota1 + calc.cota2);
+          if (Math.abs(diff) < 0.01) {
+            statusHost.innerHTML = `<div class="status-bar status-ok"><span>100% do saldo distribuído</span></div>`;
+          } else if (diff > 0) {
+            statusHost.innerHTML = `
+              <div class="status-bar status-warn">
+                <span>Não alocado: ${fmtBRL(diff)}</span>
+                <button type="button" class="btn btn-primary btn-sm" data-action="distribute-remaining">Distribuir restante</button>
+              </div>
+            `;
+          } else {
+            statusHost.innerHTML = `<div class="status-bar status-err"><span>Excede o saldo em ${fmtBRL(Math.abs(diff))}</span></div>`;
+          }
+        }
+      }
+
+      // =========================================================================
+      // RENDERIZAÇÃO: ABA INDICADORES
+      // =========================================================================
+      function renderIndicadores() {
+        const container = document.getElementById('tabIndicadores');
+        const subTabsHtml = `
+          <div class="segmented full">
+            <button type="button" class="seg-btn ${indicatorSubTab === 'mensal' ? 'active' : ''}" data-action="set-ind-sub" data-val="mensal">Mensal</button>
+            <button type="button" class="seg-btn ${indicatorSubTab === 'geral' ? 'active' : ''}" data-action="set-ind-sub" data-val="geral">Geral</button>
+          </div>
+        `;
+
+        if (indicatorSubTab === 'geral') {
+          container.innerHTML = subTabsHtml + buildGeralHtml();
+          return;
+        }
+
+        const calc = computeMonthStats(state.currentMonth);
+        if (!calc) {
+          const prevYm = shiftYm(state.currentMonth, -1);
+          const hasPrev = Boolean(state.budgets[prevYm]);
+          container.innerHTML = subTabsHtml + `
+            <div class="card empty-state">
+              <h2 class="card-title">Nenhum orçamento em ${escapeHtml(formatYmLabel(state.currentMonth))}</h2>
+              <p class="muted-note" style="margin:0;max-width:300px;">Crie o planejamento deste mês copiando os dados do mês anterior ou iniciando com o padrão zerado.</p>
+              <div class="empty-state-actions">
+                ${hasPrev ? `<button type="button" class="btn btn-primary" data-action="copy-prev-month">Copiar de ${escapeHtml(formatYmLabel(prevYm))}</button>` : ''}
+                <button type="button" class="btn btn-secondary" data-action="start-default-month">Começar com padrão zerado</button>
+              </div>
+            </div>
+          `;
+          return;
+        }
+
+        const m = calc.m;
+        const pctComp = calc.totalReceitas > 0 ? ((calc.totalDespesas / calc.totalReceitas) * 100).toFixed(1) : '0.0';
+        const divSummary = m.division.mode === 'fixed' ? 'Valores fixos' : `${m.division.pctP1}% / ${m.division.pctP2}%`;
+
+        let fixedStatusHtml = '';
+        if (m.division.mode === 'fixed') {
+          const diff = calc.saldo - (calc.cota1 + calc.cota2);
+          if (Math.abs(diff) < 0.01) {
+            fixedStatusHtml = `<div class="status-bar status-ok"><span>100% do saldo distribuído</span></div>`;
+          } else if (diff > 0) {
+            fixedStatusHtml = `
+              <div class="status-bar status-warn">
+                <span>Não alocado: ${fmtBRL(diff)}</span>
+                <button type="button" class="btn btn-primary btn-sm" data-action="distribute-remaining">Distribuir restante</button>
+              </div>
+            `;
+          } else {
+            fixedStatusHtml = `<div class="status-bar status-err"><span>Excede o saldo em ${fmtBRL(Math.abs(diff))}</span></div>`;
+          }
+        }
+
+        const buildPersonCard = (key, name, cota, totalPersonal, livre, items) => {
+          const isOpen = personalAccordionOpen[key];
+          const itemsHtml = items.length > 0
+            ? items.map(it => `
+                <div class="record-row">
+                  <input type="text" class="input" value="${escapeHtml(it.desc)}" placeholder="Descrição" data-edit-personal="${key}" data-id="${escapeHtml(it.id)}" data-field="desc" />
+                  <input type="number" step="0.01" class="input input-num" value="${inputValAttr(it.value)}" placeholder="0,00" data-edit-personal="${key}" data-id="${escapeHtml(it.id)}" data-field="value" />
+                  <button type="button" class="del-btn" data-action="del-personal" data-person="${key}" data-id="${escapeHtml(it.id)}" aria-label="Excluir">✕</button>
+                </div>
+              `).join('')
+            : `<span class="muted-note">Nenhum item cadastrado.</span>`;
+
+          return `
+            <div class="person-card">
+              <div class="person-top">
+                <div>
+                  <div class="person-name">${escapeHtml(name)}</div>
+                  <div class="person-meta">
+                    Cota: <strong data-live="${key}-cota">${fmtBRL(cota)}</strong>${totalPersonal > 0 ? ` • Pessoal: -${fmtBRL(totalPersonal)}` : ''}
+                  </div>
+                </div>
+                <div class="person-free-wrap">
+                  <div class="person-free-label">Consumo livre</div>
+                  <div class="person-free-val ${livre >= 0 ? 'val-green' : 'val-red'}" data-live="${key}-free">${fmtBRL(livre)}</div>
+                </div>
+              </div>
+              <button type="button" class="accordion-toggle" aria-expanded="${isOpen ? 'true' : 'false'}" data-action="toggle-personal" data-person="${key}">
+                <span data-live="${key}-pers-label">Consumo pessoal (${items.length}) • ${fmtBRL(totalPersonal)}</span>
+                <span class="accordion-arrow">▾</span>
+              </button>
+              <div class="accordion-body ${isOpen ? 'open' : ''}">
+                ${itemsHtml}
+                <button type="button" class="btn btn-secondary btn-sm" data-action="add-personal" data-person="${key}">+ Adicionar item</button>
+              </div>
+            </div>
+          `;
+        };
+
+        const remCat = state.remainderCategory || 'Consumo';
+        const orderedCats = state.categories.filter(c => c !== remCat);
+        orderedCats.push(remCat);
+
+        const catRowsHtml = orderedCats.map(cat => {
+          const val = calc.byCat[cat] || 0;
+          const isRem = cat === remCat;
+          if (state.hideZeroCats && !isRem && Math.abs(val) < 0.005) return '';
+          const pct = calc.totalReceitas > 0 ? (val / calc.totalReceitas) * 100 : 0;
+          const barW = Math.min(100, Math.max(0, Math.abs(pct)));
+          const fillClass = isRem ? (val >= 0 ? 'green' : 'red') : '';
+          return `
+            <div class="cat-budget-row ${isRem ? 'remainder-row' : ''}">
+              <div class="cat-budget-top">
+                <span class="cat-budget-name">
+                  <span>${escapeHtml(cat)}</span>
+                  ${isRem ? '<span class="badge badge-gold">Restante</span>' : ''}
+                </span>
+                <span class="cat-budget-vals">
+                  <span class="cat-budget-pct">${pct.toFixed(1)}%</span>
+                  <span class="cat-budget-amt ${isRem ? (val >= 0 ? 'val-green' : 'val-red') : ''}">${fmtBRL(val)}</span>
+                </span>
+              </div>
+              <div class="progress-track">
+                <div class="progress-fill ${fillClass}" style="width:${barW.toFixed(1)}%"></div>
+              </div>
+            </div>
+          `;
+        }).join('');
+
+        container.innerHTML = subTabsHtml + `
+          <div class="kpi-grid">
+            <div class="kpi-card">
+              <span class="kpi-label">Receitas</span>
+              <span class="kpi-value val-green">${fmtBRL(calc.totalReceitas)}</span>
+              <span class="kpi-sub">${m.receitas.length} lançamento(s)</span>
+            </div>
+            <div class="kpi-card">
+              <span class="kpi-label">Despesas</span>
+              <span class="kpi-value">${fmtBRL(calc.totalDespesas)}</span>
+              <span class="kpi-sub">Fixas ${fmtBRL(calc.totalDespesasFixas)} + Parcelas ${fmtBRL(calc.totalParcelas)}</span>
+            </div>
+            <div class="kpi-card">
+              <span class="kpi-label">Saldo / Sobra</span>
+              <span class="kpi-value ${calc.saldo >= 0 ? 'val-green' : 'val-red'}">${fmtBRL(calc.saldo)}</span>
+              <span class="kpi-sub">${pctComp}% comprometido</span>
+            </div>
+            <div class="kpi-card">
+              <span class="kpi-label">Divisão</span>
+              <span class="kpi-value val-gold" style="font-size:15px;" data-live="div-summary">${divSummary}</span>
+              <span class="kpi-sub">${fmtBRL(calc.cota1)} / ${fmtBRL(calc.cota2)}</span>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h2 class="card-title">Divisão do Consumo</h2>
+                <p class="card-subtitle">Distribuição do saldo entre o casal</p>
+              </div>
+              <div class="segmented">
+                <button type="button" class="seg-btn ${m.division.mode === 'percent' ? 'active' : ''}" data-action="set-div-mode" data-val="percent">Percentual (%)</button>
+                <button type="button" class="seg-btn ${m.division.mode === 'fixed' ? 'active' : ''}" data-action="set-div-mode" data-val="fixed">Valores (R$)</button>
+              </div>
+            </div>
+
+            <div class="division-controls">
+              ${m.division.mode === 'percent' ? `
+                <div class="div-inputs-row">
+                  <div class="field-group">
+                    <label class="muted-note" for="inputDivPct1">${escapeHtml(state.person1Name)} (%)</label>
+                    <input id="inputDivPct1" type="number" step="1" min="0" max="100" class="input input-num" value="${m.division.pctP1}" />
+                  </div>
+                  <div class="field-group">
+                    <label class="muted-note" for="inputDivPct2">${escapeHtml(state.person2Name)} (%)</label>
+                    <input id="inputDivPct2" type="number" step="1" min="0" max="100" class="input input-num" value="${m.division.pctP2}" />
+                  </div>
+                </div>
+                <input id="sliderDivPct" type="range" min="0" max="100" step="1" value="${m.division.pctP1}" class="range-slider" aria-label="Proporção do casal" />
+                <div class="div-quick-row">
+                  <button type="button" class="btn btn-secondary btn-sm" data-action="div-50-50">50 / 50</button>
+                </div>
+              ` : `
+                <div class="div-inputs-row">
+                  <div class="field-group">
+                    <label class="muted-note" for="inputDivFixed1">${escapeHtml(state.person1Name)} (R$)</label>
+                    <input id="inputDivFixed1" type="number" step="0.01" min="0" class="input input-num" value="${inputValAttr(m.division.fixedP1)}" placeholder="0,00" />
+                  </div>
+                  <div class="field-group">
+                    <label class="muted-note" for="inputDivFixed2">${escapeHtml(state.person2Name)} (R$)</label>
+                    <input id="inputDivFixed2" type="number" step="0.01" min="0" class="input input-num" value="${inputValAttr(m.division.fixedP2)}" placeholder="0,00" />
+                  </div>
+                </div>
+                <div data-live="fixed-status-host">${fixedStatusHtml}</div>
+              `}
+            </div>
+
+            <div class="person-cards">
+              ${buildPersonCard('p1', state.person1Name, calc.cota1, calc.totalPersonal1, calc.livre1, m.personalP1)}
+              ${buildPersonCard('p2', state.person2Name, calc.cota2, calc.totalPersonal2, calc.livre2, m.personalP2)}
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h2 class="card-title">Orçamento por Categoria</h2>
+                <p class="card-subtitle">Despesas + parcelamentos ativos</p>
+              </div>
+              <label class="toggle-inline">
+                <input type="checkbox" id="chkHideZeroCats" ${state.hideZeroCats ? 'checked' : ''} />
+                <span>Ocultar zeradas</span>
+              </label>
+            </div>
+            <div class="cat-budget-list">${catRowsHtml}</div>
+          </div>
+        `;
+      }
+
+      function buildGeralHtml() {
+        const months = Object.keys(state.budgets).sort();
+        const statsList = months.map(ym => ({ ym, stats: computeMonthStats(ym) })).filter(x => x.stats);
+        const count = Math.max(1, statsList.length);
+
+        const avgRec = statsList.reduce((s, x) => s + x.stats.totalReceitas, 0) / count;
+        const avgDesp = statsList.reduce((s, x) => s + x.stats.totalDespesas, 0) / count;
+        const avgSaldo = statsList.reduce((s, x) => s + x.stats.saldo, 0) / count;
+        const totalParcRestante = state.installments
+          .map(p => getInstallmentInfo(p, state.currentMonth))
+          .reduce((s, i) => s + i.valorRestante, 0);
+
+        const recentMonths = statsList.slice(-6);
+        const maxEvo = Math.max(100, ...recentMonths.map(x => Math.max(x.stats.totalReceitas, x.stats.totalDespesas, Math.abs(x.stats.saldo))));
+        const svgW = 440, svgH = 180, padL = 14, padR = 14, padT = 18, padB = 30;
+        const chartH = svgH - padT - padB;
+        const slotW = (svgW - padL - padR) / Math.max(1, recentMonths.length);
+
+        const evoBars = recentMonths.map((item, idx) => {
+          const cx = padL + idx * slotW + slotW / 2;
+          const bw = Math.min(14, slotW * 0.22);
+          const hRec = Math.max(2, (item.stats.totalReceitas / maxEvo) * chartH);
+          const hDesp = Math.max(2, (item.stats.totalDespesas / maxEvo) * chartH);
+          const hSal = Math.max(2, (Math.abs(item.stats.saldo) / maxEvo) * chartH);
+          const salColor = item.stats.saldo >= 0 ? '#c9a227' : '#ef4444';
+          return `
+            <g>
+              <rect x="${(cx - bw * 1.6).toFixed(1)}" y="${(padT + chartH - hRec).toFixed(1)}" width="${bw.toFixed(1)}" height="${hRec.toFixed(1)}" rx="3" fill="#10b981" />
+              <rect x="${(cx - bw * 0.5).toFixed(1)}" y="${(padT + chartH - hDesp).toFixed(1)}" width="${bw.toFixed(1)}" height="${hDesp.toFixed(1)}" rx="3" fill="#64748b" />
+              <rect x="${(cx + bw * 0.6).toFixed(1)}" y="${(padT + chartH - hSal).toFixed(1)}" width="${bw.toFixed(1)}" height="${hSal.toFixed(1)}" rx="3" fill="${salColor}" />
+              <text x="${cx.toFixed(1)}" y="${svgH - 10}" text-anchor="middle" font-size="10.5" fill="currentColor" opacity="0.75">${escapeHtml(formatYmLabel(item.ym))}</text>
+            </g>
+          `;
+        }).join('');
+
+        const catTotals = {};
+        state.categories.forEach(c => { catTotals[c] = 0; });
+        statsList.forEach(x => {
+          state.categories.forEach(c => { catTotals[c] += toNum(x.stats.byCat[c]); });
+        });
+
+        const remCat = state.remainderCategory || 'Consumo';
+        const catItems = state.categories.map(c => ({
+          cat: c,
+          val: geralCatMode === 'avg' ? (catTotals[c] / count) : catTotals[c]
+        })).filter(it => Math.abs(it.val) > 0.01 || it.cat === remCat);
+
+        const maxCat = Math.max(1, ...catItems.map(i => Math.abs(i.val)));
+        const catDistHtml = catItems.map(it => {
+          const isRem = it.cat === remCat;
+          const w = Math.min(100, (Math.abs(it.val) / maxCat) * 100);
+          return `
+            <div class="cat-budget-row">
+              <div class="cat-budget-top">
+                <span class="cat-budget-name">
+                  <span>${escapeHtml(it.cat)}</span>
+                  ${isRem ? '<span class="badge badge-gold">Restante</span>' : ''}
+                </span>
+                <span class="cat-budget-amt ${isRem ? (it.val >= 0 ? 'val-green' : 'val-red') : ''}">${fmtBRL(it.val)}</span>
+              </div>
+              <div class="progress-track">
+                <div class="progress-fill ${isRem ? 'green' : ''}" style="width:${w.toFixed(1)}%"></div>
+              </div>
+            </div>
+          `;
+        }).join('');
+
+        const next6 = [];
+        for (let i = 0; i < 6; i++) {
+          const ym = shiftYm(state.currentMonth, i);
+          const total = getActiveInstallmentsForMonth(ym).reduce((s, info) => s + toNum(info.parc.value), 0);
+          next6.push({ ym, total });
+        }
+        const maxParc6 = Math.max(100, ...next6.map(x => x.total));
+        const pSlotW = (svgW - padL - padR) / 6;
+        const parcBars = next6.map((item, idx) => {
+          const cx = padL + idx * pSlotW + pSlotW / 2;
+          const bw = Math.min(28, pSlotW * 0.48);
+          const bh = Math.max(3, (item.total / maxParc6) * chartH);
+          const y = padT + chartH - bh;
+          return `
+            <g>
+              <rect x="${(cx - bw / 2).toFixed(1)}" y="${y.toFixed(1)}" width="${bw.toFixed(1)}" height="${bh.toFixed(1)}" rx="5" fill="#c9a227" />
+              <text x="${cx.toFixed(1)}" y="${Math.max(12, y - 5).toFixed(1)}" text-anchor="middle" font-size="10" font-weight="700" fill="currentColor">${item.total > 0 ? Math.round(item.total) : '0'}</text>
+              <text x="${cx.toFixed(1)}" y="${svgH - 10}" text-anchor="middle" font-size="10.5" fill="currentColor" opacity="0.75">${escapeHtml(formatYmLabel(item.ym))}</text>
+            </g>
+          `;
+        }).join('');
+
+        return `
+          <div class="kpi-grid">
+            <div class="kpi-card">
+              <span class="kpi-label">Média Receitas</span>
+              <span class="kpi-value val-green">${fmtBRL(avgRec)}</span>
+              <span class="kpi-sub">${statsList.length} mês(es)</span>
+            </div>
+            <div class="kpi-card">
+              <span class="kpi-label">Média Despesas</span>
+              <span class="kpi-value">${fmtBRL(avgDesp)}</span>
+              <span class="kpi-sub">Fixas + parcelas</span>
+            </div>
+            <div class="kpi-card">
+              <span class="kpi-label">Média Saldo</span>
+              <span class="kpi-value ${avgSaldo >= 0 ? 'val-green' : 'val-red'}">${fmtBRL(avgSaldo)}</span>
+              <span class="kpi-sub">Sobra média</span>
+            </div>
+            <div class="kpi-card">
+              <span class="kpi-label">Restante Parcelas</span>
+              <span class="kpi-value val-gold">${fmtBRL(totalParcRestante)}</span>
+              <span class="kpi-sub">${state.installments.length} parcelamento(s)</span>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h2 class="card-title">Evolução dos Orçamentos</h2>
+                <p class="card-subtitle">Receitas, Despesas e Saldo (até 6 meses)</p>
+              </div>
+            </div>
+            <div class="chart-wrap">
+              <svg class="chart-svg" viewBox="0 0 ${svgW} ${svgH}" role="img" aria-label="Evolução dos Orçamentos">
+                <line x1="${padL}" y1="${padT + chartH}" x2="${svgW - padR}" y2="${padT + chartH}" stroke="currentColor" opacity="0.15" />
+                ${evoBars}
+              </svg>
+            </div>
+            <div class="chart-legend">
+              <span><i class="legend-dot" style="background:#10b981;"></i>Receitas</span>
+              <span><i class="legend-dot" style="background:#64748b;"></i>Despesas</span>
+              <span><i class="legend-dot" style="background:#c9a227;"></i>Saldo</span>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h2 class="card-title">Distribuição por Categoria</h2>
+                <p class="card-subtitle">Consolidado dos meses salvos</p>
+              </div>
+              <div class="segmented">
+                <button type="button" class="seg-btn ${geralCatMode === 'avg' ? 'active' : ''}" data-action="set-geral-cat-mode" data-val="avg">Média</button>
+                <button type="button" class="seg-btn ${geralCatMode === 'total' ? 'active' : ''}" data-action="set-geral-cat-mode" data-val="total">Total</button>
+              </div>
+            </div>
+            <div class="cat-budget-list">${catDistHtml}</div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h2 class="card-title">Parcelamentos — Próximos 6 meses</h2>
+                <p class="card-subtitle">Comprometimento mensal (R$)</p>
+              </div>
+            </div>
+            <div class="chart-wrap">
+              <svg class="chart-svg" viewBox="0 0 ${svgW} ${svgH}" role="img" aria-label="Parcelamentos Próximos 6 meses">
+                <line x1="${padL}" y1="${padT + chartH}" x2="${svgW - padR}" y2="${padT + chartH}" stroke="currentColor" opacity="0.15" />
+                ${parcBars}
+              </svg>
+            </div>
+          </div>
+        `;
+      }
+
+      // =========================================================================
+      // RENDERIZAÇÃO: ABA REGISTROS
+      // =========================================================================
+      function renderRegistros() {
+        const container = document.getElementById('tabRegistros');
+        const calc = computeMonthStats(state.currentMonth);
+
+        if (!calc) {
+          const prevYm = shiftYm(state.currentMonth, -1);
+          const hasPrev = Boolean(state.budgets[prevYm]);
+          container.innerHTML = `
+            <div class="card empty-state">
+              <h2 class="card-title">Sem registros em ${escapeHtml(formatYmLabel(state.currentMonth))}</h2>
+              <p class="muted-note" style="margin:0;">Crie o orçamento deste mês para lançar receitas e despesas.</p>
+              <div class="empty-state-actions">
+                ${hasPrev ? `<button type="button" class="btn btn-primary" data-action="copy-prev-month">Copiar de ${escapeHtml(formatYmLabel(prevYm))}</button>` : ''}
+                <button type="button" class="btn btn-secondary" data-action="start-default-month">Começar com padrão zerado</button>
+              </div>
+            </div>
+          `;
+          return;
+        }
+
+        const m = calc.m;
+        const recRows = m.receitas.length > 0
+          ? m.receitas.map(r => `
+              <div class="record-row">
+                <input type="text" class="input" value="${escapeHtml(r.desc)}" placeholder="Descrição da receita" data-edit-rec="${escapeHtml(r.id)}" data-field="desc" />
+                <input type="number" step="0.01" class="input input-num" value="${inputValAttr(r.value)}" placeholder="0,00" data-edit-rec="${escapeHtml(r.id)}" data-field="value" />
+                <button type="button" class="del-btn" data-action="del-rec" data-id="${escapeHtml(r.id)}" aria-label="Excluir receita">✕</button>
+              </div>
+            `).join('')
+          : `<p class="muted-note" style="margin:0 0 10px;">Nenhuma receita cadastrada.</p>`;
+
+        const filterLabel = expenseFilterCat === 'ALL' ? 'Todas as categorias' : expenseFilterCat;
+        const filtered = expenseFilterCat === 'ALL' ? m.despesas.slice() : m.despesas.filter(d => d.categoria === expenseFilterCat);
+
+        const groupsMap = {};
+        filtered.forEach(d => {
+          if (!groupsMap[d.categoria]) groupsMap[d.categoria] = [];
+          groupsMap[d.categoria].push(d);
+        });
+
+        const dir = state.sortDir === 'asc' ? 1 : -1;
+        const sortItems = (arr) => arr.sort((a, b) => {
+          if (state.sortBy === 'value') return (toNum(a.value) - toNum(b.value)) * dir;
+          return String(a.desc || '').localeCompare(String(b.desc || ''), 'pt-BR') * dir;
+        });
+
+        const groupKeys = Object.keys(groupsMap).sort((a, b) => {
+          if (state.sortBy === 'value') {
+            const sumA = groupsMap[a].reduce((s, d) => s + toNum(d.value), 0);
+            const sumB = groupsMap[b].reduce((s, d) => s + toNum(d.value), 0);
+            return (sumA - sumB) * dir;
+          }
+          return a.localeCompare(b, 'pt-BR') * dir;
+        });
+
+        const groupsHtml = groupKeys.length > 0
+          ? groupKeys.map(cat => {
+              const items = sortItems(groupsMap[cat]);
+              const subtotal = items.reduce((s, d) => s + toNum(d.value), 0);
+              const itemsHtml = items.map(d => `
+                <div class="expense-item-row">
+                  <input type="text" class="input" value="${escapeHtml(d.desc)}" placeholder="Descrição" data-edit-desp="${escapeHtml(d.id)}" data-field="desc" />
+                  <input type="number" step="0.01" class="input input-num" value="${inputValAttr(d.value)}" placeholder="0,00" data-edit-desp="${escapeHtml(d.id)}" data-field="value" />
+                  <button type="button" class="del-btn" data-action="del-desp" data-id="${escapeHtml(d.id)}" aria-label="Excluir despesa">✕</button>
+                  <div class="expense-cat-mini">
+                    <span class="muted-note">Categoria:</span>
+                    <button type="button" class="picklist-trigger compact" data-action="pick-desp-cat" data-id="${escapeHtml(d.id)}">
+                      <span class="picklist-trigger-text">${escapeHtml(d.categoria)}</span>
+                      <span class="picklist-trigger-arrow">▾</span>
+                    </button>
+                  </div>
+                </div>
+              `).join('');
+
+              return `
+                <div class="expense-group">
+                  <div class="expense-group-header">
+                    <span class="expense-group-title">
+                      <span>${escapeHtml(cat)}</span>
+                      <span class="badge badge-muted">${items.length}</span>
+                    </span>
+                    <strong style="font-variant-numeric:tabular-nums;" data-live-cat-sub="${escapeHtml(cat)}">${fmtBRL(subtotal)}</strong>
+                  </div>
+                  <div class="expense-group-body">${itemsHtml}</div>
+                </div>
+              `;
+            }).join('')
+          : `<p class="muted-note" style="margin:0;">Nenhuma despesa encontrada.</p>`;
+
+        const activeParcsHtml = calc.activeParcs.length > 0
+          ? calc.activeParcs.map(info => `
+              <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 0;border-bottom:1px solid var(--border);">
+                <div>
+                  <div style="font-weight:600;font-size:13px;">${escapeHtml(info.parc.desc)}</div>
+                  <div class="muted-note">${escapeHtml(info.parc.categoria)} • ${escapeHtml(info.parc.pessoa || 'Ambos')} • Parcela ${info.parcelaAtual}/${info.efetivas}</div>
+                </div>
+                <strong style="font-variant-numeric:tabular-nums;">${fmtBRL(info.parc.value)}</strong>
+              </div>
+            `).join('')
+          : `<span class="muted-note">Nenhum parcelamento ativo em ${escapeHtml(formatYmLabel(state.currentMonth))}.</span>`;
+
+        const arrow = state.sortDir === 'asc' ? '↑' : '↓';
+
+        container.innerHTML = `
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h2 class="card-title">Receitas</h2>
+                <p class="card-subtitle">Total: <strong class="val-green" data-live="reg-total-rec">${fmtBRL(calc.totalReceitas)}</strong></p>
+              </div>
+              <button type="button" class="btn btn-primary btn-sm" data-action="add-rec">+ Adicionar receita</button>
+            </div>
+            <div>${recRows}</div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h2 class="card-title">Despesas</h2>
+                <p class="card-subtitle">Fixas: <strong data-live="reg-total-desp">${fmtBRL(calc.totalDespesasFixas)}</strong></p>
+              </div>
+              <button type="button" class="btn btn-primary btn-sm" data-action="add-desp">+ Adicionar despesa</button>
+            </div>
+
+            <div class="expense-toolbar">
+              <button type="button" class="picklist-trigger" data-action="pick-exp-filter">
+                <span class="picklist-trigger-text">${escapeHtml(filterLabel)}</span>
+                <span class="picklist-trigger-arrow">▾</span>
+              </button>
+              <button type="button" class="sort-btn ${state.sortBy === 'alpha' ? 'active' : ''}" data-action="sort-exp" data-by="alpha" title="Ordenar alfabeticamente">
+                A-Z ${state.sortBy === 'alpha' ? arrow : ''}
+              </button>
+              <button type="button" class="sort-btn ${state.sortBy === 'value' ? 'active' : ''}" data-action="sort-exp" data-by="value" title="Ordenar por valor">
+                R$ ${state.sortBy === 'value' ? arrow : ''}
+              </button>
+            </div>
+
+            <div>${groupsHtml}</div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h2 class="card-title">Parcelamentos ativos neste mês</h2>
+                <p class="card-subtitle">Entrando automaticamente: <strong class="val-gold">${fmtBRL(calc.totalParcelas)}</strong></p>
+              </div>
+              <button type="button" class="btn btn-secondary btn-sm" data-action="go-tab" data-tab="parcelamentos">Gerenciar</button>
+            </div>
+            <div>${activeParcsHtml}</div>
+          </div>
+        `;
+      }
+
+      // =========================================================================
+      // RENDERIZAÇÃO: ABA PARCELAMENTOS
+      // =========================================================================
+      function renderParcelamentos() {
+        const container = document.getElementById('tabParcelamentos');
+        const allInfos = state.installments.map(p => getInstallmentInfo(p, state.currentMonth));
+        const activeInfos = allInfos.filter(i => i.status === 'ativa');
+        const activeTotal = activeInfos.reduce((s, i) => s + toNum(i.parc.value), 0);
+        const totalRemaining = allInfos.reduce((s, i) => s + i.valorRestante, 0);
+
+        const filtered = parcelFilter === 'ALL' ? allInfos : allInfos.filter(i => i.status === parcelFilter);
+
+        const statusBadge = (st) => {
+          if (st === 'ativa') return '<span class="badge badge-green">Ativa</span>';
+          if (st === 'futura') return '<span class="badge badge-blue">Futura</span>';
+          return '<span class="badge badge-muted">Quitada</span>';
+        };
+
+        const cardsHtml = filtered.length > 0
+          ? filtered.map(info => `
+              <div class="parc-card">
+                <div class="parc-top">
+                  <div>
+                    <h3 class="parc-title">${escapeHtml(info.parc.desc)}</h3>
+                    <div class="parc-badges">
+                      <span class="badge badge-gold">${escapeHtml(info.parc.categoria)}</span>
+                      <span class="badge badge-muted">${escapeHtml(info.parc.pessoa || 'Ambos')}</span>
+                      ${statusBadge(info.status)}
+                    </div>
+                  </div>
+                  <div class="parc-val">${fmtBRL(info.parc.value)}<div class="muted-note" style="font-weight:500;">/mês</div></div>
+                </div>
+                <div class="parc-meta-grid">
+                  <div class="parc-meta-item">
+                    <span>Parcela</span>
+                    <strong>${info.status === 'ativa' ? `${info.parcelaAtual}/${info.efetivas}` : `${info.efetivas}x efet.`}</strong>
+                  </div>
+                  <div class="parc-meta-item">
+                    <span>Período</span>
+                    <strong>${escapeHtml(formatYmLabel(info.parc.inicio))} – ${escapeHtml(formatYmLabel(info.ultimoMes))}</strong>
+                  </div>
+                  <div class="parc-meta-item">
+                    <span>Restante</span>
+                    <strong>${fmtBRL(info.valorRestante)}</strong>
+                  </div>
+                </div>
+                <div class="parc-actions">
+                  <button type="button" class="btn btn-secondary btn-sm" data-action="edit-parc" data-id="${escapeHtml(info.parc.id)}">Editar</button>
+                  <button type="button" class="btn btn-outline-danger btn-sm" data-action="del-parc" data-id="${escapeHtml(info.parc.id)}">Excluir</button>
+                </div>
+              </div>
+            `).join('')
+          : `<div class="card empty-state"><span class="muted-note">Nenhum parcelamento cadastrado neste filtro.</span></div>`;
+
+        const projRows = [];
+        for (let i = 0; i < 6; i++) {
+          const ym = shiftYm(state.currentMonth, i);
+          const list = getActiveInstallmentsForMonth(ym);
+          const sum = list.reduce((s, info) => s + toNum(info.parc.value), 0);
+          projRows.push(`
+            <div style="display:flex;align-items:center;justify-content:space-between;padding:7px 0;border-bottom:1px solid var(--border);font-size:13px;">
+              <span><strong>${escapeHtml(formatYmLabel(ym))}</strong> <span class="muted-note">(${list.length} ativa${list.length === 1 ? '' : 's'})</span></span>
+              <strong style="font-variant-numeric:tabular-nums;" class="${sum > 0 ? 'val-gold' : 'muted-note'}">${fmtBRL(sum)}</strong>
+            </div>
+          `);
+        }
+
+        container.innerHTML = `
+          <div class="card">
+            <div class="card-header" style="margin-bottom:12px;">
+              <div>
+                <h2 class="card-title">Compras Parceladas</h2>
+                <p class="card-subtitle">Incorporadas automaticamente no mês ativo</p>
+              </div>
+              <button type="button" class="btn btn-primary btn-sm" data-action="add-parc">+ Novo parcelamento</button>
+            </div>
+            <div class="parc-summary-bar">
+              <div class="parc-summary-item">
+                <span>No mês</span>
+                <strong class="val-gold">${fmtBRL(activeTotal)}</strong>
+              </div>
+              <div class="parc-summary-item">
+                <span>Saldo restante</span>
+                <strong>${fmtBRL(totalRemaining)}</strong>
+              </div>
+              <div class="parc-summary-item">
+                <span>Ativas</span>
+                <strong class="val-green">${activeInfos.length}</strong>
+              </div>
+            </div>
+            <div class="segmented full">
+              <button type="button" class="seg-btn ${parcelFilter === 'ALL' ? 'active' : ''}" data-action="set-parc-filter" data-val="ALL">Todas</button>
+              <button type="button" class="seg-btn ${parcelFilter === 'ativa' ? 'active' : ''}" data-action="set-parc-filter" data-val="ativa">Ativas</button>
+              <button type="button" class="seg-btn ${parcelFilter === 'futura' ? 'active' : ''}" data-action="set-parc-filter" data-val="futura">Futuras</button>
+              <button type="button" class="seg-btn ${parcelFilter === 'quitada' ? 'active' : ''}" data-action="set-parc-filter" data-val="quitada">Quitadas</button>
+            </div>
+          </div>
+
+          <div class="parc-list">${cardsHtml}</div>
+
+          <div class="card">
+            <div class="card-header" style="margin-bottom:8px;">
+              <div>
+                <h2 class="card-title">Projeção (próximos 6 meses)</h2>
+                <p class="card-subtitle">Total comprometido por mês</p>
+              </div>
+            </div>
+            <div>${projRows.join('')}</div>
+          </div>
+        `;
+      }
+
+      // =========================================================================
+      // RENDERIZAÇÃO: DEFINIÇÕES
+      // =========================================================================
+      function renderIconSettingsBox() {
+        const box = document.getElementById('iconSettingsBox');
+        if (!box) return;
+        const uri = getLogoUri();
+        const isCustom = Boolean(state.customLogo);
+        box.innerHTML = `
+          <div class="icon-preview-row">
+            <img src="${uri}" alt="Ícone atual" class="icon-preview-img" />
+            <div>
+              <div style="font-weight:700;font-size:14px;">Planejamento Financeiro</div>
+              <div class="muted-note">Ícone do cabeçalho e do aplicativo</div>
+            </div>
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <button type="button" class="btn btn-secondary btn-sm" data-action="choose-logo">Escolher imagem</button>
+            ${isCustom ? '<button type="button" class="btn btn-outline-danger btn-sm" data-action="restore-logo">Restaurar padrão</button>' : ''}
+          </div>
+        `;
+      }
+
+      function renderSettingsLists() {
+        renderIconSettingsBox();
+
+        const inp1 = document.getElementById('inputPerson1Name');
+        const inp2 = document.getElementById('inputPerson2Name');
+        if (inp1) inp1.value = state.person1Name;
+        if (inp2) inp2.value = state.person2Name;
+
+        const remCat = state.remainderCategory || 'Consumo';
+        const lblRem = document.getElementById('lblRemainderCat');
+        if (lblRem) lblRem.textContent = remCat;
+        const hint = document.getElementById('remainderHint');
+        if (hint) hint.textContent = `"${remCat}" fica fixa ao final recebendo a sobra do orçamento.`;
+
+        const catList = document.getElementById('categoriesManageList');
+        if (catList) {
+          catList.innerHTML = state.categories.map((cat, idx) => {
+            const isRem = cat === remCat;
+            const isLastEditable = idx === state.categories.length - 2;
+            return `
+              <div class="cat-manage-row">
+                <input type="text" class="input" value="${escapeHtml(cat)}" data-cat-rename="${escapeHtml(cat)}" />
+                ${!isRem ? `
+                  <button type="button" class="icon-btn" style="width:30px;height:30px;" data-action="move-cat" data-idx="${idx}" data-dir="-1" ${idx === 0 ? 'disabled' : ''} title="Subir">↑</button>
+                  <button type="button" class="icon-btn" style="width:30px;height:30px;" data-action="move-cat" data-idx="${idx}" data-dir="1" ${isLastEditable ? 'disabled' : ''} title="Descer">↓</button>
+                  <button type="button" class="del-btn" style="width:30px;height:30px;" data-action="del-cat" data-cat="${escapeHtml(cat)}" title="Excluir">✕</button>
+                ` : '<span class="badge badge-gold">Restante</span>'}
+              </div>
+            `;
+          }).join('');
+        }
+
+        const monthsList = document.getElementById('savedMonthsList');
+        if (monthsList) {
+          const months = Object.keys(state.budgets).sort().reverse();
+          monthsList.innerHTML = months.length > 0
+            ? months.map(ym => `
+                <div class="month-manage-row">
+                  <div>
+                    <strong>${escapeHtml(formatYmLabel(ym))}</strong>
+                    ${ym === state.currentMonth ? ' <span class="badge badge-gold">Atual</span>' : ''}
+                  </div>
+                  <button type="button" class="btn btn-outline-danger btn-sm" data-action="del-month" data-ym="${escapeHtml(ym)}">Apagar</button>
+                </div>
+              `).join('')
+            : '<span class="muted-note">Nenhum mês salvo.</span>';
+        }
+      }
+
+      // =========================================================================
+      // NAVEGAÇÃO E RENDERIZAÇÃO GERAL
+      // =========================================================================
+      function switchTab(tab) {
+        activeTab = tab;
+        document.querySelectorAll('.view-section').forEach(sec => sec.classList.remove('active'));
+        document.querySelectorAll('.nav-btn').forEach(btn => btn.classList.toggle('active', btn.dataset.tab === tab));
+
+        if (tab === 'indicadores') document.getElementById('tabIndicadores').classList.add('active');
+        if (tab === 'registros') document.getElementById('tabRegistros').classList.add('active');
+        if (tab === 'parcelamentos') document.getElementById('tabParcelamentos').classList.add('active');
+
+        renderAll();
+      }
+
+      function renderAll() {
+        document.getElementById('currentMonthLabel').textContent = formatYmLabel(state.currentMonth);
+        if (activeTab === 'indicadores') renderIndicadores();
+        else if (activeTab === 'registros') renderRegistros();
+        else if (activeTab === 'parcelamentos') renderParcelamentos();
+      }
+
+      // =========================================================================
+      // EVENTOS (DELEGAÇÃO GLOBAL)
+      // =========================================================================
+      function bindEvents() {
+        document.getElementById('btnOpenSettings').addEventListener('click', () => {
+          renderSettingsLists();
+          openModal('settingsModal');
+        });
+
+        document.getElementById('btnPrevMonth').addEventListener('click', () => {
+          state.currentMonth = shiftYm(state.currentMonth, -1);
+          saveState();
+          renderAll();
+        });
+
+        document.getElementById('btnNextMonth').addEventListener('click', () => {
+          state.currentMonth = shiftYm(state.currentMonth, 1);
+          saveState();
+          renderAll();
+        });
+
+        document.getElementById('btnOpenMonthPicker').addEventListener('click', () => {
+          openMonthPicker('Selecionar Mês e Ano', state.currentMonth, (ym) => {
+            state.currentMonth = ym;
+            saveState();
+            renderAll();
+          });
+        });
+
+        document.getElementById('btnYmPrevYear').addEventListener('click', () => {
+          ymPickerYear -= 1;
+          renderMonthPickerGrid();
+        });
+
+        document.getElementById('btnYmNextYear').addEventListener('click', () => {
+          ymPickerYear += 1;
+          renderMonthPickerGrid();
+        });
+
+        document.getElementById('ymMonthsGrid').addEventListener('click', (e) => {
+          const btn = e.target.closest('[data-pick-ym]');
+          if (!btn) return;
+          const ym = btn.dataset.pickYm;
+          const cb = ymPickerCallback;
+          ymPickerCallback = null;
+          closeModal('monthPickerModal');
+          if (typeof cb === 'function') cb(ym);
+        });
+
+        document.getElementById('picklistOptions').addEventListener('click', (e) => {
+          const opt = e.target.closest('[data-pick-val]');
+          if (!opt) return;
+          const val = opt.dataset.pickVal;
+          const cb = picklistCallback;
+          picklistCallback = null;
+          closeModal('picklistModal');
+          if (typeof cb === 'function') cb(val);
+        });
+
+        document.querySelectorAll('.nav-btn').forEach(btn => {
+          btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+        });
+
+        document.getElementById('btnConfirmOk').addEventListener('click', () => {
+          const cb = confirmCallback;
+          confirmCallback = null;
+          closeModal('confirmModal');
+          if (typeof cb === 'function') cb();
+        });
+
+        document.getElementById('inputCustomLogoFile').addEventListener('change', (e) => {
+          const file = e.target.files && e.target.files[0];
+          if (file) handleCustomLogoFile(file);
+          e.target.value = '';
+        });
+
+        document.getElementById('inputImportBackup').addEventListener('change', (e) => {
+          const file = e.target.files && e.target.files[0];
+          if (file) handleImportFile(file);
+          e.target.value = '';
+        });
+
+        document.getElementById('btnSaveParcel').addEventListener('click', () => {
+          const id = document.getElementById('parcId').value;
+          const desc = document.getElementById('parcDesc').value.trim() || 'Parcelamento';
+          const categoria = document.getElementById('parcCatVal').value || state.categories[0] || state.remainderCategory;
+          const pessoa = document.getElementById('parcPessoaVal').value || 'Ambos';
+          const value = Math.max(0, toNum(document.getElementById('parcVal').value));
+          const inicio = document.getElementById('parcStartVal').value || state.currentMonth;
+          const qtdParcelas = Math.max(1, parseInt(document.getElementById('parcQtd').value, 10) || 1);
+          const adiantadas = Math.max(0, Math.min(qtdParcelas, parseInt(document.getElementById('parcAdv').value, 10) || 0));
+
+          if (id) {
+            const idx = state.installments.findIndex(p => p.id === id);
+            if (idx !== -1) state.installments[idx] = { id, desc, categoria, pessoa, value, inicio, qtdParcelas, adiantadas };
+          } else {
+            state.installments.push({ id: uid('parc'), desc, categoria, pessoa, value, inicio, qtdParcelas, adiantadas });
+          }
+
+          saveState();
+          closeModal('parcelModal');
+          renderAll();
+        });
+
+        document.getElementById('btnAddCategory').addEventListener('click', () => {
+          const inp = document.getElementById('inputNewCategory');
+          const name = inp.value.trim();
+          if (!name || state.categories.includes(name)) return;
+          const remCat = state.remainderCategory || 'Consumo';
+          state.categories = state.categories.filter(c => c !== remCat);
+          state.categories.push(name, remCat);
+          inp.value = '';
+          saveState();
+          renderSettingsLists();
+          renderAll();
+        });
+
+        // Cliques globais (fechar modais e data-action)
+        document.addEventListener('click', (e) => {
+          const closeBtn = e.target.closest('[data-close-modal]');
+          if (closeBtn) {
+            closeModal(closeBtn.dataset.closeModal);
+            return;
+          }
+          if (e.target.classList && e.target.classList.contains('modal-backdrop')) {
+            closeModal(e.target.id);
+            return;
+          }
+
+          const btn = e.target.closest('[data-action]');
+          if (!btn) return;
+          const action = btn.dataset.action;
+
+          if (action === 'set-theme') {
+            state.theme = btn.dataset.val === 'dark' ? 'dark' : 'light';
+            saveState();
+            applyTheme();
+            return;
+          }
+          if (action === 'set-ind-sub') {
+            indicatorSubTab = btn.dataset.val;
+            renderIndicadores();
+            return;
+          }
+          if (action === 'set-geral-cat-mode') {
+            geralCatMode = btn.dataset.val;
+            renderIndicadores();
+            return;
+          }
+          if (action === 'go-tab') {
+            switchTab(btn.dataset.tab);
+            return;
+          }
+          if (action === 'copy-prev-month') {
+            const prevYm = shiftYm(state.currentMonth, -1);
+            if (state.budgets[prevYm]) {
+              const copy = safeJsonParse(JSON.stringify(state.budgets[prevYm]));
+              if (copy) {
+                state.budgets[state.currentMonth] = normalizeMonthBudget(copy, state.categories);
+                saveState();
+                renderAll();
+              }
+            }
+            return;
+          }
+          if (action === 'start-default-month') {
+            state.budgets[state.currentMonth] = createDefaultBudget();
+            saveState();
+            renderAll();
+            return;
+          }
+          if (action === 'set-div-mode') {
+            const m = state.budgets[state.currentMonth];
+            if (!m) return;
+            const newMode = btn.dataset.val;
+            if (newMode === 'fixed' && m.division.mode !== 'fixed') {
+              const calc = computeMonthStats(state.currentMonth);
+              if (calc && m.division.fixedP1 === 0 && m.division.fixedP2 === 0) {
+                m.division.fixedP1 = Number((calc.saldo * (m.division.pctP1 / 100)).toFixed(2));
+                m.division.fixedP2 = Number((calc.saldo * (m.division.pctP2 / 100)).toFixed(2));
+              }
+            }
+            m.division.mode = newMode;
+            saveState();
+            renderIndicadores();
+            return;
+          }
+          if (action === 'div-50-50') {
+            const m = state.budgets[state.currentMonth];
+            if (!m) return;
+            m.division.pctP1 = 50;
+            m.division.pctP2 = 50;
+            saveState();
+            renderIndicadores();
+            return;
+          }
+          if (action === 'distribute-remaining') {
+            const calc = computeMonthStats(state.currentMonth);
+            if (!calc) return;
+            const diff = calc.saldo - (calc.cota1 + calc.cota2);
+            if (diff > 0) {
+              calc.m.division.fixedP1 = Number((calc.cota1 + diff / 2).toFixed(2));
+              calc.m.division.fixedP2 = Number((calc.cota2 + diff / 2).toFixed(2));
+              saveState();
+              renderIndicadores();
+            }
+            return;
+          }
+          if (action === 'toggle-personal') {
+            const p = btn.dataset.person;
+            personalAccordionOpen[p] = !personalAccordionOpen[p];
+            renderIndicadores();
+            return;
+          }
+          if (action === 'add-personal') {
+            const p = btn.dataset.person;
+            const m = state.budgets[state.currentMonth];
+            if (!m) return;
+            personalAccordionOpen[p] = true;
+            (p === 'p1' ? m.personalP1 : m.personalP2).push({ id: uid('per'), desc: '', value: 0 });
+            saveState();
+            renderIndicadores();
+            return;
+          }
+          if (action === 'del-personal') {
+            const p = btn.dataset.person;
+            const id = btn.dataset.id;
+            const m = state.budgets[state.currentMonth];
+            if (!m) return;
+            const list = p === 'p1' ? m.personalP1 : m.personalP2;
+            const item = list.find(x => x.id === id);
+            openConfirm('Excluir consumo pessoal', `Deseja remover "${item && item.desc ? item.desc : 'este item'}"?`, () => {
+              if (p === 'p1') m.personalP1 = m.personalP1.filter(x => x.id !== id);
+              else m.personalP2 = m.personalP2.filter(x => x.id !== id);
+              saveState();
+              renderIndicadores();
+            }, 'Excluir');
+            return;
+          }
+          if (action === 'add-rec') {
+            const m = state.budgets[state.currentMonth];
+            if (!m) return;
+            m.receitas.push({ id: uid('rec'), desc: '', value: 0 });
+            saveState();
+            renderRegistros();
+            return;
+          }
+          if (action === 'del-rec') {
+            const id = btn.dataset.id;
+            const m = state.budgets[state.currentMonth];
+            if (!m) return;
+            const item = m.receitas.find(x => x.id === id);
+            openConfirm('Excluir receita', `Deseja remover "${item && item.desc ? item.desc : 'esta receita'}"?`, () => {
+              m.receitas = m.receitas.filter(x => x.id !== id);
+              saveState();
+              renderRegistros();
+            }, 'Excluir');
+            return;
+          }
+          if (action === 'add-desp') {
+            const m = state.budgets[state.currentMonth];
+            if (!m) return;
+            const cat = expenseFilterCat !== 'ALL' ? expenseFilterCat : (state.categories[0] || state.remainderCategory);
+            m.despesas.push({ id: uid('desp'), desc: '', categoria: cat, value: 0 });
+            saveState();
+            renderRegistros();
+            return;
+          }
+          if (action === 'del-desp') {
+            const id = btn.dataset.id;
+            const m = state.budgets[state.currentMonth];
+            if (!m) return;
+            const item = m.despesas.find(x => x.id === id);
+            openConfirm('Excluir despesa', `Deseja remover "${item && item.desc ? item.desc : 'esta despesa'}"?`, () => {
+              m.despesas = m.despesas.filter(x => x.id !== id);
+              saveState();
+              renderRegistros();
+            }, 'Excluir');
+            return;
+          }
+          if (action === 'pick-exp-filter') {
+            const opts = [{ value: 'ALL', label: 'Todas as categorias' }].concat(state.categories.map(c => ({ value: c, label: c })));
+            openPicklist('Filtrar por Categoria', opts, expenseFilterCat, (val) => {
+              expenseFilterCat = val;
+              renderRegistros();
+            });
+            return;
+          }
+          if (action === 'pick-desp-cat') {
+            const id = btn.dataset.id;
+            const m = state.budgets[state.currentMonth];
+            if (!m) return;
+            const item = m.despesas.find(d => d.id === id);
+            if (!item) return;
+            openPicklist('Categoria da Despesa', state.categories, item.categoria, (val) => {
+              item.categoria = val;
+              saveState();
+              renderRegistros();
+            });
+            return;
+          }
+          if (action === 'sort-exp') {
+            const by = btn.dataset.by;
+            if (state.sortBy === by) state.sortDir = state.sortDir === 'asc' ? 'desc' : 'asc';
+            else { state.sortBy = by; state.sortDir = 'asc'; }
+            saveState();
+            renderRegistros();
+            return;
+          }
+          if (action === 'add-parc') { openParcelModal(null); return; }
+          if (action === 'edit-parc') { openParcelModal(btn.dataset.id); return; }
+          if (action === 'del-parc') {
+            const id = btn.dataset.id;
+            const item = state.installments.find(p => p.id === id);
+            openConfirm('Excluir parcelamento', `Deseja remover "${item && item.desc ? item.desc : 'este parcelamento'}"?`, () => {
+              state.installments = state.installments.filter(p => p.id !== id);
+              saveState();
+              renderParcelamentos();
+            }, 'Excluir');
+            return;
+          }
+          if (action === 'set-parc-filter') {
+            parcelFilter = btn.dataset.val;
+            renderParcelamentos();
+            return;
+          }
+          if (action === 'pick-parc-cat') {
+            const cur = document.getElementById('parcCatVal').value;
+            openPicklist('Categoria do Parcelamento', state.categories, cur, (val) => {
+              document.getElementById('parcCatVal').value = val;
+              document.getElementById('lblParcCat').textContent = val;
+            });
+            return;
+          }
+          if (action === 'pick-parc-pessoa') {
+            const cur = document.getElementById('parcPessoaVal').value;
+            const opts = ['Ambos', state.person1Name, state.person2Name];
+            openPicklist('Pessoa', opts, cur, (val) => {
+              document.getElementById('parcPessoaVal').value = val;
+              document.getElementById('lblParcPessoa').textContent = val;
+            });
+            return;
+          }
+          if (action === 'pick-parc-start') {
+            const cur = document.getElementById('parcStartVal').value || state.currentMonth;
+            openMonthPicker('Mês da 1ª Parcela', cur, (ym) => {
+              document.getElementById('parcStartVal').value = ym;
+              document.getElementById('lblParcStart').textContent = formatYmLabel(ym);
+            });
+            return;
+          }
+          if (action === 'pick-remainder-cat') {
+            openPicklist('Categoria do Restante', state.categories, state.remainderCategory, (val) => {
+              state.remainderCategory = val;
+              state.categories = state.categories.filter(c => c !== val);
+              state.categories.push(val);
+              saveState();
+              renderSettingsLists();
+              renderAll();
+            });
+            return;
+          }
+          if (action === 'move-cat') {
+            const idx = parseInt(btn.dataset.idx, 10);
+            const dir = parseInt(btn.dataset.dir, 10);
+            const target = idx + dir;
+            if (target >= 0 && target < state.categories.length - 1) {
+              const tmp = state.categories[idx];
+              state.categories[idx] = state.categories[target];
+              state.categories[target] = tmp;
+              saveState();
+              renderSettingsLists();
+              renderAll();
+            }
+            return;
+          }
+          if (action === 'del-cat') {
+            const cat = btn.dataset.cat;
+            if (cat === state.remainderCategory) return;
+            openConfirm('Excluir categoria', `Deseja excluir a categoria "${cat}"? Os registros vinculados serão movidos para "${state.remainderCategory}".`, () => {
+              state.categories = state.categories.filter(c => c !== cat);
+              const fallback = state.remainderCategory;
+              Object.values(state.budgets).forEach(b => {
+                b.despesas.forEach(d => { if (d.categoria === cat) d.categoria = fallback; });
+              });
+              state.installments.forEach(p => { if (p.categoria === cat) p.categoria = fallback; });
+              if (expenseFilterCat === cat) expenseFilterCat = 'ALL';
+              saveState();
+              renderSettingsLists();
+              renderAll();
+            }, 'Excluir');
+            return;
+          }
+          if (action === 'del-month') {
+            const ym = btn.dataset.ym;
+            openConfirm('Apagar mês', `Deseja apagar todos os dados de ${formatYmLabel(ym)}?`, () => {
+              delete state.budgets[ym];
+              saveState();
+              renderSettingsLists();
+              renderAll();
+            }, 'Apagar');
+            return;
+          }
+          if (action === 'choose-logo') {
+            document.getElementById('inputCustomLogoFile').click();
+            return;
+          }
+          if (action === 'restore-logo') {
+            state.customLogo = '';
+            saveState();
+            applyLogoEverywhere();
+            showToast('Ícone padrão restaurado!');
+            return;
+          }
+          if (action === 'export-json') { exportJSON(); return; }
+          if (action === 'export-csv') { exportCSV(); return; }
+          if (action === 'import-backup') {
+            document.getElementById('inputImportBackup').click();
+            return;
+          }
+        });
+
+        // Inputs em tempo real (preservando foco!)
+        document.addEventListener('input', (e) => {
+          const t = e.target;
+          if (!t) return;
+
+          if (t.id === 'inputPerson1Name' || t.id === 'inputPerson2Name') {
+            const oldP1 = state.person1Name;
+            const oldP2 = state.person2Name;
+            const val = t.value.trim();
+            if (t.id === 'inputPerson1Name') {
+              state.person1Name = val || 'Pessoa 1';
+              state.installments.forEach(p => { if (p.pessoa === oldP1) p.pessoa = state.person1Name; });
+            } else {
+              state.person2Name = val || 'Pessoa 2';
+              state.installments.forEach(p => { if (p.pessoa === oldP2) p.pessoa = state.person2Name; });
+            }
+            saveState();
+            renderAll();
+            return;
+          }
+
+          if (t.dataset.editRec) {
+            const m = state.budgets[state.currentMonth];
+            if (!m) return;
+            const item = m.receitas.find(x => x.id === t.dataset.editRec);
+            if (!item) return;
+            if (t.dataset.field === 'desc') item.desc = t.value;
+            else item.value = toNum(t.value);
+            saveState();
+            refreshLiveNumbers();
+            return;
+          }
+
+          if (t.dataset.editDesp) {
+            const m = state.budgets[state.currentMonth];
+            if (!m) return;
+            const item = m.despesas.find(x => x.id === t.dataset.editDesp);
+            if (!item) return;
+            if (t.dataset.field === 'desc') item.desc = t.value;
+            else item.value = toNum(t.value);
+            saveState();
+            refreshLiveNumbers();
+            return;
+          }
+
+          if (t.dataset.editPersonal) {
+            const m = state.budgets[state.currentMonth];
+            if (!m) return;
+            const list = t.dataset.editPersonal === 'p1' ? m.personalP1 : m.personalP2;
+            const item = list.find(x => x.id === t.dataset.id);
+            if (!item) return;
+            if (t.dataset.field === 'desc') item.desc = t.value;
+            else item.value = toNum(t.value);
+            saveState();
+            refreshLiveNumbers();
+            return;
+          }
+
+          if (t.id === 'inputDivPct1' || t.id === 'inputDivPct2' || t.id === 'sliderDivPct') {
+            const m = state.budgets[state.currentMonth];
+            if (!m) return;
+            let p1 = m.division.pctP1;
+            if (t.id === 'inputDivPct2') {
+              const p2 = Math.max(0, Math.min(100, toNum(t.value)));
+              p1 = Number((100 - p2).toFixed(2));
+            } else {
+              p1 = Math.max(0, Math.min(100, toNum(t.value)));
+            }
+            m.division.pctP1 = p1;
+            m.division.pctP2 = Number((100 - p1).toFixed(2));
+            const i1 = document.getElementById('inputDivPct1');
+            const i2 = document.getElementById('inputDivPct2');
+            const sl = document.getElementById('sliderDivPct');
+            if (i1 && t !== i1) i1.value = m.division.pctP1;
+            if (i2 && t !== i2) i2.value = m.division.pctP2;
+            if (sl && t !== sl) sl.value = m.division.pctP1;
+            saveState();
+            refreshLiveNumbers();
+            return;
+          }
+
+          if (t.id === 'inputDivFixed1' || t.id === 'inputDivFixed2') {
+            const m = state.budgets[state.currentMonth];
+            if (!m) return;
+            if (t.id === 'inputDivFixed1') m.division.fixedP1 = Math.max(0, toNum(t.value));
+            else m.division.fixedP2 = Math.max(0, toNum(t.value));
+            saveState();
+            refreshLiveNumbers();
+          }
+        });
+
+        // Change events (checkbox, renomear categoria)
+        document.addEventListener('change', (e) => {
+          const t = e.target;
+          if (!t) return;
+
+          if (t.id === 'chkHideZeroCats') {
+            state.hideZeroCats = t.checked;
+            saveState();
+            renderIndicadores();
+            return;
+          }
+
+          if (t.dataset.catRename) {
+            const oldName = t.dataset.catRename;
+            const newName = t.value.trim();
+            if (!newName || newName === oldName || state.categories.includes(newName)) {
+              t.value = oldName;
+              return;
+            }
+            const idx = state.categories.indexOf(oldName);
+            if (idx !== -1) state.categories[idx] = newName;
+            if (state.remainderCategory === oldName) state.remainderCategory = newName;
+            Object.values(state.budgets).forEach(b => {
+              b.despesas.forEach(d => { if (d.categoria === oldName) d.categoria = newName; });
+            });
+            state.installments.forEach(p => { if (p.categoria === oldName) p.categoria = newName; });
+            if (expenseFilterCat === oldName) expenseFilterCat = newName;
+            saveState();
+            renderSettingsLists();
+            renderAll();
+          }
+        });
+      }
+
+      // =========================================================================
+      // INICIALIZAÇÃO
+      // =========================================================================
+      function init() {
+        bindEvents();
+        applyTheme();
+        applyLogoEverywhere();
+        renderAll();
+      }
+
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', init);
+      } else {
+        init();
+      }
+    })();
+  </script>
+</body>
+</html>
