@@ -8,9 +8,9 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <meta name="apple-mobile-web-app-title" content="Planejamento Financeiro" />
   <title>Planejamento Financeiro</title>
-  <link id="faviconLink" rel="icon" type="image/svg+xml" href="" />
-  <link id="appleTouchIcon" rel="apple-touch-icon" href="" />
-  <link id="manifestLink" rel="manifest" href="" />
+  <link id="faviconLink" rel="icon" type="image/png" sizes="192x192" />
+  <link id="appleTouchIcon" rel="apple-touch-icon" sizes="180x180" />
+  <link id="manifestLink" rel="manifest" />
   <style>
     :root {
       --bg: #f5f5f7;
@@ -678,51 +678,303 @@
     }
 
     /* PARCELAMENTOS */
+    .btn-gold-soft {
+      background: var(--gold-soft);
+      color: var(--gold);
+      border: 1px solid var(--gold-border);
+    }
+    .btn-gold-soft:hover { filter: brightness(0.97); }
+    .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+    .progress-fill.gold-grad {
+      background: linear-gradient(90deg, var(--gold), var(--gold-accent));
+    }
+    .progress-fill.blue { background: var(--blue); }
+
     .parc-summary-bar {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 8px;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 9px;
       margin-bottom: 12px;
     }
     .parc-summary-item {
       background: var(--surface-alt);
       border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 10px;
+      border-radius: 13px;
+      padding: 11px 12px;
       display: flex;
       flex-direction: column;
       gap: 2px;
+      min-width: 0;
     }
     .parc-summary-item span { font-size: 11px; color: var(--text-muted); font-weight: 600; }
-    .parc-summary-item strong { font-size: 13px; font-weight: 800; font-variant-numeric: tabular-nums; }
+    .parc-summary-item strong {
+      font-size: 14px;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
 
-    .parc-list { display: flex; flex-direction: column; gap: 12px; }
+    .parc-list { display: flex; flex-direction: column; gap: 13px; }
     .parc-card {
+      position: relative;
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 14px 16px;
-      box-shadow: var(--shadow-sm);
+      border-radius: 18px;
+      padding: 15px 15px 13px 18px;
+      box-shadow: 0 3px 12px rgba(15, 23, 42, 0.06);
       display: flex;
       flex-direction: column;
-      gap: 10px;
+      gap: 12px;
+      overflow: hidden;
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
     }
-    .parc-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; }
-    .parc-title { font-size: 14.5px; font-weight: 700; margin: 0 0 5px; }
-    .parc-badges { display: flex; flex-wrap: wrap; gap: 6px; }
-    .parc-val { font-size: 15px; font-weight: 800; font-variant-numeric: tabular-nums; text-align: right; white-space: nowrap; }
+    html[data-theme="dark"] .parc-card {
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.34);
+    }
+    .parc-card::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      width: 4px;
+      background: var(--border-strong);
+    }
+    .parc-card.is-ativa::before { background: var(--green); }
+    .parc-card.is-futura::before { background: var(--blue); }
+    .parc-card.is-quitada { opacity: 0.84; }
+
+    .parc-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
+    .parc-heading { min-width: 0; flex: 1; }
+    .parc-title {
+      font-size: 15.5px;
+      font-weight: 750;
+      letter-spacing: -0.01em;
+      margin: 0 0 6px;
+      color: var(--text);
+      line-height: 1.25;
+      word-break: break-word;
+    }
+    .parc-badges { display: flex; flex-wrap: wrap; gap: 5px; }
+    .parc-val-wrap { text-align: right; flex-shrink: 0; }
+    .parc-val {
+      font-size: 16.5px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+      color: var(--text);
+    }
+    .parc-val-sub {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin-top: 1px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .parc-progress-block { display: flex; flex-direction: column; gap: 5px; }
+    .parc-progress-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 11.5px;
+      color: var(--text-secondary);
+      font-weight: 600;
+    }
+    .parc-progress-top strong {
+      font-size: 11.5px;
+      color: var(--text);
+      font-variant-numeric: tabular-nums;
+    }
+
     .parc-meta-grid {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 8px;
-      padding: 10px;
-      background: var(--surface-alt);
-      border-radius: 10px;
-      font-size: 11.5px;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1.18fr);
+      gap: 6px;
     }
-    .parc-meta-item span { display: block; color: var(--text-muted); margin-bottom: 2px; }
-    .parc-meta-item strong { font-size: 12px; font-variant-numeric: tabular-nums; }
-    .parc-actions { display: flex; justify-content: flex-end; gap: 8px; }
+    .parc-meta-item {
+      padding: 8px 8px;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      min-width: 0;
+    }
+    .parc-meta-item span {
+      display: block;
+      font-size: 10px;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin-bottom: 2px;
+      text-transform: uppercase;
+      letter-spacing: 0.02em;
+    }
+    .parc-meta-item strong {
+      display: block;
+      font-size: 11.5px;
+      font-weight: 750;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .parc-adv-banner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 8px 11px;
+      border-radius: 11px;
+      background: var(--gold-soft);
+      border: 1px solid var(--gold-border);
+      font-size: 12px;
+      color: var(--text);
+      flex-wrap: wrap;
+    }
+    .parc-adv-info {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      min-width: 0;
+      flex: 1;
+    }
+    .parc-adv-info svg { color: var(--gold); flex-shrink: 0; }
+    .parc-adv-link {
+      border: none;
+      background: transparent;
+      color: var(--gold);
+      font-size: 11.5px;
+      font-weight: 700;
+      font-family: inherit;
+      cursor: pointer;
+      padding: 2px 4px;
+      text-decoration: underline;
+      text-underline-offset: 2px;
+      white-space: nowrap;
+    }
+
+    .parc-actions {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
+      flex-wrap: wrap;
+    }
+    .parc-actions-left, .parc-actions-right {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .parc-total-preview {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 10px 12px;
+      border-radius: 12px;
+      background: var(--gold-soft);
+      border: 1px solid var(--gold-border);
+      flex-wrap: wrap;
+    }
+    .parc-total-preview span:first-child { font-size: 12px; font-weight: 600; color: var(--text-secondary); }
+    .parc-total-preview strong { font-size: 16px; font-weight: 800; color: var(--gold); font-variant-numeric: tabular-nums; }
+
+    /* MODAL DE ADIANTAMENTO */
+    .adv-chips-row { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 2px; }
+    .adv-chip { padding: 5px 10px; font-size: 12px; }
+    .adv-strategy-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .adv-strategy-card {
+      border: 1.5px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--text);
+      border-radius: 13px;
+      padding: 11px 12px;
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      font-family: inherit;
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
+    .adv-strategy-card strong { font-size: 13px; font-weight: 750; color: var(--text); }
+    .adv-strategy-card span { font-size: 11.5px; color: var(--text-muted); line-height: 1.32; }
+    .adv-strategy-card.active {
+      border-color: var(--gold);
+      background: var(--gold-soft);
+    }
+    .adv-strategy-card.active strong { color: var(--gold); }
+
+    .adv-sim-box {
+      padding: 12px 13px;
+      border-radius: 14px;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .adv-sim-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 12px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      color: var(--text-secondary);
+    }
+    .adv-sim-grid { display: flex; flex-direction: column; gap: 6px; }
+    .adv-sim-row {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 12.5px;
+    }
+    .adv-sim-row span { color: var(--text-secondary); }
+    .adv-sim-row strong { font-variant-numeric: tabular-nums; text-align: right; }
+
+    .adv-expense-box {
+      padding: 11px 12px;
+      border-radius: 13px;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+    .adv-expense-toggle { font-size: 13px; font-weight: 600; color: var(--text); }
+    .adv-expense-month-wrap { display: flex; flex-direction: column; gap: 7px; padding-top: 8px; border-top: 1px dashed var(--border-strong); }
+
+    .adv-history-section {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+    }
+    .adv-history-list { display: flex; flex-direction: column; gap: 8px; }
+    .adv-history-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 9px 11px;
+      border-radius: 12px;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+    }
+    .adv-history-meta { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+    .adv-history-title { display: flex; align-items: center; flex-wrap: wrap; gap: 5px; font-size: 13px; font-variant-numeric: tabular-nums; }
 
     /* GRÁFICOS SVG */
     .chart-wrap { width: 100%; overflow-x: auto; }
@@ -1342,15 +1594,36 @@
             <label class="field-label" for="parcQtd">Qtd parcelas</label>
             <input id="parcQtd" type="number" step="1" min="1" class="input input-num" value="1" />
           </div>
-          <div class="field-group">
+          <div id="parcAdvGroup" class="field-group">
             <label class="field-label" for="parcAdv">Adiantadas</label>
             <input id="parcAdv" type="number" step="1" min="0" class="input input-num" value="0" />
           </div>
         </div>
+
+        <div id="parcTotalPreview" class="parc-total-preview"></div>
+        <div id="parcAdvManagedNote" class="status-bar status-warn" style="display:none;font-size:12px;"></div>
       </div>
       <div class="modal-footer">
         <button type="button" class="btn btn-secondary" data-close-modal="parcelModal">Cancelar</button>
         <button id="btnSaveParcel" type="button" class="btn btn-primary">Salvar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL DE ADIANTAMENTO DE PARCELAMENTO -->
+  <div id="advanceParcelModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-label="Adiantar parcelamento">
+    <div class="modal-panel">
+      <div class="modal-header">
+        <div style="min-width:0;">
+          <h2 class="modal-title">Adiantar parcelamento</h2>
+          <p id="advModalSubtitle" class="info-header-sub" style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;"></p>
+        </div>
+        <button type="button" class="icon-btn" data-close-modal="advanceParcelModal" aria-label="Fechar">×</button>
+      </div>
+      <div id="advanceParcelModalBody" class="modal-body" style="gap:14px;"></div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-close-modal="advanceParcelModal">Cancelar</button>
+        <button id="btnConfirmAdvance" type="button" class="btn btn-primary">Confirmar adiantamento</button>
       </div>
     </div>
   </div>
@@ -1653,6 +1926,13 @@
         return MONTH_NAMES[m - 1] + ' ' + y;
       }
 
+      function formatYmShort(ym) {
+        const parts = String(ym || DEFAULT_MONTH).split('-');
+        const y = String(parseInt(parts[0], 10) || 2026).slice(-2);
+        const m = Math.max(1, Math.min(12, parseInt(parts[1], 10) || 12));
+        return MONTH_NAMES[m - 1] + '/' + y;
+      }
+
       let toastTimer = null;
       function showToast(msg) {
         const el = document.getElementById('toastEl');
@@ -1803,19 +2083,69 @@
           ? obj.currentMonth
           : (budgets[DEFAULT_MONTH] ? DEFAULT_MONTH : (Object.keys(budgets).sort().pop() || DEFAULT_MONTH));
 
+        const normalizeInstallmentAdvances = (rawAdvs, legacyAdvCount, unitVal, inicioYm, qtdParcelas) => {
+          if (Array.isArray(rawAdvs)) {
+            return rawAdvs
+              .filter(a => a && typeof a === 'object')
+              .map(a => {
+                const kind = a.kind === 'valor' ? 'valor' : 'parcelas';
+                const strategy = a.strategy === 'valor' ? 'valor' : 'prazo';
+                const parcelas = Math.max(0, parseInt(a.parcelas ?? 0, 10) || 0);
+                const valor = Math.max(0, round2(toNum(a.valor ?? a.value ?? 0)));
+                const applyMonth = (a.applyMonth && /^\d{4}-\d{2}$/.test(a.applyMonth)) ? a.applyMonth : inicioYm;
+                const expenseMonth = (a.expenseMonth && /^\d{4}-\d{2}$/.test(a.expenseMonth)) ? a.expenseMonth : '';
+                return {
+                  id: a.id ? String(a.id) : uid('adv'),
+                  kind,
+                  parcelas,
+                  valor,
+                  strategy,
+                  applyMonth,
+                  expenseMonth,
+                  expenseId: a.expenseId ? String(a.expenseId) : '',
+                  createdAt: a.createdAt ? String(a.createdAt) : ''
+                };
+              })
+              .filter(a => (a.kind === 'parcelas' && a.parcelas > 0) || a.valor > 0);
+          }
+          const clampedLegacy = Math.max(0, Math.min(qtdParcelas, legacyAdvCount));
+          if (clampedLegacy > 0) {
+            return [{
+              id: uid('adv'),
+              kind: 'parcelas',
+              parcelas: clampedLegacy,
+              valor: round2(clampedLegacy * unitVal),
+              strategy: 'prazo',
+              applyMonth: inicioYm,
+              expenseMonth: '',
+              expenseId: '',
+              createdAt: ''
+            }];
+          }
+          return [];
+        };
+
         const rawInst = Array.isArray(obj.installments) ? obj.installments : [];
         const installments = rawInst.map(p => {
           const cat = String((p && (p.categoria ?? p.category)) || fallbackCat);
-          return {
+          const value = Math.max(0, round2(toNum(p && (p.value ?? p.valor))));
+          const qtdParcelas = Math.max(1, parseInt(p && (p.qtdParcelas ?? 1), 10) || 1);
+          const legacyAdv = Math.max(0, parseInt(p && (p.adiantadas ?? 0), 10) || 0);
+          const inicio = (p && /^\d{4}-\d{2}$/.test(p.inicio)) ? p.inicio : DEFAULT_MONTH;
+          const adiantamentos = normalizeInstallmentAdvances(p && p.adiantamentos, legacyAdv, value, inicio, qtdParcelas);
+          const inst = {
             id: (p && p.id) ? String(p.id) : uid('parc'),
             desc: String((p && (p.desc ?? p.descricao)) || ''),
             categoria: categories.includes(cat) ? cat : fallbackCat,
             pessoa: mapPersonCodeToDisplay(p && p.pessoa, person1Name, person2Name),
-            value: Math.max(0, toNum(p && (p.value ?? p.valor))),
-            qtdParcelas: Math.max(1, parseInt(p && (p.qtdParcelas ?? 1), 10) || 1),
-            adiantadas: Math.max(0, parseInt(p && (p.adiantadas ?? 0), 10) || 0),
-            inicio: (p && /^\d{4}-\d{2}$/.test(p.inicio)) ? p.inicio : DEFAULT_MONTH
+            value,
+            qtdParcelas,
+            adiantadas: legacyAdv,
+            inicio,
+            adiantamentos
           };
+          syncInstallmentLegacyField(inst);
+          return inst;
         });
 
         return {
@@ -1854,6 +2184,8 @@
       let ymPickerSelectedYm = state.currentMonth;
       let ymPickerCallback = null;
       let manifestBlobUrl = null;
+      let manifestRenderSeq = 0;
+      let advModalState = null;
 
       // =========================================================================
       // TEMA, ÍCONE E MANIFEST SILENCIOSO
@@ -1862,7 +2194,7 @@
         return state.customLogo || DEFAULT_LOGO_URI;
       }
 
-      function applyTheme() {
+      function applyTheme(skipManifest) {
         const isDark = state.theme === 'dark';
         document.documentElement.setAttribute('data-theme', isDark ? 'dark' : 'light');
         const meta = document.getElementById('metaThemeColor');
@@ -1871,12 +2203,96 @@
         const btnD = document.getElementById('btnThemeDark');
         if (btnL) btnL.classList.toggle('active', !isDark);
         if (btnD) btnD.classList.toggle('active', isDark);
-        updateManifestSilently();
+        if (!skipManifest) updateManifestSilently();
       }
 
       function getCustomLogoKind() {
         if (!state.customLogo) return 'none';
         return state.customLogo.startsWith('data:image/png') ? 'png' : 'legacy';
+      }
+
+      function composeFramedLogoDataUrl(img, targetSize) {
+        const size = targetSize || 384;
+        const canvas = document.createElement('canvas');
+        canvas.width = size;
+        canvas.height = size;
+        const ctx = canvas.getContext('2d');
+        ctx.clearRect(0, 0, size, size);
+        ctx.imageSmoothingEnabled = true;
+        ctx.imageSmoothingQuality = 'high';
+
+        const outerInset = Math.max(2, Math.round(size * 0.005));
+        const outerSize = size - outerInset * 2;
+        const outerR = Math.round(size * 0.22);
+        const borderW = Math.round(size * 0.05);
+        const padW = Math.round(size * 0.044);
+
+        // Camada 1: borda externa em tons de dourado com cantos arredondados
+        const goldGrad = ctx.createLinearGradient(0, 0, size, size);
+        goldGrad.addColorStop(0, '#f6e6b0');
+        goldGrad.addColorStop(0.32, '#d4af37');
+        goldGrad.addColorStop(0.68, '#b68a1c');
+        goldGrad.addColorStop(1, '#e5c158');
+        drawRoundedRectPath(ctx, outerInset, outerInset, outerSize, outerSize, outerR);
+        ctx.fillStyle = goldGrad;
+        ctx.fill();
+        ctx.strokeStyle = 'rgba(145, 108, 16, 0.48)';
+        ctx.lineWidth = Math.max(1.5, size * 0.004);
+        ctx.stroke();
+
+        // Camada 2: padding interno suave (#fdfaf2) concêntrico
+        const padInset = outerInset + borderW;
+        const padSize = size - padInset * 2;
+        const padR = Math.max(8, outerR - borderW);
+        drawRoundedRectPath(ctx, padInset, padInset, padSize, padSize, padR);
+        ctx.fillStyle = '#fdfaf2';
+        ctx.fill();
+
+        // Camada 3: imagem recortada centralizada com cantos arredondados
+        const imgInset = padInset + padW;
+        const imgSize = size - imgInset * 2;
+        const imgR = Math.max(6, padR - padW);
+        ctx.save();
+        drawRoundedRectPath(ctx, imgInset, imgInset, imgSize, imgSize, imgR);
+        ctx.clip();
+        const iw = img.naturalWidth || img.width || imgSize;
+        const ih = img.naturalHeight || img.height || imgSize;
+        const scale = Math.max(imgSize / iw, imgSize / ih);
+        const dw = iw * scale;
+        const dh = ih * scale;
+        ctx.drawImage(img, imgInset + (imgSize - dw) / 2, imgInset + (imgSize - dh) / 2, dw, dh);
+        ctx.restore();
+
+        // Filete dourado sutil ao redor da foto para definição em fundos claros
+        drawRoundedRectPath(ctx, imgInset, imgInset, imgSize, imgSize, imgR);
+        ctx.strokeStyle = 'rgba(201, 162, 39, 0.42)';
+        ctx.lineWidth = Math.max(1.5, size * 0.005);
+        ctx.stroke();
+
+        return canvas.toDataURL('image/png');
+      }
+
+      function migrateLegacyLogoIfNeeded(onDone) {
+        if (getCustomLogoKind() !== 'legacy') {
+          if (typeof onDone === 'function') onDone();
+          return;
+        }
+        try {
+          const img = new Image();
+          img.onload = () => {
+            try {
+              state.customLogo = composeFramedLogoDataUrl(img, 384);
+              saveState();
+            } catch (_) {}
+            if (typeof onDone === 'function') onDone();
+          };
+          img.onerror = () => {
+            if (typeof onDone === 'function') onDone();
+          };
+          img.src = state.customLogo;
+        } catch (_) {
+          if (typeof onDone === 'function') onDone();
+        }
       }
 
       function applyLogoEverywhere() {
@@ -1905,64 +2321,132 @@
         updateManifestSilently();
       }
 
-      function renderPngIcon(uri, size, cb, fillBg) {
-        try {
-          const shouldFillBg = fillBg !== false;
-          const img = new Image();
-          img.onload = () => {
-            try {
-              const canvas = document.createElement('canvas');
-              canvas.width = size;
-              canvas.height = size;
-              const ctx = canvas.getContext('2d');
-              if (shouldFillBg) {
-                ctx.fillStyle = '#fdfaf2';
-                ctx.fillRect(0, 0, size, size);
-              } else {
-                ctx.clearRect(0, 0, size, size);
-              }
-              ctx.drawImage(img, 0, 0, size, size);
-              cb(canvas.toDataURL('image/png'));
-            } catch (_) { cb(uri); }
-          };
-          img.onerror = () => cb(uri);
-          img.src = uri;
-        } catch (_) { cb(uri); }
+      function drawPwaIconCanvas(img, size, variant, isCustomPng) {
+        const canvas = document.createElement('canvas');
+        canvas.width = size;
+        canvas.height = size;
+        const ctx = canvas.getContext('2d');
+        ctx.imageSmoothingEnabled = true;
+        ctx.imageSmoothingQuality = 'high';
+
+        if (variant === 'any') {
+          ctx.clearRect(0, 0, size, size);
+          ctx.drawImage(img, 0, 0, size, size);
+          return canvas.toDataURL('image/png');
+        }
+
+        if (variant === 'maskable') {
+          const grad = ctx.createRadialGradient(
+            size * 0.5, size * 0.4, size * 0.08,
+            size * 0.5, size * 0.5, size * 0.72
+          );
+          grad.addColorStop(0, '#fffdf8');
+          grad.addColorStop(0.65, '#f7eed9');
+          grad.addColorStop(1, '#f0e2c2');
+          ctx.fillStyle = grad;
+          ctx.fillRect(0, 0, size, size);
+
+          // Escala de 62% mantém todos os 4 cantos arredondados dentro do círculo seguro de 80% do W3C
+          const scale = isCustomPng ? 0.62 : 0.72;
+          const drawSize = Math.round(size * scale);
+          const offset = Math.round((size - drawSize) / 2);
+          ctx.save();
+          ctx.shadowColor = 'rgba(145, 108, 16, 0.22)';
+          ctx.shadowBlur = Math.round(size * 0.035);
+          ctx.shadowOffsetY = Math.round(size * 0.012);
+          ctx.drawImage(img, offset, offset, drawSize, drawSize);
+          ctx.restore();
+          return canvas.toDataURL('image/png');
+        }
+
+        // variant === 'apple' (180x180 opaco com respiro harmonioso)
+        const grad = ctx.createRadialGradient(
+          size * 0.5, size * 0.38, size * 0.08,
+          size * 0.5, size * 0.5, size * 0.72
+        );
+        grad.addColorStop(0, '#fffdf8');
+        grad.addColorStop(1, '#f5ebd4');
+        ctx.fillStyle = grad;
+        ctx.fillRect(0, 0, size, size);
+
+        const scale = isCustomPng ? 0.82 : 0.84;
+        const drawSize = Math.round(size * scale);
+        const offset = Math.round((size - drawSize) / 2);
+        ctx.save();
+        ctx.shadowColor = 'rgba(145, 108, 16, 0.18)';
+        ctx.shadowBlur = Math.round(size * 0.03);
+        ctx.shadowOffsetY = Math.round(size * 0.01);
+        ctx.drawImage(img, offset, offset, drawSize, drawSize);
+        ctx.restore();
+        return canvas.toDataURL('image/png');
       }
 
       function updateManifestSilently() {
         try {
           if (typeof Blob === 'undefined' || typeof URL === 'undefined' || !URL.createObjectURL) return;
+          const seq = ++manifestRenderSeq;
           const uri = getLogoUri();
           const isCustomPng = getCustomLogoKind() === 'png';
           const bg = state.theme === 'dark' ? '#0f1115' : '#f5f5f7';
-          renderPngIcon(uri, 192, (png192Any) => {
-            renderPngIcon(uri, 192, (png192Opaque) => {
-              renderPngIcon(uri, 512, (png512Opaque) => {
-                try {
-                  const appleLink = document.getElementById('appleTouchIcon');
-                  if (appleLink && png192Opaque.startsWith('data:image/png')) appleLink.href = png192Opaque;
-                  const manifest = {
-                    name: 'Planejamento Financeiro',
-                    short_name: 'Planejamento',
-                    start_url: '.',
-                    display: 'standalone',
-                    background_color: bg,
-                    theme_color: bg,
-                    icons: [
-                      { src: png192Any, sizes: '192x192', type: 'image/png', purpose: 'any' },
-                      { src: png512Opaque, sizes: '512x512', type: 'image/png', purpose: 'any maskable' }
-                    ]
-                  };
-                  const blob = new Blob([JSON.stringify(manifest)], { type: 'application/manifest+json' });
-                  if (manifestBlobUrl) { try { URL.revokeObjectURL(manifestBlobUrl); } catch (_) {} }
-                  manifestBlobUrl = URL.createObjectURL(blob);
-                  const link = document.getElementById('manifestLink');
-                  if (link) link.href = manifestBlobUrl;
-                } catch (_) {}
-              }, true);
-            }, true);
-          }, !isCustomPng);
+
+          const img = new Image();
+          img.onload = () => {
+            if (seq !== manifestRenderSeq) return;
+            try {
+              const any192 = drawPwaIconCanvas(img, 192, 'any', isCustomPng);
+              const any512 = drawPwaIconCanvas(img, 512, 'any', isCustomPng);
+              const mask192 = drawPwaIconCanvas(img, 192, 'maskable', isCustomPng);
+              const mask512 = drawPwaIconCanvas(img, 512, 'maskable', isCustomPng);
+              const apple180 = drawPwaIconCanvas(img, 180, 'apple', isCustomPng);
+
+              const favLink = document.getElementById('faviconLink');
+              if (favLink && any192.startsWith('data:image/png')) {
+                favLink.type = 'image/png';
+                favLink.href = any192;
+              }
+              const appleLink = document.getElementById('appleTouchIcon');
+              if (appleLink && apple180.startsWith('data:image/png')) {
+                appleLink.href = apple180;
+              }
+
+              const isHttp = window.location.protocol === 'http:' || window.location.protocol === 'https:';
+              const baseUrl = isHttp ? new URL('./', window.location.href).href : '.';
+              const manifest = {
+                id: baseUrl,
+                name: 'Planejamento Financeiro',
+                short_name: 'Planejamento',
+                start_url: baseUrl,
+                scope: baseUrl,
+                display: 'standalone',
+                background_color: bg,
+                theme_color: bg,
+                icons: [
+                  { src: any192, sizes: '192x192', type: 'image/png', purpose: 'any' },
+                  { src: any512, sizes: '512x512', type: 'image/png', purpose: 'any' },
+                  { src: mask192, sizes: '192x192', type: 'image/png', purpose: 'maskable' },
+                  { src: mask512, sizes: '512x512', type: 'image/png', purpose: 'maskable' }
+                ]
+              };
+
+              const blob = new Blob([JSON.stringify(manifest)], { type: 'application/manifest+json' });
+              const nextUrl = URL.createObjectURL(blob);
+              const prevUrl = manifestBlobUrl;
+              manifestBlobUrl = nextUrl;
+
+              const oldLink = document.getElementById('manifestLink');
+              const newLink = document.createElement('link');
+              newLink.id = 'manifestLink';
+              newLink.rel = 'manifest';
+              newLink.href = nextUrl;
+              if (oldLink && oldLink.parentNode) {
+                oldLink.parentNode.replaceChild(newLink, oldLink);
+              } else {
+                document.head.appendChild(newLink);
+              }
+              if (prevUrl) { try { URL.revokeObjectURL(prevUrl); } catch (_) {} }
+            } catch (_) {}
+          };
+          img.src = uri;
         } catch (_) {}
       }
 
@@ -1974,64 +2458,7 @@
             const img = new Image();
             img.onload = () => {
               try {
-                const size = 384;
-                const canvas = document.createElement('canvas');
-                canvas.width = size;
-                canvas.height = size;
-                const ctx = canvas.getContext('2d');
-                ctx.clearRect(0, 0, size, size);
-                ctx.imageSmoothingEnabled = true;
-                ctx.imageSmoothingQuality = 'high';
-
-                const outerInset = 2;
-                const outerSize = size - outerInset * 2;
-                const outerR = Math.round(size * 0.22);
-                const borderW = Math.round(size * 0.048);
-                const padW = Math.round(size * 0.038);
-
-                // Camada 1: borda externa em tons de dourado com cantos arredondados
-                const goldGrad = ctx.createLinearGradient(0, 0, size, size);
-                goldGrad.addColorStop(0, '#f6e6b0');
-                goldGrad.addColorStop(0.32, '#d4af37');
-                goldGrad.addColorStop(0.68, '#b68a1c');
-                goldGrad.addColorStop(1, '#e5c158');
-                drawRoundedRectPath(ctx, outerInset, outerInset, outerSize, outerSize, outerR);
-                ctx.fillStyle = goldGrad;
-                ctx.fill();
-                ctx.strokeStyle = 'rgba(145, 108, 16, 0.45)';
-                ctx.lineWidth = 1.5;
-                ctx.stroke();
-
-                // Camada 2: padding interno suave (#fdfaf2) concêntrico
-                const padInset = outerInset + borderW;
-                const padSize = size - padInset * 2;
-                const padR = Math.max(8, outerR - borderW);
-                drawRoundedRectPath(ctx, padInset, padInset, padSize, padSize, padR);
-                ctx.fillStyle = '#fdfaf2';
-                ctx.fill();
-
-                // Camada 3: imagem recortada centralizada com cantos arredondados
-                const imgInset = padInset + padW;
-                const imgSize = size - imgInset * 2;
-                const imgR = Math.max(6, padR - padW);
-                ctx.save();
-                drawRoundedRectPath(ctx, imgInset, imgInset, imgSize, imgSize, imgR);
-                ctx.clip();
-                const iw = img.naturalWidth || imgSize;
-                const ih = img.naturalHeight || imgSize;
-                const scale = Math.max(imgSize / iw, imgSize / ih);
-                const dw = iw * scale;
-                const dh = ih * scale;
-                ctx.drawImage(img, imgInset + (imgSize - dw) / 2, imgInset + (imgSize - dh) / 2, dw, dh);
-                ctx.restore();
-
-                // Filete dourado sutil ao redor da foto para definição em fundos claros
-                drawRoundedRectPath(ctx, imgInset, imgInset, imgSize, imgSize, imgR);
-                ctx.strokeStyle = 'rgba(201, 162, 39, 0.38)';
-                ctx.lineWidth = 2;
-                ctx.stroke();
-
-                state.customLogo = canvas.toDataURL('image/png');
+                state.customLogo = composeFramedLogoDataUrl(img, 384);
                 saveState();
                 applyLogoEverywhere();
                 showToast('Ícone atualizado!');
@@ -2046,15 +2473,114 @@
       // =========================================================================
       // CÁLCULOS FINANCEIROS
       // =========================================================================
+      function buildInstallmentSchedule(parc) {
+        const qtd = Math.max(1, parseInt(parc && parc.qtdParcelas, 10) || 1);
+        const unitCents = Math.max(0, Math.round(toNum(parc && parc.value) * 100));
+        const scheduleCents = new Array(qtd).fill(unitCents);
+        const totalCents = unitCents * qtd;
+        const startIdx = ymToIndex(parc && parc.inicio);
+        const advs = Array.isArray(parc && parc.adiantamentos) ? parc.adiantamentos : [];
+        let totalAbatedCents = 0;
+        const appliedRecords = [];
+
+        advs.forEach(adv => {
+          if (!adv) return;
+          const strategy = adv.strategy === 'valor' ? 'valor' : 'prazo';
+          const kind = adv.kind === 'valor' ? 'valor' : 'parcelas';
+          let abatedCents = 0;
+
+          if (strategy === 'prazo') {
+            if (kind === 'parcelas' && (parseInt(adv.parcelas, 10) || 0) > 0) {
+              let remainingToZero = parseInt(adv.parcelas, 10) || 0;
+              for (let i = qtd - 1; i >= 0 && remainingToZero > 0; i--) {
+                if (scheduleCents[i] > 0) {
+                  abatedCents += scheduleCents[i];
+                  scheduleCents[i] = 0;
+                  remainingToZero -= 1;
+                }
+              }
+            } else {
+              let leftCents = Math.max(0, Math.round(toNum(adv.valor) * 100));
+              for (let i = qtd - 1; i >= 0 && leftCents > 0; i--) {
+                if (scheduleCents[i] > 0) {
+                  const take = Math.min(scheduleCents[i], leftCents);
+                  scheduleCents[i] -= take;
+                  abatedCents += take;
+                  leftCents -= take;
+                }
+              }
+            }
+          } else {
+            const applyIdx = ymToIndex(adv.applyMonth || (parc && parc.inicio));
+            const targetSlots = [];
+            for (let i = 0; i < qtd; i++) {
+              if (startIdx + i >= applyIdx && scheduleCents[i] > 0) {
+                targetSlots.push(i);
+              }
+            }
+            if (targetSlots.length > 0) {
+              const targetSumCents = targetSlots.reduce((s, i) => s + scheduleCents[i], 0);
+              let reqCents = 0;
+              if (kind === 'parcelas' && (parseInt(adv.parcelas, 10) || 0) > 0) {
+                const n = Math.min(targetSlots.length, parseInt(adv.parcelas, 10) || 0);
+                for (let j = targetSlots.length - n; j < targetSlots.length; j++) {
+                  reqCents += scheduleCents[targetSlots[j]];
+                }
+              } else {
+                reqCents = Math.max(0, Math.round(toNum(adv.valor) * 100));
+              }
+              abatedCents = Math.min(targetSumCents, reqCents);
+              const newSumCents = targetSumCents - abatedCents;
+              if (newSumCents <= 0) {
+                targetSlots.forEach(i => { scheduleCents[i] = 0; });
+              } else {
+                const k = targetSlots.length;
+                const base = Math.floor(newSumCents / k);
+                const extra = newSumCents - base * k;
+                targetSlots.forEach((slotIdx, idx) => {
+                  scheduleCents[slotIdx] = base + (idx < extra ? 1 : 0);
+                });
+              }
+            }
+          }
+
+          totalAbatedCents += abatedCents;
+          appliedRecords.push({ adv, abated: round2(abatedCents / 100) });
+        });
+
+        let efetivas = 0;
+        for (let i = qtd - 1; i >= 0; i--) {
+          if (scheduleCents[i] > 0) { efetivas = i + 1; break; }
+        }
+        const schedule = scheduleCents.map(c => round2(c / 100));
+        return {
+          schedule,
+          scheduleCents,
+          efetivas,
+          valorTotal: round2(totalCents / 100),
+          valorAdiantado: round2(totalAbatedCents / 100),
+          parcelasEliminadas: Math.max(0, qtd - efetivas),
+          appliedRecords
+        };
+      }
+
+      function syncInstallmentLegacyField(parc) {
+        if (!parc) return;
+        const sched = buildInstallmentSchedule(parc);
+        parc.adiantadas = sched.parcelasEliminadas;
+      }
+
       function getInstallmentInfo(parc, targetYm) {
-        const efetivas = Math.max(0, parc.qtdParcelas - parc.adiantadas);
+        const sched = buildInstallmentSchedule(parc);
         const startIdx = ymToIndex(parc.inicio);
         const curIdx = ymToIndex(targetYm);
         const idx = curIdx - startIdx + 1;
+        const efetivas = sched.efetivas;
 
         let status = 'quitada';
         let parcelaAtual = 0;
         let restantes = 0;
+        let valorNoMesCents = 0;
 
         if (efetivas === 0 || idx > efetivas) {
           status = 'quitada';
@@ -2068,24 +2594,66 @@
           status = 'ativa';
           parcelaAtual = idx;
           restantes = efetivas - idx;
+          valorNoMesCents = sched.scheduleCents[idx - 1] || 0;
         }
 
+        const futureSlots = [];
+        let valorRestanteCents = 0;
+        for (let i = 0; i < sched.scheduleCents.length; i++) {
+          const slotYmIdx = startIdx + i;
+          const cents = sched.scheduleCents[i];
+          if (cents > 0 && ((status === 'futura') || slotYmIdx > curIdx)) {
+            futureSlots.push({ slotIdx: i, ym: indexToYm(slotYmIdx), valor: round2(cents / 100) });
+            valorRestanteCents += cents;
+          }
+        }
+
+        const valorNoMes = round2(valorNoMesCents / 100);
+        const valorRestante = round2(valorRestanteCents / 100);
+        const valorTotal = sched.valorTotal;
+        const valorAdiantado = sched.valorAdiantado;
+        const valorPagoAteMes = round2(Math.max(0, valorTotal - valorRestante));
+        const progressoPct = valorTotal > 0
+          ? Math.max(0, Math.min(100, (valorPagoAteMes / valorTotal) * 100))
+          : (status === 'quitada' ? 100 : 0);
+
+        const valorDisplayMes = status === 'ativa'
+          ? valorNoMes
+          : (status === 'futura' && efetivas > 0 ? sched.schedule[0] : toNum(parc.value));
+        const proximaValor = futureSlots.length > 0 ? futureSlots[0].valor : 0;
+        const hasAdjustedCurrent = status === 'ativa' && Math.abs(valorNoMes - toNum(parc.value)) >= 0.01;
+        const hasReducedFuture = status !== 'futura' && futureSlots.length > 0 && Math.abs(proximaValor - valorDisplayMes) >= 0.01;
         const ultimoMes = efetivas > 0 ? indexToYm(startIdx + efetivas - 1) : parc.inicio;
+
         return {
           parc,
           efetivas,
           ultimoMes,
           status,
           parcelaAtual,
-          restantes,
-          valorRestante: restantes * toNum(parc.value)
+          restantes: futureSlots.length,
+          valorNoMes,
+          valorRestante,
+          valorTotal,
+          valorAdiantado,
+          parcelasEliminadas: sched.parcelasEliminadas,
+          valorPagoAteMes,
+          progressoPct,
+          valorDisplayMes,
+          proximaValor,
+          hasAdjustedCurrent,
+          hasReducedFuture,
+          canAdvance: valorRestante > 0.005,
+          applyMonthForAdvance: status === 'futura' ? parc.inicio : shiftYm(targetYm, 1),
+          futureSlots,
+          appliedRecords: sched.appliedRecords
         };
       }
 
       function getActiveInstallmentsForMonth(ym) {
         return state.installments
           .map(p => getInstallmentInfo(p, ym))
-          .filter(info => info.status === 'ativa');
+          .filter(info => info.status === 'ativa' && info.valorNoMes > 0);
       }
 
       function computeMonthStats(ym) {
@@ -2095,7 +2663,7 @@
         const totalReceitas = m.receitas.reduce((s, r) => s + toNum(r.value), 0);
         const totalDespesasFixas = m.despesas.reduce((s, d) => s + toNum(d.value), 0);
         const activeParcs = getActiveInstallmentsForMonth(ym);
-        const totalParcelas = activeParcs.reduce((s, info) => s + toNum(info.parc.value), 0);
+        const totalParcelas = activeParcs.reduce((s, info) => s + info.valorNoMes, 0);
         const totalDespesas = totalDespesasFixas + totalParcelas;
         const saldo = totalReceitas - totalDespesas;
 
@@ -2109,7 +2677,7 @@
         });
         activeParcs.forEach(info => {
           const c = Object.prototype.hasOwnProperty.call(byCat, info.parc.categoria) ? info.parc.categoria : fallbackCat;
-          byCat[c] += toNum(info.parc.value);
+          byCat[c] += info.valorNoMes;
         });
 
         const remCat = state.remainderCategory || 'Consumo';
@@ -2177,7 +2745,7 @@
       function exportJSON() {
         const payload = {
           app: 'Planejamento Financeiro',
-          schemaVersion: 3,
+          schemaVersion: 4,
           exportedAt: new Date().toISOString(),
           person1Name: state.person1Name,
           person2Name: state.person2Name,
@@ -2198,7 +2766,8 @@
             value: toNum(p.value),
             qtdParcelas: p.qtdParcelas,
             adiantadas: p.adiantadas,
-            inicio: p.inicio
+            inicio: p.inicio,
+            adiantamentos: Array.isArray(p.adiantamentos) ? p.adiantamentos.slice() : []
           }))
         };
         triggerDownload(`planejamento-financeiro-${getDateStamp()}.json`, JSON.stringify(payload, null, 2), 'application/json;charset=utf-8');
@@ -2215,7 +2784,7 @@
           'Tipo', 'Mes', 'Pessoa', 'Categoria', 'Descricao', 'Valor',
           'QtdParcelas', 'Adiantadas', 'PrimeiraParcela',
           'ModoDivisao', 'PctP1', 'PctP2', 'FixoP1', 'FixoP2',
-          'ChaveConfig', 'ValorConfig'
+          'ChaveConfig', 'ValorConfig', 'Adiantamentos'
         ];
         const rows = [header.join(',')];
         const pushRow = (arr) => rows.push(arr.map(csvEscape).join(','));
@@ -2231,28 +2800,31 @@
           ['sortBy', state.sortBy],
           ['sortDir', state.sortDir]
         ];
-        configs.forEach(([k, v]) => pushRow(['CONFIG', '', '', '', '', '', '', '', '', '', '', '', '', '', k, v]));
+        configs.forEach(([k, v]) => pushRow(['CONFIG', '', '', '', '', '', '', '', '', '', '', '', '', '', k, v, '']));
 
-        state.categories.forEach(cat => pushRow(['CATEGORY', '', '', cat, '', '', '', '', '', '', '', '', '', '', '', '']));
+        state.categories.forEach(cat => pushRow(['CATEGORY', '', '', cat, '', '', '', '', '', '', '', '', '', '', '', '', '']));
 
         Object.keys(state.budgets).sort().forEach(ym => {
           const b = state.budgets[ym];
           pushRow([
             'MONTH_DIV', ym, '', '', '', '', '', '', '',
             b.division.mode, toNum(b.division.pctP1), toNum(b.division.pctP2),
-            toNum(b.division.fixedP1).toFixed(2), toNum(b.division.fixedP2).toFixed(2), '', ''
+            toNum(b.division.fixedP1).toFixed(2), toNum(b.division.fixedP2).toFixed(2), '', '', ''
           ]);
-          b.receitas.forEach(r => pushRow(['RECEITA', ym, '', '', r.desc, toNum(r.value).toFixed(2), '', '', '', '', '', '', '', '', '', '']));
-          b.despesas.forEach(d => pushRow(['DESPESA', ym, '', d.categoria, d.desc, toNum(d.value).toFixed(2), '', '', '', '', '', '', '', '', '', '']));
-          b.personalP1.forEach(p => pushRow(['PERSONAL_P1', ym, 'p1', '', p.desc, toNum(p.value).toFixed(2), '', '', '', '', '', '', '', '', '', '']));
-          b.personalP2.forEach(p => pushRow(['PERSONAL_P2', ym, 'p2', '', p.desc, toNum(p.value).toFixed(2), '', '', '', '', '', '', '', '', '', '']));
+          b.receitas.forEach(r => pushRow(['RECEITA', ym, '', '', r.desc, toNum(r.value).toFixed(2), '', '', '', '', '', '', '', '', '', '', '']));
+          b.despesas.forEach(d => pushRow(['DESPESA', ym, '', d.categoria, d.desc, toNum(d.value).toFixed(2), '', '', '', '', '', '', '', '', '', '', '']));
+          b.personalP1.forEach(p => pushRow(['PERSONAL_P1', ym, 'p1', '', p.desc, toNum(p.value).toFixed(2), '', '', '', '', '', '', '', '', '', '', '']));
+          b.personalP2.forEach(p => pushRow(['PERSONAL_P2', ym, 'p2', '', p.desc, toNum(p.value).toFixed(2), '', '', '', '', '', '', '', '', '', '', '']));
         });
 
         state.installments.forEach(p => {
+          const advJson = (Array.isArray(p.adiantamentos) && p.adiantamentos.length > 0)
+            ? JSON.stringify(p.adiantamentos)
+            : '';
           pushRow([
             'INSTALLMENT', '', mapDisplayToPersonCode(p.pessoa, state.person1Name, state.person2Name),
             p.categoria, p.desc, toNum(p.value).toFixed(2),
-            p.qtdParcelas, p.adiantadas, p.inicio, '', '', '', '', '', '', ''
+            p.qtdParcelas, p.adiantadas, p.inicio, '', '', '', '', '', '', '', advJson
           ]);
         });
 
@@ -2317,6 +2889,7 @@
         const cFix2 = idxOf(['fixop2']);
         const cCfgK = idxOf(['chaveconfig']);
         const cCfgV = idxOf(['valorconfig']);
+        const cAdvs = idxOf(['adiantamentos']);
 
         const cell = (r, idx) => (idx >= 0 && idx < r.length) ? String(r[idx] == null ? '' : r[idx]) : '';
 
@@ -2408,7 +2981,9 @@
           } else if (tipo === 'INSTALLMENT' || tipo === 'PARCELAMENTO') {
             if (cat && !out.categories.includes(cat)) out.categories.push(cat);
             const ini = cell(r, cIni).trim();
-            out.installments.push({
+            const rawAdvsStr = cAdvs >= 0 ? cell(r, cAdvs).trim() : '';
+            const parsedAdvs = rawAdvsStr ? safeJsonParse(rawAdvsStr) : null;
+            const inst = {
               id: uid('parc'),
               desc,
               categoria: cat || 'Compras',
@@ -2417,7 +2992,9 @@
               qtdParcelas: Math.max(1, parseInt(cell(r, cQtd), 10) || 1),
               adiantadas: Math.max(0, parseInt(cell(r, cAdv), 10) || 0),
               inicio: /^\d{4}-\d{2}$/.test(ini) ? ini : DEFAULT_MONTH
-            });
+            };
+            if (Array.isArray(parsedAdvs)) inst.adiantamentos = parsedAdvs;
+            out.installments.push(inst);
           }
         }
 
@@ -2466,8 +3043,8 @@
               expenseFilterCat = 'ALL';
               markOnboardingSeen();
               saveState();
-              applyTheme();
-              applyLogoEverywhere();
+              applyTheme(true);
+              migrateLegacyLogoIfNeeded(() => applyLogoEverywhere());
               renderSettingsLists();
               renderAll();
               showToast('Backup importado com sucesso!');
@@ -2554,11 +3131,21 @@
         openModal('monthPickerModal');
       }
 
+      function updateParcelTotalPreview() {
+        const el = document.getElementById('parcTotalPreview');
+        if (!el) return;
+        const val = Math.max(0, round2(toNum(document.getElementById('parcVal').value)));
+        const qtd = Math.max(1, parseInt(document.getElementById('parcQtd').value, 10) || 1);
+        const total = round2(val * qtd);
+        el.innerHTML = `<span>Valor total da compra</span><strong>${fmtBRL(total)}</strong><span class="muted-note">${qtd}x de ${fmtBRL(val)}</span>`;
+      }
+
       function openParcelModal(parcId) {
         const existing = parcId ? state.installments.find(p => p.id === parcId) : null;
         const cat = existing ? existing.categoria : (state.categories.includes('Compras') ? 'Compras' : (state.categories[0] || state.remainderCategory));
         const pessoa = existing ? (existing.pessoa || 'Ambos') : 'Ambos';
         const startYm = existing ? existing.inicio : state.currentMonth;
+        const hasStructuredAdvs = Boolean(existing && Array.isArray(existing.adiantamentos) && existing.adiantamentos.length > 0);
 
         document.getElementById('parcelModalTitle').textContent = existing ? 'Editar parcelamento' : 'Novo parcelamento';
         document.getElementById('parcId').value = existing ? existing.id : '';
@@ -2572,7 +3159,315 @@
         document.getElementById('lblParcStart').textContent = formatYmLabel(startYm);
         document.getElementById('parcQtd').value = existing ? existing.qtdParcelas : 1;
         document.getElementById('parcAdv').value = existing ? existing.adiantadas : 0;
+
+        const advGroup = document.getElementById('parcAdvGroup');
+        const advNote = document.getElementById('parcAdvManagedNote');
+        if (advGroup) advGroup.style.display = hasStructuredAdvs ? 'none' : '';
+        if (advNote) {
+          advNote.style.display = hasStructuredAdvs ? 'flex' : 'none';
+          if (hasStructuredAdvs) {
+            const count = existing.adiantamentos.length;
+            advNote.textContent = `Já possui ${count} adiantamento${count === 1 ? '' : 's'} — gerencie pelo botão Adiantar no card.`;
+          }
+        }
+
+        updateParcelTotalPreview();
         openModal('parcelModal');
+      }
+
+      function sumLastFutureSlots(futureSlots, qty) {
+        if (!Array.isArray(futureSlots) || futureSlots.length === 0 || qty <= 0) return 0;
+        const n = Math.min(futureSlots.length, qty);
+        let cents = 0;
+        for (let i = futureSlots.length - n; i < futureSlots.length; i++) {
+          cents += Math.round(toNum(futureSlots[i].valor) * 100);
+        }
+        return round2(cents / 100);
+      }
+
+      function computeAdvanceSimulation(parc, targetYm, opts) {
+        const before = getInstallmentInfo(parc, targetYm);
+        if (!before.canAdvance) return { valid: false, before };
+        const kind = opts.kind === 'valor' ? 'valor' : 'parcelas';
+        const strategy = opts.strategy === 'valor' ? 'valor' : 'prazo';
+        const qty = Math.max(0, Math.min(before.restantes, parseInt(opts.qty, 10) || 0));
+        const valorReq = Math.max(0, Math.min(before.valorRestante, round2(toNum(opts.valor))));
+
+        if (kind === 'parcelas' && qty <= 0) return { valid: false, before };
+        if (kind === 'valor' && valorReq < 0.01) return { valid: false, before };
+
+        const draftAdv = {
+          id: uid('adv'),
+          kind,
+          parcelas: kind === 'parcelas' ? qty : 0,
+          valor: kind === 'parcelas' ? sumLastFutureSlots(before.futureSlots, qty) : valorReq,
+          strategy,
+          applyMonth: before.applyMonthForAdvance,
+          expenseMonth: '',
+          expenseId: '',
+          createdAt: getDateStamp()
+        };
+
+        const simParc = Object.assign({}, parc, {
+          adiantamentos: (Array.isArray(parc.adiantamentos) ? parc.adiantamentos : []).concat([draftAdv])
+        });
+        const after = getInstallmentInfo(simParc, targetYm);
+        const valorAbatido = round2(Math.max(0, before.valorRestante - after.valorRestante));
+        if (valorAbatido < 0.01) return { valid: false, before };
+
+        const quitouTudo = after.valorRestante < 0.005;
+        const futureAfter = after.futureSlots;
+        let resumoFuturo = 'Quita todas as parcelas restantes';
+        if (!quitouTudo && futureAfter.length > 0) {
+          const vals = futureAfter.map(s => round2(s.valor));
+          const firstVal = vals[0];
+          const lastVal = vals[vals.length - 1];
+          const allEqual = vals.every(v => Math.abs(v - firstVal) < 0.005);
+          if (allEqual) {
+            resumoFuturo = `${futureAfter.length}x de ${fmtBRL(firstVal)}`;
+          } else if (futureAfter.length > 1 && vals.slice(0, -1).every(v => Math.abs(v - firstVal) < 0.005)) {
+            resumoFuturo = `${futureAfter.length - 1}x de ${fmtBRL(firstVal)} + 1x de ${fmtBRL(lastVal)}`;
+          } else {
+            resumoFuturo = `${futureAfter.length}x entre ${fmtBRL(Math.min(...vals))} e ${fmtBRL(Math.max(...vals))}`;
+          }
+        }
+
+        const novoTermino = after.efetivas === 0 ? 'Quitada agora' : formatYmLabel(after.ultimoMes);
+
+        return {
+          valid: true,
+          before,
+          after,
+          kind,
+          strategy,
+          qty,
+          valorAbatido,
+          quitouTudo,
+          resumoFuturo,
+          novoTermino,
+          record: (extra) => Object.assign({}, draftAdv, {
+            valor: valorAbatido,
+            expenseMonth: (extra && extra.expenseMonth) || '',
+            expenseId: (extra && extra.expenseId) || ''
+          })
+        };
+      }
+
+      function openAdvanceParcelModal(parcId) {
+        const parc = state.installments.find(p => p.id === parcId);
+        if (!parc) return;
+        const info = getInstallmentInfo(parc, state.currentMonth);
+        advModalState = {
+          parcId: parc.id,
+          kind: 'parcelas',
+          strategy: 'prazo',
+          qty: info.restantes > 0 ? 1 : 0,
+          valor: info.futureSlots.length > 0 ? round2(info.futureSlots[info.futureSlots.length - 1].valor) : 0,
+          launchExpense: false,
+          expenseMonth: state.currentMonth
+        };
+        renderAdvanceModalBody();
+        openModal('advanceParcelModal');
+      }
+
+      function renderAdvanceModalBody() {
+        const body = document.getElementById('advanceParcelModalBody');
+        const sub = document.getElementById('advModalSubtitle');
+        const btnOk = document.getElementById('btnConfirmAdvance');
+        if (!body || !advModalState) return;
+        const parc = state.installments.find(p => p.id === advModalState.parcId);
+        if (!parc) {
+          closeModal('advanceParcelModal');
+          return;
+        }
+        const info = getInstallmentInfo(parc, state.currentMonth);
+        if (sub) {
+          sub.textContent = `${parc.desc} • Restante: ${fmtBRL(info.valorRestante)}`;
+        }
+        if (btnOk) {
+          btnOk.style.display = info.canAdvance ? '' : 'none';
+        }
+
+        const advList = Array.isArray(parc.adiantamentos) ? parc.adiantamentos : [];
+        const historyHtml = advList.length > 0 ? `
+          <div class="adv-history-section">
+            <span class="field-label">Histórico de adiantamentos (${advList.length})</span>
+            <div class="adv-history-list">
+              ${advList.slice().reverse().map(a => {
+                const modeLabel = a.kind === 'parcelas'
+                  ? `${a.parcelas} parcela${a.parcelas === 1 ? '' : 's'}`
+                  : 'Valor específico';
+                const stratLabel = a.strategy === 'valor' ? 'Reduziu parcelas' : 'Encurtou prazo';
+                const expTag = a.expenseMonth
+                  ? `<span class="badge badge-blue">Despesa em ${escapeHtml(formatYmShort(a.expenseMonth))}</span>`
+                  : '';
+                const dateTag = a.createdAt ? `<span class="muted-note">${escapeHtml(a.createdAt)}</span>` : '';
+                return `
+                  <div class="adv-history-item">
+                    <div class="adv-history-meta">
+                      <div class="adv-history-title">
+                        <strong>${fmtBRL(a.valor)}</strong>
+                        <span class="badge badge-gold">${escapeHtml(modeLabel)}</span>
+                        <span class="badge badge-muted">${escapeHtml(stratLabel)}</span>
+                        ${expTag}
+                      </div>
+                      ${dateTag}
+                    </div>
+                    <button type="button" class="btn btn-outline-danger btn-sm" data-action="undo-parc-adv" data-adv-id="${escapeHtml(a.id)}">Desfazer</button>
+                  </div>
+                `;
+              }).join('')}
+            </div>
+          </div>
+        ` : '';
+
+        if (!info.canAdvance) {
+          body.innerHTML = `
+            <div class="status-bar status-ok">
+              <span>Não há parcelas futuras restantes para adiantar.</span>
+            </div>
+            ${historyHtml}
+          `;
+          return;
+        }
+
+        const quickQtyButtons = [1, 2, 3].filter(q => q < info.restantes).map(q =>
+          `<button type="button" class="btn btn-secondary btn-sm adv-chip" data-action="set-adv-quick-qty" data-val="${q}">${q}x</button>`
+        ).join('') + `<button type="button" class="btn btn-gold-soft btn-sm adv-chip" data-action="set-adv-quick-quit">Quitar (${info.restantes}x)</button>`;
+
+        const inputBlockHtml = advModalState.kind === 'parcelas' ? `
+          <div class="field-group">
+            <label class="field-label" for="advParcelQty">Quantas parcelas adiantar?</label>
+            <input id="advParcelQty" type="number" inputmode="numeric" step="1" min="1" max="${info.restantes}" class="input input-num" value="${advModalState.qty > 0 ? advModalState.qty : ''}" placeholder="1" />
+            <div class="adv-chips-row">${quickQtyButtons}</div>
+            <span id="advInputHint" class="muted-note"></span>
+          </div>
+        ` : `
+          <div class="field-group">
+            <label class="field-label" for="advParcelVal">Valor específico (R$)</label>
+            <input id="advParcelVal" type="number" inputmode="decimal" step="0.01" min="0.01" max="${round2(info.valorRestante)}" class="input input-num" value="${advModalState.valor > 0 ? advModalState.valor : ''}" placeholder="0,00" />
+            <div class="adv-chips-row">
+              <button type="button" class="btn btn-gold-soft btn-sm adv-chip" data-action="set-adv-quick-quit">Quitar (${fmtBRL(info.valorRestante)})</button>
+            </div>
+            <span id="advInputHint" class="muted-note"></span>
+          </div>
+        `;
+
+        body.innerHTML = `
+          <div class="segmented full">
+            <button type="button" class="seg-btn ${advModalState.kind === 'parcelas' ? 'active' : ''}" data-action="set-adv-kind" data-val="parcelas">Por parcelas</button>
+            <button type="button" class="seg-btn ${advModalState.kind === 'valor' ? 'active' : ''}" data-action="set-adv-kind" data-val="valor">Valor específico (R$)</button>
+          </div>
+
+          ${inputBlockHtml}
+
+          <div class="field-group">
+            <span class="field-label">Como ajustar o saldo restante?</span>
+            <div class="adv-strategy-grid">
+              <button type="button" class="adv-strategy-card ${advModalState.strategy === 'prazo' ? 'active' : ''}" data-action="set-adv-strategy" data-val="prazo">
+                <strong>Encurtar prazo</strong>
+                <span>Abate das últimas parcelas e antecipa o término.</span>
+              </button>
+              <button type="button" class="adv-strategy-card ${advModalState.strategy === 'valor' ? 'active' : ''}" data-action="set-adv-strategy" data-val="valor">
+                <strong>Reduzir parcelas</strong>
+                <span>Mantém o prazo e diminui o valor das parcelas futuras.</span>
+              </button>
+            </div>
+          </div>
+
+          <div id="advSimBox" class="adv-sim-box"></div>
+
+          <div class="adv-expense-box">
+            <label class="toggle-inline adv-expense-toggle">
+              <input type="checkbox" id="advLaunchExpense" ${advModalState.launchExpense ? 'checked' : ''} />
+              <span>Lançar valor adiantado nas despesas de um mês</span>
+            </label>
+            <div id="advExpenseMonthWrap" class="adv-expense-month-wrap" style="display:${advModalState.launchExpense ? 'flex' : 'none'};">
+              <div class="field-group" style="width:100%;">
+                <span class="muted-note">Mês da despesa:</span>
+                <button type="button" class="picklist-trigger" data-action="pick-adv-expense-month">
+                  <span id="lblAdvExpenseMonth" class="picklist-trigger-text">${escapeHtml(formatYmLabel(advModalState.expenseMonth))}</span>
+                  <span class="picklist-trigger-arrow">▾</span>
+                </button>
+              </div>
+              <span id="advExpenseHint" class="muted-note"></span>
+            </div>
+          </div>
+
+          ${historyHtml}
+        `;
+
+        updateAdvancePreview();
+      }
+
+      function updateAdvancePreview() {
+        if (!advModalState) return;
+        const parc = state.installments.find(p => p.id === advModalState.parcId);
+        if (!parc) return;
+        const sim = computeAdvanceSimulation(parc, state.currentMonth, advModalState);
+        const info = sim.before;
+
+        const hintEl = document.getElementById('advInputHint');
+        if (hintEl) {
+          if (advModalState.kind === 'parcelas') {
+            const eq = sumLastFutureSlots(info.futureSlots, Math.max(0, advModalState.qty || 0));
+            hintEl.textContent = advModalState.qty > 0
+              ? `Equivale a ${fmtBRL(eq)} (${advModalState.strategy === 'valor' ? 'abatido do saldo das parcelas futuras' : 'abatido das últimas parcelas'}).`
+              : `Informe entre 1 e ${info.restantes} parcela(s).`;
+          } else {
+            hintEl.textContent = `Saldo futuro disponível para adiantamento: ${fmtBRL(info.valorRestante)}.`;
+          }
+        }
+
+        const simBox = document.getElementById('advSimBox');
+        const btnOk = document.getElementById('btnConfirmAdvance');
+        if (btnOk) btnOk.disabled = !sim.valid;
+
+        if (simBox) {
+          if (!sim.valid) {
+            simBox.innerHTML = `<span class="muted-note">Informe um valor válido para visualizar a simulação.</span>`;
+          } else {
+            const quitBadge = sim.quitouTudo ? '<span class="badge badge-green">Quitação total</span>' : '';
+            const afterRestanteClass = sim.quitouTudo ? 'val-green' : 'val-gold';
+            simBox.innerHTML = `
+              <div class="adv-sim-header">
+                <span>Como vai ficar</span>
+                ${quitBadge}
+              </div>
+              <div class="adv-sim-grid">
+                <div class="adv-sim-row">
+                  <span>Valor adiantado</span>
+                  <strong class="val-gold">${fmtBRL(sim.valorAbatido)}</strong>
+                </div>
+                <div class="adv-sim-row">
+                  <span>Saldo restante</span>
+                  <strong><span class="muted-note" style="font-weight:500;">${fmtBRL(info.valorRestante)} →</span> <span class="${afterRestanteClass}">${fmtBRL(sim.after.valorRestante)}</span></strong>
+                </div>
+                <div class="adv-sim-row">
+                  <span>Parcelas futuras</span>
+                  <strong>${escapeHtml(sim.resumoFuturo)}</strong>
+                </div>
+                <div class="adv-sim-row">
+                  <span>Novo término</span>
+                  <strong>${escapeHtml(sim.novoTermino)}</strong>
+                </div>
+              </div>
+            `;
+          }
+        }
+
+        const wrap = document.getElementById('advExpenseMonthWrap');
+        const lblM = document.getElementById('lblAdvExpenseMonth');
+        const expHint = document.getElementById('advExpenseHint');
+        if (wrap) wrap.style.display = advModalState.launchExpense ? 'flex' : 'none';
+        if (lblM) lblM.textContent = formatYmLabel(advModalState.expenseMonth || state.currentMonth);
+        if (expHint && advModalState.launchExpense) {
+          const ym = advModalState.expenseMonth || state.currentMonth;
+          const missing = !state.budgets[ym]
+            ? ` O orçamento de ${formatYmLabel(ym)} ainda não existe e será iniciado automaticamente.`
+            : '';
+          expHint.textContent = `Será criada a despesa "Adiantamento: ${parc.desc}" na categoria ${parc.categoria}.${missing}`;
+        }
       }
 
       function buildFixedStatusHtml(calc) {
@@ -2931,7 +3826,7 @@
         const next6 = [];
         for (let i = 0; i < 6; i++) {
           const ym = shiftYm(state.currentMonth, i);
-          const total = getActiveInstallmentsForMonth(ym).reduce((s, info) => s + toNum(info.parc.value), 0);
+          const total = getActiveInstallmentsForMonth(ym).reduce((s, info) => s + info.valorNoMes, 0);
           next6.push({ ym, total });
         }
         const maxParc6 = Math.max(100, ...next6.map(x => x.total));
@@ -3118,15 +4013,20 @@
           : `<p class="muted-note" style="margin:0;">Nenhuma despesa encontrada.</p>`;
 
         const activeParcsHtml = calc.activeParcs.length > 0
-          ? calc.activeParcs.map(info => `
+          ? calc.activeParcs.map(info => {
+              const adjTag = info.hasAdjustedCurrent
+                ? (info.restantes === 0 ? ' • Última ajustada' : ' • Ajustada')
+                : '';
+              return `
               <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 0;border-bottom:1px solid var(--border);">
                 <div>
                   <div style="font-weight:600;font-size:13px;">${escapeHtml(info.parc.desc)}</div>
-                  <div class="muted-note">${escapeHtml(info.parc.categoria)} • ${escapeHtml(info.parc.pessoa || 'Ambos')} • Parcela ${info.parcelaAtual}/${info.efetivas}</div>
+                  <div class="muted-note">${escapeHtml(info.parc.categoria)} • ${escapeHtml(info.parc.pessoa || 'Ambos')} • Parcela ${info.parcelaAtual}/${info.efetivas}${adjTag}</div>
                 </div>
-                <strong style="font-variant-numeric:tabular-nums;">${fmtBRL(info.parc.value)}</strong>
+                <strong style="font-variant-numeric:tabular-nums;">${fmtBRL(info.valorNoMes)}</strong>
               </div>
-            `).join('')
+            `;
+            }).join('')
           : `<span class="muted-note">Nenhum parcelamento ativo em ${escapeHtml(formatYmLabel(state.currentMonth))}.</span>`;
 
         const arrow = state.sortDir === 'asc' ? '↑' : '↓';
@@ -3188,8 +4088,12 @@
         const container = document.getElementById('tabParcelamentos');
         const allInfos = state.installments.map(p => getInstallmentInfo(p, state.currentMonth));
         const activeInfos = allInfos.filter(i => i.status === 'ativa');
-        const activeTotal = activeInfos.reduce((s, i) => s + toNum(i.parc.value), 0);
+        const futureInfos = allInfos.filter(i => i.status === 'futura');
+        const activeTotal = activeInfos.reduce((s, i) => s + i.valorNoMes, 0);
         const totalRemaining = allInfos.reduce((s, i) => s + i.valorRestante, 0);
+        const totalInProgress = allInfos
+          .filter(i => i.status !== 'quitada')
+          .reduce((s, i) => s + i.valorTotal, 0);
 
         const filtered = parcelFilter === 'ALL' ? allInfos : allInfos.filter(i => i.status === parcelFilter);
 
@@ -3199,47 +4103,122 @@
           return '<span class="badge badge-muted">Quitada</span>';
         };
 
+        const boltIcon = `<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon></svg>`;
+
         const cardsHtml = filtered.length > 0
-          ? filtered.map(info => `
-              <div class="parc-card">
-                <div class="parc-top">
-                  <div>
-                    <h3 class="parc-title">${escapeHtml(info.parc.desc)}</h3>
-                    <div class="parc-badges">
-                      <span class="badge badge-gold">${escapeHtml(info.parc.categoria)}</span>
-                      <span class="badge badge-muted">${escapeHtml(info.parc.pessoa || 'Ambos')}</span>
-                      ${statusBadge(info.status)}
+          ? filtered.map(info => {
+              const p = info.parc;
+              const advList = Array.isArray(p.adiantamentos) ? p.adiantamentos : [];
+              const pctLabel = `${Math.round(info.progressoPct)}%`;
+              let progressLabel = '';
+              if (info.status === 'quitada') {
+                progressLabel = info.efetivas === 0 ? 'Quitada antecipadamente' : 'Quitada';
+              } else if (info.status === 'futura') {
+                progressLabel = `Inicia em ${formatYmLabel(p.inicio)} • ${info.efetivas}x`;
+              } else if (info.restantes === 0) {
+                progressLabel = `Última parcela (${info.parcelaAtual}/${info.efetivas})`;
+              } else {
+                progressLabel = `Parcela ${info.parcelaAtual} de ${info.efetivas} • ${info.restantes} restante${info.restantes === 1 ? '' : 's'}`;
+              }
+
+              const periodoText = info.efetivas === 0
+                ? 'Antecipada'
+                : `${formatYmShort(p.inicio)}–${formatYmShort(info.ultimoMes)}`;
+
+              const valSubNote = info.status === 'ativa' && info.hasAdjustedCurrent
+                ? `<div class="parc-val-sub">Orig. ${fmtBRL(p.value)}</div>`
+                : (info.hasReducedFuture ? `<div class="parc-val-sub">Próx. ${fmtBRL(info.proximaValor)}/mês</div>` : `<div class="parc-val-sub">/mês</div>`);
+
+              let advEffect = '';
+              if (info.parcelasEliminadas > 0 && advList.some(a => a.strategy === 'valor')) {
+                advEffect = `${info.parcelasEliminadas}x a menos + reduzidas`;
+              } else if (info.parcelasEliminadas > 0) {
+                advEffect = `${info.parcelasEliminadas}x a menos`;
+              } else if (advList.some(a => a.strategy === 'valor')) {
+                advEffect = 'parcelas reduzidas';
+              } else if (info.valorAdiantado > 0) {
+                advEffect = 'saldo abatido';
+              }
+
+              const advBanner = info.valorAdiantado > 0.005 ? `
+                <div class="parc-adv-banner">
+                  <div class="parc-adv-info">
+                    ${boltIcon}
+                    <span>Adiantado: <strong>${fmtBRL(info.valorAdiantado)}</strong>${advEffect ? ` <span class="muted-note">• ${escapeHtml(advEffect)}</span>` : ''}</span>
+                  </div>
+                  <button type="button" class="parc-adv-link" data-action="advance-parc" data-id="${escapeHtml(p.id)}">Histórico (${advList.length})</button>
+                </div>
+              ` : '';
+
+              const primaryLeftBtn = info.canAdvance
+                ? `<button type="button" class="btn btn-gold-soft btn-sm" data-action="advance-parc" data-id="${escapeHtml(p.id)}">${boltIcon}<span>Adiantar</span></button>`
+                : (advList.length > 0
+                    ? `<button type="button" class="btn btn-secondary btn-sm" data-action="advance-parc" data-id="${escapeHtml(p.id)}">Adiantamentos</button>`
+                    : '<span></span>');
+
+              const barClass = info.status === 'quitada' ? 'green' : (info.status === 'futura' ? 'blue' : 'gold-grad');
+
+              return `
+                <div class="parc-card is-${info.status}">
+                  <div class="parc-top">
+                    <div class="parc-heading">
+                      <h3 class="parc-title">${escapeHtml(p.desc)}</h3>
+                      <div class="parc-badges">
+                        <span class="badge badge-gold">${escapeHtml(p.categoria)}</span>
+                        <span class="badge badge-muted">${escapeHtml(p.pessoa || 'Ambos')}</span>
+                        ${statusBadge(info.status)}
+                      </div>
+                    </div>
+                    <div class="parc-val-wrap">
+                      <div class="parc-val">${fmtBRL(info.valorDisplayMes)}</div>
+                      ${valSubNote}
                     </div>
                   </div>
-                  <div class="parc-val">${fmtBRL(info.parc.value)}<div class="muted-note" style="font-weight:500;">/mês</div></div>
-                </div>
-                <div class="parc-meta-grid">
-                  <div class="parc-meta-item">
-                    <span>Parcela</span>
-                    <strong>${info.status === 'ativa' ? `${info.parcelaAtual}/${info.efetivas}` : `${info.efetivas}x efet.`}</strong>
+
+                  <div class="parc-progress-block">
+                    <div class="parc-progress-top">
+                      <span>${escapeHtml(progressLabel)}</span>
+                      <strong>${pctLabel}</strong>
+                    </div>
+                    <div class="progress-track">
+                      <div class="progress-fill ${barClass}" style="width:${Math.max(0, Math.min(100, info.progressoPct)).toFixed(1)}%"></div>
+                    </div>
                   </div>
-                  <div class="parc-meta-item">
-                    <span>Período</span>
-                    <strong>${escapeHtml(formatYmLabel(info.parc.inicio))} – ${escapeHtml(formatYmLabel(info.ultimoMes))}</strong>
+
+                  <div class="parc-meta-grid">
+                    <div class="parc-meta-item">
+                      <span>Valor total</span>
+                      <strong>${fmtBRL(info.valorTotal)}</strong>
+                    </div>
+                    <div class="parc-meta-item">
+                      <span>Restante</span>
+                      <strong class="${info.valorRestante > 0.005 ? 'val-gold' : 'val-green'}">${fmtBRL(info.valorRestante)}</strong>
+                    </div>
+                    <div class="parc-meta-item">
+                      <span>Período</span>
+                      <strong>${escapeHtml(periodoText)}</strong>
+                    </div>
                   </div>
-                  <div class="parc-meta-item">
-                    <span>Restante</span>
-                    <strong>${fmtBRL(info.valorRestante)}</strong>
+
+                  ${advBanner}
+
+                  <div class="parc-actions">
+                    <div class="parc-actions-left">${primaryLeftBtn}</div>
+                    <div class="parc-actions-right">
+                      <button type="button" class="btn btn-secondary btn-sm" data-action="edit-parc" data-id="${escapeHtml(p.id)}">Editar</button>
+                      <button type="button" class="btn btn-outline-danger btn-sm" data-action="del-parc" data-id="${escapeHtml(p.id)}">Excluir</button>
+                    </div>
                   </div>
                 </div>
-                <div class="parc-actions">
-                  <button type="button" class="btn btn-secondary btn-sm" data-action="edit-parc" data-id="${escapeHtml(info.parc.id)}">Editar</button>
-                  <button type="button" class="btn btn-outline-danger btn-sm" data-action="del-parc" data-id="${escapeHtml(info.parc.id)}">Excluir</button>
-                </div>
-              </div>
-            `).join('')
+              `;
+            }).join('')
           : `<div class="card empty-state"><span class="muted-note">Nenhum parcelamento cadastrado neste filtro.</span></div>`;
 
         const projRows = [];
         for (let i = 0; i < 6; i++) {
           const ym = shiftYm(state.currentMonth, i);
           const list = getActiveInstallmentsForMonth(ym);
-          const sum = list.reduce((s, info) => s + toNum(info.parc.value), 0);
+          const sum = list.reduce((s, info) => s + info.valorNoMes, 0);
           projRows.push(`
             <div style="display:flex;align-items:center;justify-content:space-between;padding:7px 0;border-bottom:1px solid var(--border);font-size:13px;">
               <span><strong>${escapeHtml(formatYmLabel(ym))}</strong> <span class="muted-note">(${list.length} ativa${list.length === 1 ? '' : 's'})</span></span>
@@ -3267,8 +4246,12 @@
                 <strong>${fmtBRL(totalRemaining)}</strong>
               </div>
               <div class="parc-summary-item">
+                <span>Total em andamento</span>
+                <strong>${fmtBRL(totalInProgress)}</strong>
+              </div>
+              <div class="parc-summary-item">
                 <span>Ativas</span>
-                <strong class="val-green">${activeInfos.length}</strong>
+                <strong class="val-green">${activeInfos.length}${futureInfos.length > 0 ? ` <small class="muted-note" style="font-weight:600;">(+${futureInfos.length} fut.)</small>` : ''}</strong>
               </div>
             </div>
             <div class="segmented full">
@@ -3308,13 +4291,14 @@
             <img src="${uri}" alt="Ícone atual" class="${cls}" />
             <div>
               <div style="font-weight:700;font-size:14px;">Planejamento Financeiro</div>
-              <div class="muted-note">Ícone do cabeçalho e do aplicativo</div>
+              <div class="muted-note">Ícone do cabeçalho e do aplicativo (com borda dourada)</div>
             </div>
           </div>
           <div style="display:flex;gap:8px;flex-wrap:wrap;">
             <button type="button" class="btn btn-secondary btn-sm" data-action="choose-logo">Escolher imagem</button>
             ${isCustom ? '<button type="button" class="btn btn-outline-danger btn-sm" data-action="restore-logo">Restaurar padrão</button>' : ''}
           </div>
+          <span class="muted-note" style="font-size:11.5px;line-height:1.35;">A moldura arredondada, o padding e a borda dourada também são aplicados ao ícone PWA. Se o app já estiver instalado no celular, remova o atalho atual e adicione-o novamente pelo navegador para atualizar.</span>
         `;
       }
 
@@ -3480,21 +4464,91 @@
           const desc = document.getElementById('parcDesc').value.trim() || 'Parcelamento';
           const categoria = document.getElementById('parcCatVal').value || state.categories[0] || state.remainderCategory;
           const pessoa = document.getElementById('parcPessoaVal').value || 'Ambos';
-          const value = Math.max(0, toNum(document.getElementById('parcVal').value));
+          const value = Math.max(0, round2(toNum(document.getElementById('parcVal').value)));
           const inicio = document.getElementById('parcStartVal').value || state.currentMonth;
           const qtdParcelas = Math.max(1, parseInt(document.getElementById('parcQtd').value, 10) || 1);
-          const adiantadas = Math.max(0, Math.min(qtdParcelas, parseInt(document.getElementById('parcAdv').value, 10) || 0));
+          const adiantadasRaw = Math.max(0, Math.min(qtdParcelas, parseInt(document.getElementById('parcAdv').value, 10) || 0));
 
           if (id) {
             const idx = state.installments.findIndex(p => p.id === id);
-            if (idx !== -1) state.installments[idx] = { id, desc, categoria, pessoa, value, inicio, qtdParcelas, adiantadas };
+            if (idx !== -1) {
+              const existing = state.installments[idx];
+              const existingAdvs = Array.isArray(existing.adiantamentos) ? existing.adiantamentos.slice() : [];
+              let nextAdvs = existingAdvs;
+              if (existingAdvs.length === 0 && adiantadasRaw > 0) {
+                nextAdvs = [{
+                  id: uid('adv'),
+                  kind: 'parcelas',
+                  parcelas: adiantadasRaw,
+                  valor: round2(adiantadasRaw * value),
+                  strategy: 'prazo',
+                  applyMonth: inicio,
+                  expenseMonth: '',
+                  expenseId: '',
+                  createdAt: getDateStamp()
+                }];
+              }
+              const updated = { id, desc, categoria, pessoa, value, inicio, qtdParcelas, adiantadas: adiantadasRaw, adiantamentos: nextAdvs };
+              syncInstallmentLegacyField(updated);
+              state.installments[idx] = updated;
+            }
           } else {
-            state.installments.push({ id: uid('parc'), desc, categoria, pessoa, value, inicio, qtdParcelas, adiantadas });
+            const initAdvs = adiantadasRaw > 0 ? [{
+              id: uid('adv'),
+              kind: 'parcelas',
+              parcelas: adiantadasRaw,
+              valor: round2(adiantadasRaw * value),
+              strategy: 'prazo',
+              applyMonth: inicio,
+              expenseMonth: '',
+              expenseId: '',
+              createdAt: getDateStamp()
+            }] : [];
+            const created = { id: uid('parc'), desc, categoria, pessoa, value, inicio, qtdParcelas, adiantadas: adiantadasRaw, adiantamentos: initAdvs };
+            syncInstallmentLegacyField(created);
+            state.installments.push(created);
           }
 
           saveState();
           closeModal('parcelModal');
           renderAll();
+        });
+
+        document.getElementById('btnConfirmAdvance').addEventListener('click', () => {
+          if (!advModalState) return;
+          const parc = state.installments.find(p => p.id === advModalState.parcId);
+          if (!parc) return;
+          const sim = computeAdvanceSimulation(parc, state.currentMonth, advModalState);
+          if (!sim || !sim.valid) {
+            showToast('Informe um valor ou quantidade válida para adiantar.');
+            return;
+          }
+          const launchExpense = Boolean(advModalState.launchExpense);
+          const expenseMonth = launchExpense ? (advModalState.expenseMonth || state.currentMonth) : '';
+          let expenseId = '';
+          if (launchExpense && expenseMonth) {
+            if (!state.budgets[expenseMonth]) {
+              state.budgets[expenseMonth] = createDefaultBudget();
+            }
+            expenseId = uid('desp');
+            state.budgets[expenseMonth].despesas.push({
+              id: expenseId,
+              desc: `Adiantamento: ${parc.desc}`,
+              categoria: parc.categoria,
+              value: round2(sim.valorAbatido)
+            });
+          }
+          if (!Array.isArray(parc.adiantamentos)) parc.adiantamentos = [];
+          parc.adiantamentos.push(sim.record({ expenseMonth, expenseId }));
+          syncInstallmentLegacyField(parc);
+          saveState();
+          closeModal('advanceParcelModal');
+          renderAll();
+          if (launchExpense && expenseMonth) {
+            showToast(`Adiantamento registrado e lançado em ${formatYmLabel(expenseMonth)}!`);
+          } else {
+            showToast('Adiantamento registrado!');
+          }
         });
 
         document.getElementById('btnAddCategory').addEventListener('click', () => {
@@ -3735,6 +4789,102 @@
           }
           if (action === 'add-parc') { openParcelModal(null); return; }
           if (action === 'edit-parc') { openParcelModal(btn.dataset.id); return; }
+          if (action === 'advance-parc') { openAdvanceParcelModal(btn.dataset.id); return; }
+          if (action === 'set-adv-kind') {
+            if (!advModalState) return;
+            const kind = btn.dataset.val === 'valor' ? 'valor' : 'parcelas';
+            if (advModalState.kind !== kind) {
+              const parc = state.installments.find(p => p.id === advModalState.parcId);
+              if (parc) {
+                const info = getInstallmentInfo(parc, state.currentMonth);
+                if (kind === 'valor' && advModalState.valor <= 0) {
+                  const previewVal = sumLastFutureSlots(info.futureSlots, Math.max(1, advModalState.qty || 1));
+                  advModalState.valor = round2(Math.min(info.valorRestante, previewVal));
+                } else if (kind === 'parcelas' && advModalState.qty <= 0) {
+                  advModalState.qty = Math.min(info.restantes, 1);
+                }
+              }
+              advModalState.kind = kind;
+              renderAdvanceModalBody();
+            }
+            return;
+          }
+          if (action === 'set-adv-strategy') {
+            if (!advModalState) return;
+            advModalState.strategy = btn.dataset.val === 'valor' ? 'valor' : 'prazo';
+            document.querySelectorAll('[data-action="set-adv-strategy"]').forEach(el => {
+              el.classList.toggle('active', el.dataset.val === advModalState.strategy);
+            });
+            updateAdvancePreview();
+            return;
+          }
+          if (action === 'set-adv-quick-qty') {
+            if (!advModalState) return;
+            const parc = state.installments.find(p => p.id === advModalState.parcId);
+            if (!parc) return;
+            const info = getInstallmentInfo(parc, state.currentMonth);
+            const qty = Math.max(1, Math.min(info.restantes, parseInt(btn.dataset.val, 10) || 1));
+            advModalState.qty = qty;
+            const inp = document.getElementById('advParcelQty');
+            if (inp) inp.value = String(qty);
+            updateAdvancePreview();
+            return;
+          }
+          if (action === 'set-adv-quick-quit') {
+            if (!advModalState) return;
+            const parc = state.installments.find(p => p.id === advModalState.parcId);
+            if (!parc) return;
+            const info = getInstallmentInfo(parc, state.currentMonth);
+            if (advModalState.kind === 'parcelas') {
+              advModalState.qty = info.restantes;
+              const inp = document.getElementById('advParcelQty');
+              if (inp) inp.value = String(info.restantes);
+            } else {
+              advModalState.valor = round2(info.valorRestante);
+              const inp = document.getElementById('advParcelVal');
+              if (inp) inp.value = String(advModalState.valor);
+            }
+            updateAdvancePreview();
+            return;
+          }
+          if (action === 'pick-adv-expense-month') {
+            if (!advModalState) return;
+            openMonthPicker('Mês do lançamento nas despesas', advModalState.expenseMonth || state.currentMonth, (ym) => {
+              if (!advModalState) return;
+              advModalState.expenseMonth = ym;
+              updateAdvancePreview();
+            });
+            return;
+          }
+          if (action === 'undo-parc-adv') {
+            if (!advModalState) return;
+            const advId = btn.dataset.advId;
+            const parc = state.installments.find(p => p.id === advModalState.parcId);
+            if (!parc || !Array.isArray(parc.adiantamentos)) return;
+            const adv = parc.adiantamentos.find(a => a.id === advId);
+            if (!adv) return;
+            const expInfo = adv.expenseMonth
+              ? `\n\nA despesa vinculada em ${formatYmLabel(adv.expenseMonth)} também será removida.`
+              : '';
+            openConfirm(
+              'Desfazer adiantamento',
+              `Deseja desfazer o adiantamento de ${fmtBRL(adv.valor)} em "${parc.desc}"?${expInfo}`,
+              () => {
+                parc.adiantamentos = parc.adiantamentos.filter(a => a.id !== advId);
+                if (adv.expenseMonth && adv.expenseId && state.budgets[adv.expenseMonth]) {
+                  state.budgets[adv.expenseMonth].despesas =
+                    state.budgets[adv.expenseMonth].despesas.filter(d => d.id !== adv.expenseId);
+                }
+                syncInstallmentLegacyField(parc);
+                saveState();
+                renderAll();
+                renderAdvanceModalBody();
+                showToast('Adiantamento desfeito!');
+              },
+              'Desfazer'
+            );
+            return;
+          }
           if (action === 'del-parc') {
             const id = btn.dataset.id;
             const item = state.installments.find(p => p.id === id);
@@ -4003,13 +5153,71 @@
             }
             saveState();
             refreshLiveNumbers();
+            return;
+          }
+
+          if (t.id === 'parcVal' || t.id === 'parcQtd') {
+            updateParcelTotalPreview();
+            return;
+          }
+
+          if (t.id === 'advParcelQty') {
+            if (!advModalState) return;
+            const parc = state.installments.find(p => p.id === advModalState.parcId);
+            if (!parc) return;
+            const info = getInstallmentInfo(parc, state.currentMonth);
+            if (t.validity && t.validity.badInput) return;
+            if (t.value === '') {
+              advModalState.qty = 0;
+              updateAdvancePreview();
+              return;
+            }
+            const raw = parseInt(t.value, 10) || 0;
+            if (raw < 0 || raw > info.restantes) {
+              const clamped = Math.max(0, Math.min(info.restantes, raw));
+              advModalState.qty = clamped;
+              t.value = clamped > 0 ? String(clamped) : '';
+              flashInputLimit(t);
+              if (raw > info.restantes) showToast(`Máximo de ${info.restantes} parcela(s) restante(s)`);
+            } else {
+              advModalState.qty = raw;
+            }
+            updateAdvancePreview();
+            return;
+          }
+
+          if (t.id === 'advParcelVal') {
+            if (!advModalState) return;
+            const parc = state.installments.find(p => p.id === advModalState.parcId);
+            if (!parc) return;
+            const info = getInstallmentInfo(parc, state.currentMonth);
+            if (t.validity && t.validity.badInput) return;
+            if (t.value === '') {
+              advModalState.valor = 0;
+              updateAdvancePreview();
+              return;
+            }
+            const raw = toNum(t.value);
+            if (raw < 0 || raw > info.valorRestante + 0.001) {
+              const clamped = raw < 0 ? 0 : round2(info.valorRestante);
+              advModalState.valor = clamped;
+              t.value = clamped > 0 ? String(clamped) : '';
+              flashInputLimit(t);
+              if (raw > info.valorRestante + 0.001) {
+                showToast(`Máximo restante: ${fmtBRL(info.valorRestante)}`);
+              }
+            } else {
+              advModalState.valor = round2(raw);
+            }
+            updateAdvancePreview();
+            return;
           }
         });
 
-        // Teclas globais: Escape fecha o modal do topo; bloqueio de sinais/exponencial em divisão
+        // Teclas globais: Escape fecha o modal do topo; bloqueio de sinais/exponencial em divisão e adiantamento
         document.addEventListener('keydown', (e) => {
           if (e.key === 'Escape') {
-            const modalOrder = ['confirmModal', 'picklistModal', 'monthPickerModal', 'parcelModal', 'settingsModal', 'infoModal'];
+            const modalOrder = ['confirmModal', 'picklistModal', 'monthPickerModal', 'advanceParcelModal', 'parcelModal', 'settingsModal', 'infoModal'];
             for (let i = 0; i < modalOrder.length; i++) {
               const id = modalOrder[i];
               const el = document.getElementById(id);
@@ -4020,14 +5228,18 @@
             }
           }
           const t = e.target;
-          if (t && (t.id === 'inputDivFixed1' || t.id === 'inputDivFixed2' || t.id === 'inputDivPct1' || t.id === 'inputDivPct2')) {
+          if (t && (
+            t.id === 'inputDivFixed1' || t.id === 'inputDivFixed2' ||
+            t.id === 'inputDivPct1' || t.id === 'inputDivPct2' ||
+            t.id === 'advParcelQty' || t.id === 'advParcelVal'
+          )) {
             if (e.key === '-' || e.key === '+' || e.key === 'e' || e.key === 'E') {
               e.preventDefault();
             }
           }
         });
 
-        // Change events (checkbox, normalização de divisão, renomear categoria)
+        // Change events (checkbox, normalização de divisão, adiantamento, renomear categoria)
         document.addEventListener('change', (e) => {
           const t = e.target;
           if (!t) return;
@@ -4036,6 +5248,13 @@
             state.hideZeroCats = t.checked;
             saveState();
             renderIndicadores();
+            return;
+          }
+
+          if (t.id === 'advLaunchExpense') {
+            if (!advModalState) return;
+            advModalState.launchExpense = Boolean(t.checked);
+            updateAdvancePreview();
             return;
           }
 
@@ -4088,8 +5307,8 @@
       // =========================================================================
       function init() {
         bindEvents();
-        applyTheme();
-        applyLogoEverywhere();
+        applyTheme(true);
+        migrateLegacyLogoIfNeeded(() => applyLogoEverywhere());
         renderAll();
         if (safeGetItem(ONBOARDING_KEY) !== '1') {
           openInfoModal(true);

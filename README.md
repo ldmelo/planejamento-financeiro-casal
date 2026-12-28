@@ -20,7 +20,8 @@ O aplicativo pode ser acessado diretamente pelo navegador em:
   - Filtro por categoria e ordenação alfabética (A–Z) ou por valor (R$).
   - Visualização dos parcelamentos ativos no mês selecionado.
 - **Parcelamentos**
-  - Cadastro e controle de compras parceladas (status ativa, futura ou quitada).
+  - Cadastro e controle de compras parceladas (status ativa, futura ou quitada), com cards modernos exibindo barra de progresso e valor total.
+  - Adiantamento por quantidade de parcelas ou valor específico (R$), escolhendo entre encurtar o prazo ou reduzir o valor das parcelas futuras, com lançamento opcional nas despesas de um mês escolhido e opção de desfazer.
   - Cálculo automático das parcelas mensais e projeção dos próximos 6 meses.
 - **Definições e Personalização**
   - Alternância entre tema claro e escuro.
