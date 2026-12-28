@@ -132,6 +132,28 @@
       display: block;
     }
 
+    .logo-avatar.is-custom-icon {
+      border-radius: 22%;
+      border: none;
+      background: transparent;
+      box-shadow: 0 2px 8px rgba(201, 162, 39, 0.28);
+    }
+
+    .logo-avatar.is-custom-icon img {
+      object-fit: contain;
+    }
+
+    .logo-avatar.is-legacy-custom {
+      border-radius: 22%;
+      padding: 2px;
+      border: 2px solid var(--gold-accent);
+      background: #fdfaf2;
+    }
+
+    .logo-avatar.is-legacy-custom img {
+      border-radius: 16%;
+    }
+
     .app-title {
       font-size: 16px;
       font-weight: 700;
@@ -159,6 +181,13 @@
 
     .icon-btn:hover { border-color: var(--gold-border); }
     .icon-btn:disabled { opacity: 0.35; cursor: not-allowed; }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
 
     /* CONTEÚDO PRINCIPAL E BARRA DE MÊS */
     .app-main {
@@ -334,6 +363,11 @@
     }
 
     .input:focus { border-color: var(--gold); }
+    .input.input-clamped {
+      border-color: var(--red) !important;
+      box-shadow: 0 0 0 3px var(--red-soft);
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
     .input-num { text-align: right; font-variant-numeric: tabular-nums; }
 
     .picklist-trigger {
@@ -918,6 +952,21 @@
       flex-shrink: 0;
     }
 
+    .icon-preview-img.is-custom-icon {
+      border-radius: 22%;
+      border: none;
+      background: transparent;
+      object-fit: contain;
+      box-shadow: 0 2px 8px rgba(201, 162, 39, 0.28);
+    }
+
+    .icon-preview-img.is-legacy-custom {
+      border-radius: 22%;
+      padding: 2px;
+      border: 2px solid var(--gold-accent);
+      background: #fdfaf2;
+    }
+
     .cat-manage-row { display: flex; align-items: center; gap: 6px; }
     .cat-manage-row .input { flex: 1; padding: 7px 10px; font-size: 13px; }
     .month-manage-row {
@@ -962,6 +1011,108 @@
       text-align: center;
     }
     .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    /* MODAL INFORMATIVO DE PRIMEIRO ACESSO */
+    .info-modal-panel { max-width: 420px; }
+    .info-header-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+    .info-header-left .logo-avatar { width: 38px; height: 38px; }
+    .info-header-sub {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin: 2px 0 0;
+    }
+    .info-modal-body {
+      padding: 14px 16px;
+      gap: 10px;
+    }
+    .info-steps {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .info-step {
+      display: flex;
+      align-items: flex-start;
+      gap: 11px;
+      padding: 10px 12px;
+      border-radius: 14px;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+    }
+    .info-step-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+    .info-step-icon.green { background: var(--green-soft); color: var(--green); }
+    .info-step-icon.blue { background: var(--blue-soft); color: var(--blue); }
+    .info-step-icon.gold { background: var(--gold-soft); color: var(--gold); }
+    .info-step-icon.accent {
+      background: var(--gold-soft);
+      color: var(--gold);
+      border: 1px solid var(--gold-border);
+    }
+    .info-step-content { min-width: 0; flex: 1; }
+    .info-step-title {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--text);
+      margin: 0 0 2px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .info-step-num {
+      font-size: 10.5px;
+      font-weight: 800;
+      width: 18px;
+      height: 18px;
+      border-radius: 999px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text-secondary);
+      flex-shrink: 0;
+    }
+    .info-step-desc {
+      font-size: 12.25px;
+      color: var(--text-secondary);
+      margin: 0;
+      line-height: 1.38;
+    }
+    .info-step-desc strong { color: var(--text); font-weight: 600; }
+    .info-tip-box {
+      display: flex;
+      align-items: flex-start;
+      gap: 9px;
+      padding: 9px 11px;
+      border-radius: 12px;
+      background: var(--gold-soft);
+      border: 1px solid var(--gold-border);
+      font-size: 12px;
+      color: var(--text-secondary);
+      line-height: 1.38;
+    }
+    .info-tip-box svg {
+      color: var(--gold);
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+    .info-tip-box strong { color: var(--text); font-weight: 600; }
+    .info-modal-footer { padding: 12px 16px; }
+    .info-modal-footer .btn { width: 100%; }
   </style>
 </head>
 <body>
@@ -969,17 +1120,26 @@
     <!-- CABEÇALHO FIXO COMPACTO -->
     <header class="app-header">
       <div class="header-left">
-        <div class="logo-avatar" aria-hidden="true">
+        <div id="headerLogoWrap" class="logo-avatar" aria-hidden="true">
           <img id="headerLogoImg" alt="Ícone do casal" />
         </div>
         <h1 class="app-title">Planejamento Financeiro</h1>
       </div>
-      <button id="btnOpenSettings" type="button" class="icon-btn" aria-label="Definições" title="Definições">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-          <circle cx="12" cy="12" r="3"></circle>
-          <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
-        </svg>
-      </button>
+      <div class="header-actions">
+        <button id="btnOpenInfo" type="button" class="icon-btn" aria-label="Como usar" title="Como usar">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="10"></circle>
+            <line x1="12" y1="16" x2="12" y2="12"></line>
+            <line x1="12" y1="8" x2="12.01" y2="8"></line>
+          </svg>
+        </button>
+        <button id="btnOpenSettings" type="button" class="icon-btn" aria-label="Definições" title="Definições">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="3"></circle>
+            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+          </svg>
+        </button>
+      </div>
     </header>
 
     <!-- CONTEÚDO PRINCIPAL -->
@@ -1241,6 +1401,93 @@
     </div>
   </div>
 
+  <!-- MODAL INFORMATIVO DE PRIMEIRO ACESSO -->
+  <div id="infoModal" class="modal-backdrop" style="z-index:60;" role="dialog" aria-modal="true" aria-label="Como usar o app">
+    <div class="modal-panel info-modal-panel">
+      <div class="modal-header">
+        <div class="info-header-left">
+          <div id="infoModalLogoWrap" class="logo-avatar" aria-hidden="true">
+            <img id="infoModalLogo" alt="Ícone do aplicativo" />
+          </div>
+          <div>
+            <h2 class="modal-title">Como usar o app</h2>
+            <p class="info-header-sub">Seu orçamento em casal em poucos passos</p>
+          </div>
+        </div>
+        <button type="button" class="icon-btn" data-close-modal="infoModal" aria-label="Fechar">×</button>
+      </div>
+      <div class="modal-body info-modal-body">
+        <div class="info-steps">
+          <div class="info-step">
+            <div class="info-step-icon green" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                <polyline points="14 2 14 8 20 8"></polyline>
+                <line x1="16" y1="13" x2="8" y2="13"></line>
+                <line x1="16" y1="17" x2="8" y2="17"></line>
+              </svg>
+            </div>
+            <div class="info-step-content">
+              <h3 class="info-step-title"><span class="info-step-num">1</span>Registros do mês</h3>
+              <p class="info-step-desc">Lance <strong>receitas</strong> e <strong>despesas</strong> por categoria e use o topo para navegar entre meses.</p>
+            </div>
+          </div>
+
+          <div class="info-step">
+            <div class="info-step-icon blue" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="1" y="4" width="22" height="16" rx="2" ry="2"></rect>
+                <line x1="1" y1="10" x2="23" y2="10"></line>
+              </svg>
+            </div>
+            <div class="info-step-content">
+              <h3 class="info-step-title"><span class="info-step-num">2</span>Compras parceladas</h3>
+              <p class="info-step-desc">Cadastre uma vez em <strong>Parcelamentos</strong> — as parcelas entram automaticamente nos meses ativos.</p>
+            </div>
+          </div>
+
+          <div class="info-step">
+            <div class="info-step-icon gold" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="18" y1="20" x2="18" y2="10"></line>
+                <line x1="12" y1="20" x2="12" y2="4"></line>
+                <line x1="6" y1="20" x2="6" y2="14"></line>
+              </svg>
+            </div>
+            <div class="info-step-content">
+              <h3 class="info-step-title"><span class="info-step-num">3</span>Indicadores e divisão</h3>
+              <p class="info-step-desc">Veja a sobra do mês, divida o consumo por <strong>%</strong> ou <strong>R$</strong> e controle o <strong>consumo pessoal</strong> de cada um.</p>
+            </div>
+          </div>
+
+          <div class="info-step">
+            <div class="info-step-icon accent" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"></path>
+                <line x1="7" y1="7" x2="7.01" y2="7"></line>
+              </svg>
+            </div>
+            <div class="info-step-content">
+              <h3 class="info-step-title"><span class="info-step-num">4</span>Categorias e restante</h3>
+              <p class="info-step-desc">Em <strong>Definições (⚙)</strong>, crie, renomeie e ordene categorias e defina qual recebe o <strong>restante do orçamento</strong>.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="info-tip-box">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+            <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+          </svg>
+          <span><strong>100% privado no seu aparelho:</strong> personalize nomes, tema, ícone e faça backup (JSON/CSV) em <strong>Definições (⚙)</strong>.</span>
+        </div>
+      </div>
+      <div class="modal-footer info-modal-footer">
+        <button id="btnInfoConfirm" type="button" class="btn btn-primary" data-close-modal="infoModal">Entendi, começar</button>
+      </div>
+    </div>
+  </div>
+
   <div id="toastEl" class="toast" role="status" aria-live="polite"></div>
 
   <script>
@@ -1251,6 +1498,7 @@
       // CONSTANTES E ÍCONE SVG DOURADO DO CASAL
       // =========================================================================
       const STORAGE_KEY = 'pf_casal_v7';
+      const ONBOARDING_KEY = 'pf_casal_v7_onboarding_seen';
       const MONTH_NAMES = ['Jan', 'Fev', 'Mar', 'Abr', 'Mai', 'Jun', 'Jul', 'Ago', 'Set', 'Out', 'Nov', 'Dez'];
       const DEFAULT_CATEGORIES = [
         'Moradia', 'Contas', 'Alimentação', 'Educação', 'Saúde',
@@ -1333,6 +1581,35 @@
           return Number.isFinite(n) ? n : 0;
         }
         return 0;
+      }
+
+      function round2(n) {
+        return Math.round((toNum(n) + Number.EPSILON) * 100) / 100;
+      }
+
+      function flashInputLimit(el) {
+        if (!el) return;
+        el.classList.add('input-clamped');
+        if (el._clampTimer) clearTimeout(el._clampTimer);
+        el._clampTimer = setTimeout(() => {
+          el.classList.remove('input-clamped');
+          el._clampTimer = null;
+        }, 360);
+      }
+
+      function drawRoundedRectPath(ctx, x, y, w, h, r) {
+        const radius = Math.max(0, Math.min(r, w / 2, h / 2));
+        ctx.beginPath();
+        ctx.moveTo(x + radius, y);
+        ctx.lineTo(x + w - radius, y);
+        ctx.quadraticCurveTo(x + w, y, x + w, y + radius);
+        ctx.lineTo(x + w, y + h - radius);
+        ctx.quadraticCurveTo(x + w, y + h, x + w - radius, y + h);
+        ctx.lineTo(x + radius, y + h);
+        ctx.quadraticCurveTo(x, y + h, x, y + h - radius);
+        ctx.lineTo(x, y + radius);
+        ctx.quadraticCurveTo(x, y, x + radius, y);
+        ctx.closePath();
       }
 
       function inputValAttr(n) {
@@ -1597,14 +1874,30 @@
         updateManifestSilently();
       }
 
+      function getCustomLogoKind() {
+        if (!state.customLogo) return 'none';
+        return state.customLogo.startsWith('data:image/png') ? 'png' : 'legacy';
+      }
+
       function applyLogoEverywhere() {
         const uri = getLogoUri();
+        const kind = getCustomLogoKind();
         const headerImg = document.getElementById('headerLogoImg');
+        const infoImg = document.getElementById('infoModalLogo');
         const favLink = document.getElementById('faviconLink');
         const appleLink = document.getElementById('appleTouchIcon');
         if (headerImg) headerImg.src = uri;
+        if (infoImg) infoImg.src = uri;
+        ['headerLogoWrap', 'infoModalLogoWrap'].forEach(wrapId => {
+          const wrap = document.getElementById(wrapId);
+          if (!wrap) return;
+          wrap.classList.toggle('is-custom-icon', kind === 'png');
+          wrap.classList.toggle('is-legacy-custom', kind === 'legacy');
+        });
         if (favLink) {
-          favLink.type = uri.startsWith('data:image/svg+xml') ? 'image/svg+xml' : 'image/jpeg';
+          if (uri.startsWith('data:image/svg+xml')) favLink.type = 'image/svg+xml';
+          else if (uri.startsWith('data:image/png')) favLink.type = 'image/png';
+          else favLink.type = 'image/jpeg';
           favLink.href = uri;
         }
         if (appleLink) appleLink.href = uri;
@@ -1612,8 +1905,9 @@
         updateManifestSilently();
       }
 
-      function renderPngIcon(uri, size, cb) {
+      function renderPngIcon(uri, size, cb, fillBg) {
         try {
+          const shouldFillBg = fillBg !== false;
           const img = new Image();
           img.onload = () => {
             try {
@@ -1621,8 +1915,12 @@
               canvas.width = size;
               canvas.height = size;
               const ctx = canvas.getContext('2d');
-              ctx.fillStyle = '#fdfaf2';
-              ctx.fillRect(0, 0, size, size);
+              if (shouldFillBg) {
+                ctx.fillStyle = '#fdfaf2';
+                ctx.fillRect(0, 0, size, size);
+              } else {
+                ctx.clearRect(0, 0, size, size);
+              }
               ctx.drawImage(img, 0, 0, size, size);
               cb(canvas.toDataURL('image/png'));
             } catch (_) { cb(uri); }
@@ -1636,32 +1934,35 @@
         try {
           if (typeof Blob === 'undefined' || typeof URL === 'undefined' || !URL.createObjectURL) return;
           const uri = getLogoUri();
+          const isCustomPng = getCustomLogoKind() === 'png';
           const bg = state.theme === 'dark' ? '#0f1115' : '#f5f5f7';
-          renderPngIcon(uri, 192, (png192) => {
-            renderPngIcon(uri, 512, (png512) => {
-              try {
-                const appleLink = document.getElementById('appleTouchIcon');
-                if (appleLink && png192.startsWith('data:image/png')) appleLink.href = png192;
-                const manifest = {
-                  name: 'Planejamento Financeiro',
-                  short_name: 'Planejamento',
-                  start_url: '.',
-                  display: 'standalone',
-                  background_color: bg,
-                  theme_color: bg,
-                  icons: [
-                    { src: png192, sizes: '192x192', type: 'image/png', purpose: 'any' },
-                    { src: png512, sizes: '512x512', type: 'image/png', purpose: 'any maskable' }
-                  ]
-                };
-                const blob = new Blob([JSON.stringify(manifest)], { type: 'application/manifest+json' });
-                if (manifestBlobUrl) { try { URL.revokeObjectURL(manifestBlobUrl); } catch (_) {} }
-                manifestBlobUrl = URL.createObjectURL(blob);
-                const link = document.getElementById('manifestLink');
-                if (link) link.href = manifestBlobUrl;
-              } catch (_) {}
-            });
-          });
+          renderPngIcon(uri, 192, (png192Any) => {
+            renderPngIcon(uri, 192, (png192Opaque) => {
+              renderPngIcon(uri, 512, (png512Opaque) => {
+                try {
+                  const appleLink = document.getElementById('appleTouchIcon');
+                  if (appleLink && png192Opaque.startsWith('data:image/png')) appleLink.href = png192Opaque;
+                  const manifest = {
+                    name: 'Planejamento Financeiro',
+                    short_name: 'Planejamento',
+                    start_url: '.',
+                    display: 'standalone',
+                    background_color: bg,
+                    theme_color: bg,
+                    icons: [
+                      { src: png192Any, sizes: '192x192', type: 'image/png', purpose: 'any' },
+                      { src: png512Opaque, sizes: '512x512', type: 'image/png', purpose: 'any maskable' }
+                    ]
+                  };
+                  const blob = new Blob([JSON.stringify(manifest)], { type: 'application/manifest+json' });
+                  if (manifestBlobUrl) { try { URL.revokeObjectURL(manifestBlobUrl); } catch (_) {} }
+                  manifestBlobUrl = URL.createObjectURL(blob);
+                  const link = document.getElementById('manifestLink');
+                  if (link) link.href = manifestBlobUrl;
+                } catch (_) {}
+              }, true);
+            }, true);
+          }, !isCustomPng);
         } catch (_) {}
       }
 
@@ -1673,20 +1974,64 @@
             const img = new Image();
             img.onload = () => {
               try {
-                const size = 512;
+                const size = 384;
                 const canvas = document.createElement('canvas');
                 canvas.width = size;
                 canvas.height = size;
                 const ctx = canvas.getContext('2d');
+                ctx.clearRect(0, 0, size, size);
+                ctx.imageSmoothingEnabled = true;
+                ctx.imageSmoothingQuality = 'high';
+
+                const outerInset = 2;
+                const outerSize = size - outerInset * 2;
+                const outerR = Math.round(size * 0.22);
+                const borderW = Math.round(size * 0.048);
+                const padW = Math.round(size * 0.038);
+
+                // Camada 1: borda externa em tons de dourado com cantos arredondados
+                const goldGrad = ctx.createLinearGradient(0, 0, size, size);
+                goldGrad.addColorStop(0, '#f6e6b0');
+                goldGrad.addColorStop(0.32, '#d4af37');
+                goldGrad.addColorStop(0.68, '#b68a1c');
+                goldGrad.addColorStop(1, '#e5c158');
+                drawRoundedRectPath(ctx, outerInset, outerInset, outerSize, outerSize, outerR);
+                ctx.fillStyle = goldGrad;
+                ctx.fill();
+                ctx.strokeStyle = 'rgba(145, 108, 16, 0.45)';
+                ctx.lineWidth = 1.5;
+                ctx.stroke();
+
+                // Camada 2: padding interno suave (#fdfaf2) concêntrico
+                const padInset = outerInset + borderW;
+                const padSize = size - padInset * 2;
+                const padR = Math.max(8, outerR - borderW);
+                drawRoundedRectPath(ctx, padInset, padInset, padSize, padSize, padR);
                 ctx.fillStyle = '#fdfaf2';
-                ctx.fillRect(0, 0, size, size);
-                const iw = img.naturalWidth || size;
-                const ih = img.naturalHeight || size;
-                const scale = Math.max(size / iw, size / ih);
+                ctx.fill();
+
+                // Camada 3: imagem recortada centralizada com cantos arredondados
+                const imgInset = padInset + padW;
+                const imgSize = size - imgInset * 2;
+                const imgR = Math.max(6, padR - padW);
+                ctx.save();
+                drawRoundedRectPath(ctx, imgInset, imgInset, imgSize, imgSize, imgR);
+                ctx.clip();
+                const iw = img.naturalWidth || imgSize;
+                const ih = img.naturalHeight || imgSize;
+                const scale = Math.max(imgSize / iw, imgSize / ih);
                 const dw = iw * scale;
                 const dh = ih * scale;
-                ctx.drawImage(img, (size - dw) / 2, (size - dh) / 2, dw, dh);
-                state.customLogo = canvas.toDataURL('image/jpeg', 0.85);
+                ctx.drawImage(img, imgInset + (imgSize - dw) / 2, imgInset + (imgSize - dh) / 2, dw, dh);
+                ctx.restore();
+
+                // Filete dourado sutil ao redor da foto para definição em fundos claros
+                drawRoundedRectPath(ctx, imgInset, imgInset, imgSize, imgSize, imgR);
+                ctx.strokeStyle = 'rgba(201, 162, 39, 0.38)';
+                ctx.lineWidth = 2;
+                ctx.stroke();
+
+                state.customLogo = canvas.toDataURL('image/png');
                 saveState();
                 applyLogoEverywhere();
                 showToast('Ícone atualizado!');
@@ -2119,6 +2464,7 @@
             openConfirm('Importar backup', summary, () => {
               state = nextState;
               expenseFilterCat = 'ALL';
+              markOnboardingSeen();
               saveState();
               applyTheme();
               applyLogoEverywhere();
@@ -2136,14 +2482,25 @@
       // =========================================================================
       // MODAIS E PICKLISTS ESTILIZADAS
       // =========================================================================
+      function markOnboardingSeen() {
+        safeSetItem(ONBOARDING_KEY, '1');
+      }
+
       function openModal(id) {
         const el = document.getElementById(id);
         if (el) el.classList.add('open');
       }
 
+      function openInfoModal(isFirstAccess) {
+        const btn = document.getElementById('btnInfoConfirm');
+        if (btn) btn.textContent = isFirstAccess ? 'Entendi, começar' : 'Fechar';
+        openModal('infoModal');
+      }
+
       function closeModal(id) {
         const el = document.getElementById(id);
         if (el) el.classList.remove('open');
+        if (id === 'infoModal') markOnboardingSeen();
       }
 
       function openConfirm(title, message, onConfirm, okLabel) {
@@ -2218,6 +2575,34 @@
         openModal('parcelModal');
       }
 
+      function buildFixedStatusHtml(calc) {
+        const limit = Math.max(0, round2(calc.saldo));
+        if (calc.saldo < 0) {
+          return `<div class="status-bar status-err"><span>Saldo negativo (${fmtBRL(calc.saldo)}) • Sem limite disponível</span></div>`;
+        }
+        if (limit === 0) {
+          return `<div class="status-bar status-warn"><span>Saldo disponível: ${fmtBRL(0)} • Sem valor para dividir</span></div>`;
+        }
+        const diff = round2(limit - (calc.cota1 + calc.cota2));
+        if (Math.abs(diff) < 0.01) {
+          return `<div class="status-bar status-ok"><span>100% do saldo distribuído</span><span>Limite: ${fmtBRL(limit)}</span></div>`;
+        }
+        if (diff > 0) {
+          return `
+            <div class="status-bar status-warn">
+              <span>Não alocado: ${fmtBRL(diff)}</span>
+              <button type="button" class="btn btn-primary btn-sm" data-action="distribute-remaining">Distribuir restante</button>
+            </div>
+          `;
+        }
+        return `
+          <div class="status-bar status-err">
+            <span>Excede o saldo em ${fmtBRL(Math.abs(diff))}</span>
+            <button type="button" class="btn btn-danger btn-sm" data-action="fit-fixed-to-limit">Ajustar ao limite</button>
+          </div>
+        `;
+      }
+
       // =========================================================================
       // ATUALIZAÇÃO EM TEMPO REAL SEM PERDER FOCO (LIVE NUMBERS)
       // =========================================================================
@@ -2243,11 +2628,18 @@
 
         // Indicadores - Divisão e Pessoas
         const m = calc.m;
+        const fixedLimit = Math.max(0, round2(calc.saldo));
         setTxt('[data-live="div-summary"]', m.division.mode === 'fixed' ? 'Valores fixos' : `${m.division.pctP1}% / ${m.division.pctP2}%`);
+        setTxt('[data-live="div-quotas"]', `${fmtBRL(calc.cota1)} / ${fmtBRL(calc.cota2)}`);
         setTxt('[data-live="p1-cota"]', fmtBRL(calc.cota1));
         setTxt('[data-live="p2-cota"]', fmtBRL(calc.cota2));
         setTxt('[data-live="p1-pers-label"]', `Consumo pessoal (${m.personalP1.length}) • ${fmtBRL(calc.totalPersonal1)}`);
         setTxt('[data-live="p2-pers-label"]', `Consumo pessoal (${m.personalP2.length}) • ${fmtBRL(calc.totalPersonal2)}`);
+
+        const f1 = document.getElementById('inputDivFixed1');
+        const f2 = document.getElementById('inputDivFixed2');
+        if (f1) f1.max = String(fixedLimit);
+        if (f2) f2.max = String(fixedLimit);
 
         const p1Free = document.querySelector('[data-live="p1-free"]');
         if (p1Free) {
@@ -2263,19 +2655,7 @@
         // Status bar do modo fixo
         const statusHost = document.querySelector('[data-live="fixed-status-host"]');
         if (statusHost && m.division.mode === 'fixed') {
-          const diff = calc.saldo - (calc.cota1 + calc.cota2);
-          if (Math.abs(diff) < 0.01) {
-            statusHost.innerHTML = `<div class="status-bar status-ok"><span>100% do saldo distribuído</span></div>`;
-          } else if (diff > 0) {
-            statusHost.innerHTML = `
-              <div class="status-bar status-warn">
-                <span>Não alocado: ${fmtBRL(diff)}</span>
-                <button type="button" class="btn btn-primary btn-sm" data-action="distribute-remaining">Distribuir restante</button>
-              </div>
-            `;
-          } else {
-            statusHost.innerHTML = `<div class="status-bar status-err"><span>Excede o saldo em ${fmtBRL(Math.abs(diff))}</span></div>`;
-          }
+          statusHost.innerHTML = buildFixedStatusHtml(calc);
         }
       }
 
@@ -2316,23 +2696,8 @@
         const m = calc.m;
         const pctComp = calc.totalReceitas > 0 ? ((calc.totalDespesas / calc.totalReceitas) * 100).toFixed(1) : '0.0';
         const divSummary = m.division.mode === 'fixed' ? 'Valores fixos' : `${m.division.pctP1}% / ${m.division.pctP2}%`;
-
-        let fixedStatusHtml = '';
-        if (m.division.mode === 'fixed') {
-          const diff = calc.saldo - (calc.cota1 + calc.cota2);
-          if (Math.abs(diff) < 0.01) {
-            fixedStatusHtml = `<div class="status-bar status-ok"><span>100% do saldo distribuído</span></div>`;
-          } else if (diff > 0) {
-            fixedStatusHtml = `
-              <div class="status-bar status-warn">
-                <span>Não alocado: ${fmtBRL(diff)}</span>
-                <button type="button" class="btn btn-primary btn-sm" data-action="distribute-remaining">Distribuir restante</button>
-              </div>
-            `;
-          } else {
-            fixedStatusHtml = `<div class="status-bar status-err"><span>Excede o saldo em ${fmtBRL(Math.abs(diff))}</span></div>`;
-          }
-        }
+        const fixedLimit = Math.max(0, round2(calc.saldo));
+        const fixedStatusHtml = m.division.mode === 'fixed' ? buildFixedStatusHtml(calc) : '';
 
         const buildPersonCard = (key, name, cota, totalPersonal, livre, items) => {
           const isOpen = personalAccordionOpen[key];
@@ -2422,7 +2787,7 @@
             <div class="kpi-card">
               <span class="kpi-label">Divisão</span>
               <span class="kpi-value val-gold" style="font-size:15px;" data-live="div-summary">${divSummary}</span>
-              <span class="kpi-sub">${fmtBRL(calc.cota1)} / ${fmtBRL(calc.cota2)}</span>
+              <span class="kpi-sub" data-live="div-quotas">${fmtBRL(calc.cota1)} / ${fmtBRL(calc.cota2)}</span>
             </div>
           </div>
 
@@ -2443,30 +2808,35 @@
                 <div class="div-inputs-row">
                   <div class="field-group">
                     <label class="muted-note" for="inputDivPct1">${escapeHtml(state.person1Name)} (%)</label>
-                    <input id="inputDivPct1" type="number" step="1" min="0" max="100" class="input input-num" value="${m.division.pctP1}" />
+                    <input id="inputDivPct1" type="number" inputmode="decimal" step="1" min="0" max="100" class="input input-num" value="${m.division.pctP1}" data-last-valid="${m.division.pctP1}" />
                   </div>
                   <div class="field-group">
                     <label class="muted-note" for="inputDivPct2">${escapeHtml(state.person2Name)} (%)</label>
-                    <input id="inputDivPct2" type="number" step="1" min="0" max="100" class="input input-num" value="${m.division.pctP2}" />
+                    <input id="inputDivPct2" type="number" inputmode="decimal" step="1" min="0" max="100" class="input input-num" value="${m.division.pctP2}" data-last-valid="${m.division.pctP2}" />
                   </div>
                 </div>
                 <input id="sliderDivPct" type="range" min="0" max="100" step="1" value="${m.division.pctP1}" class="range-slider" aria-label="Proporção do casal" />
                 <div class="div-quick-row">
                   <button type="button" class="btn btn-secondary btn-sm" data-action="div-50-50">50 / 50</button>
                 </div>
-              ` : `
-                <div class="div-inputs-row">
-                  <div class="field-group">
-                    <label class="muted-note" for="inputDivFixed1">${escapeHtml(state.person1Name)} (R$)</label>
-                    <input id="inputDivFixed1" type="number" step="0.01" min="0" class="input input-num" value="${inputValAttr(m.division.fixedP1)}" placeholder="0,00" />
+              ` : (() => {
+                const fixedStr1 = (m.division.fixedP1 === 0 && m.division.fixedP2 === 0 && fixedLimit === 0) ? '' : String(m.division.fixedP1);
+                const fixedStr2 = (m.division.fixedP1 === 0 && m.division.fixedP2 === 0 && fixedLimit === 0) ? '' : String(m.division.fixedP2);
+                return `
+                  <div class="div-inputs-row">
+                    <div class="field-group">
+                      <label class="muted-note" for="inputDivFixed1">${escapeHtml(state.person1Name)} (R$)</label>
+                      <input id="inputDivFixed1" type="number" inputmode="decimal" step="0.01" min="0" max="${fixedLimit}" class="input input-num" value="${fixedStr1}" data-last-valid="${fixedStr1}" placeholder="0,00" />
+                    </div>
+                    <div class="field-group">
+                      <label class="muted-note" for="inputDivFixed2">${escapeHtml(state.person2Name)} (R$)</label>
+                      <input id="inputDivFixed2" type="number" inputmode="decimal" step="0.01" min="0" max="${fixedLimit}" class="input input-num" value="${fixedStr2}" data-last-valid="${fixedStr2}" placeholder="0,00" />
+                    </div>
                   </div>
-                  <div class="field-group">
-                    <label class="muted-note" for="inputDivFixed2">${escapeHtml(state.person2Name)} (R$)</label>
-                    <input id="inputDivFixed2" type="number" step="0.01" min="0" class="input input-num" value="${inputValAttr(m.division.fixedP2)}" placeholder="0,00" />
-                  </div>
-                </div>
-                <div data-live="fixed-status-host">${fixedStatusHtml}</div>
-              `}
+                  ${fixedLimit > 0 ? `<div class="div-quick-row"><button type="button" class="btn btn-secondary btn-sm" data-action="div-50-50">50 / 50</button></div>` : ''}
+                  <div data-live="fixed-status-host">${fixedStatusHtml}</div>
+                `;
+              })()}
             </div>
 
             <div class="person-cards">
@@ -2931,9 +3301,11 @@
         if (!box) return;
         const uri = getLogoUri();
         const isCustom = Boolean(state.customLogo);
+        const kind = getCustomLogoKind();
+        const cls = 'icon-preview-img' + (kind === 'png' ? ' is-custom-icon' : (kind === 'legacy' ? ' is-legacy-custom' : ''));
         box.innerHTML = `
           <div class="icon-preview-row">
-            <img src="${uri}" alt="Ícone atual" class="icon-preview-img" />
+            <img src="${uri}" alt="Ícone atual" class="${cls}" />
             <div>
               <div style="font-weight:700;font-size:14px;">Planejamento Financeiro</div>
               <div class="muted-note">Ícone do cabeçalho e do aplicativo</div>
@@ -3021,6 +3393,10 @@
       // EVENTOS (DELEGAÇÃO GLOBAL)
       // =========================================================================
       function bindEvents() {
+        document.getElementById('btnOpenInfo').addEventListener('click', () => {
+          openInfoModal(false);
+        });
+
         document.getElementById('btnOpenSettings').addEventListener('click', () => {
           renderSettingsLists();
           openModal('settingsModal');
@@ -3194,9 +3570,13 @@
             const newMode = btn.dataset.val;
             if (newMode === 'fixed' && m.division.mode !== 'fixed') {
               const calc = computeMonthStats(state.currentMonth);
-              if (calc && m.division.fixedP1 === 0 && m.division.fixedP2 === 0) {
-                m.division.fixedP1 = Number((calc.saldo * (m.division.pctP1 / 100)).toFixed(2));
-                m.division.fixedP2 = Number((calc.saldo * (m.division.pctP2 / 100)).toFixed(2));
+              const limit = calc ? Math.max(0, round2(calc.saldo)) : 0;
+              if (m.division.fixedP1 === 0 && m.division.fixedP2 === 0) {
+                m.division.fixedP1 = round2(limit * (m.division.pctP1 / 100));
+                m.division.fixedP2 = round2(Math.max(0, limit - m.division.fixedP1));
+              } else if (m.division.fixedP1 > limit || m.division.fixedP1 + m.division.fixedP2 > limit + 0.005) {
+                m.division.fixedP1 = Math.min(round2(m.division.fixedP1), limit);
+                m.division.fixedP2 = round2(Math.max(0, limit - m.division.fixedP1));
               }
             }
             m.division.mode = newMode;
@@ -3207,8 +3587,15 @@
           if (action === 'div-50-50') {
             const m = state.budgets[state.currentMonth];
             if (!m) return;
-            m.division.pctP1 = 50;
-            m.division.pctP2 = 50;
+            if (m.division.mode === 'fixed') {
+              const calc = computeMonthStats(state.currentMonth);
+              const limit = calc ? Math.max(0, round2(calc.saldo)) : 0;
+              m.division.fixedP1 = round2(limit / 2);
+              m.division.fixedP2 = round2(Math.max(0, limit - m.division.fixedP1));
+            } else {
+              m.division.pctP1 = 50;
+              m.division.pctP2 = 50;
+            }
             saveState();
             renderIndicadores();
             return;
@@ -3216,13 +3603,33 @@
           if (action === 'distribute-remaining') {
             const calc = computeMonthStats(state.currentMonth);
             if (!calc) return;
-            const diff = calc.saldo - (calc.cota1 + calc.cota2);
+            const limit = Math.max(0, round2(calc.saldo));
+            const diff = round2(limit - (calc.cota1 + calc.cota2));
             if (diff > 0) {
-              calc.m.division.fixedP1 = Number((calc.cota1 + diff / 2).toFixed(2));
-              calc.m.division.fixedP2 = Number((calc.cota2 + diff / 2).toFixed(2));
+              calc.m.division.fixedP1 = Math.min(limit, round2(calc.cota1 + diff / 2));
+              calc.m.division.fixedP2 = round2(Math.max(0, limit - calc.m.division.fixedP1));
               saveState();
               renderIndicadores();
             }
+            return;
+          }
+          if (action === 'fit-fixed-to-limit') {
+            const calc = computeMonthStats(state.currentMonth);
+            if (!calc) return;
+            const limit = Math.max(0, round2(calc.saldo));
+            const total = calc.cota1 + calc.cota2;
+            if (limit === 0) {
+              calc.m.division.fixedP1 = 0;
+              calc.m.division.fixedP2 = 0;
+            } else if (total > 0) {
+              calc.m.division.fixedP1 = Math.min(limit, round2(limit * (calc.cota1 / total)));
+              calc.m.division.fixedP2 = round2(Math.max(0, limit - calc.m.division.fixedP1));
+            } else {
+              calc.m.division.fixedP1 = round2(limit / 2);
+              calc.m.division.fixedP2 = round2(Math.max(0, limit - calc.m.division.fixedP1));
+            }
+            saveState();
+            renderIndicadores();
             return;
           }
           if (action === 'toggle-personal') {
@@ -3500,21 +3907,46 @@
           if (t.id === 'inputDivPct1' || t.id === 'inputDivPct2' || t.id === 'sliderDivPct') {
             const m = state.budgets[state.currentMonth];
             if (!m) return;
-            let p1 = m.division.pctP1;
-            if (t.id === 'inputDivPct2') {
-              const p2 = Math.max(0, Math.min(100, toNum(t.value)));
-              p1 = Number((100 - p2).toFixed(2));
-            } else {
-              p1 = Math.max(0, Math.min(100, toNum(t.value)));
-            }
-            m.division.pctP1 = p1;
-            m.division.pctP2 = Number((100 - p1).toFixed(2));
             const i1 = document.getElementById('inputDivPct1');
             const i2 = document.getElementById('inputDivPct2');
             const sl = document.getElementById('sliderDivPct');
-            if (i1 && t !== i1) i1.value = m.division.pctP1;
-            if (i2 && t !== i2) i2.value = m.division.pctP2;
-            if (sl && t !== sl) sl.value = m.division.pctP1;
+            if (t.id === 'sliderDivPct') {
+              const p1 = Math.max(0, Math.min(100, toNum(t.value)));
+              m.division.pctP1 = p1;
+              m.division.pctP2 = round2(100 - p1);
+              if (i1) { i1.value = String(m.division.pctP1); i1.dataset.lastValid = i1.value; }
+              if (i2) { i2.value = String(m.division.pctP2); i2.dataset.lastValid = i2.value; }
+              saveState();
+              refreshLiveNumbers();
+              return;
+            }
+            if (t.validity && t.validity.badInput) return;
+            const isP1 = t.id === 'inputDivPct1';
+            const rawStr = t.value;
+            const raw = rawStr === '' ? 0 : toNum(rawStr);
+            if (raw < 0 || raw > 100) {
+              const fallback = String(isP1 ? m.division.pctP1 : m.division.pctP2);
+              const dsLast = t.dataset.lastValid;
+              const restore = (dsLast !== undefined && dsLast !== '' && toNum(dsLast) >= 0 && toNum(dsLast) <= 100) ? dsLast : fallback;
+              t.value = restore;
+              t.dataset.lastValid = restore;
+              flashInputLimit(t);
+              if (raw > 100) showToast('O percentual máximo é 100%');
+              return;
+            }
+            const pVal = round2(raw);
+            if (isP1) {
+              m.division.pctP1 = pVal;
+              m.division.pctP2 = round2(100 - pVal);
+            } else {
+              m.division.pctP2 = pVal;
+              m.division.pctP1 = round2(100 - pVal);
+            }
+            t.dataset.lastValid = rawStr;
+            const other = isP1 ? i2 : i1;
+            const otherVal = isP1 ? m.division.pctP2 : m.division.pctP1;
+            if (other) { other.value = String(otherVal); other.dataset.lastValid = String(otherVal); }
+            if (sl) sl.value = String(m.division.pctP1);
             saveState();
             refreshLiveNumbers();
             return;
@@ -3523,14 +3955,79 @@
           if (t.id === 'inputDivFixed1' || t.id === 'inputDivFixed2') {
             const m = state.budgets[state.currentMonth];
             if (!m) return;
-            if (t.id === 'inputDivFixed1') m.division.fixedP1 = Math.max(0, toNum(t.value));
-            else m.division.fixedP2 = Math.max(0, toNum(t.value));
+            if (t.validity && t.validity.badInput) return;
+            const calc = computeMonthStats(state.currentMonth);
+            const limit = calc ? Math.max(0, round2(calc.saldo)) : 0;
+            const isP1 = t.id === 'inputDivFixed1';
+            const rawStr = t.value;
+            const raw = rawStr === '' ? 0 : toNum(rawStr);
+            const otherInput = document.getElementById(isP1 ? 'inputDivFixed2' : 'inputDivFixed1');
+
+            if (raw < 0 || raw > limit) {
+              const dsLast = t.dataset.lastValid;
+              let safeVal;
+              if (dsLast !== undefined && (dsLast === '' || (toNum(dsLast) >= 0 && toNum(dsLast) <= limit))) {
+                t.value = dsLast;
+                safeVal = round2(dsLast === '' ? 0 : toNum(dsLast));
+              } else {
+                safeVal = Math.min(limit, Math.max(0, round2(isP1 ? m.division.fixedP1 : m.division.fixedP2)));
+                t.value = (safeVal === 0 && limit === 0) ? '' : String(safeVal);
+                t.dataset.lastValid = t.value;
+              }
+              const safeOther = round2(Math.max(0, limit - safeVal));
+              m.division.fixedP1 = isP1 ? safeVal : safeOther;
+              m.division.fixedP2 = isP1 ? safeOther : safeVal;
+              if (otherInput) {
+                otherInput.value = (safeOther === 0 && limit === 0) ? '' : String(safeOther);
+                otherInput.dataset.lastValid = otherInput.value;
+              }
+              flashInputLimit(t);
+              if (raw > limit) {
+                showToast(limit > 0
+                  ? `Valor excede o limite disponível (${fmtBRL(limit)})`
+                  : 'Sem saldo disponível para distribuir');
+              }
+              saveState();
+              refreshLiveNumbers();
+              return;
+            }
+
+            const val = round2(raw);
+            const otherVal = round2(Math.max(0, limit - val));
+            m.division.fixedP1 = isP1 ? val : otherVal;
+            m.division.fixedP2 = isP1 ? otherVal : val;
+            t.dataset.lastValid = rawStr;
+            if (otherInput) {
+              otherInput.value = String(otherVal);
+              otherInput.dataset.lastValid = String(otherVal);
+            }
             saveState();
             refreshLiveNumbers();
           }
         });
 
-        // Change events (checkbox, renomear categoria)
+        // Teclas globais: Escape fecha o modal do topo; bloqueio de sinais/exponencial em divisão
+        document.addEventListener('keydown', (e) => {
+          if (e.key === 'Escape') {
+            const modalOrder = ['confirmModal', 'picklistModal', 'monthPickerModal', 'parcelModal', 'settingsModal', 'infoModal'];
+            for (let i = 0; i < modalOrder.length; i++) {
+              const id = modalOrder[i];
+              const el = document.getElementById(id);
+              if (el && el.classList.contains('open')) {
+                closeModal(id);
+                return;
+              }
+            }
+          }
+          const t = e.target;
+          if (t && (t.id === 'inputDivFixed1' || t.id === 'inputDivFixed2' || t.id === 'inputDivPct1' || t.id === 'inputDivPct2')) {
+            if (e.key === '-' || e.key === '+' || e.key === 'e' || e.key === 'E') {
+              e.preventDefault();
+            }
+          }
+        });
+
+        // Change events (checkbox, normalização de divisão, renomear categoria)
         document.addEventListener('change', (e) => {
           const t = e.target;
           if (!t) return;
@@ -3539,6 +4036,28 @@
             state.hideZeroCats = t.checked;
             saveState();
             renderIndicadores();
+            return;
+          }
+
+          if (t.id === 'inputDivFixed1' || t.id === 'inputDivFixed2') {
+            const m = state.budgets[state.currentMonth];
+            if (!m) return;
+            const calc = computeMonthStats(state.currentMonth);
+            const limit = calc ? Math.max(0, round2(calc.saldo)) : 0;
+            const isP1 = t.id === 'inputDivFixed1';
+            const val = round2(isP1 ? m.division.fixedP1 : m.division.fixedP2);
+            t.value = (val === 0 && limit === 0) ? '' : String(val);
+            t.dataset.lastValid = t.value;
+            return;
+          }
+
+          if (t.id === 'inputDivPct1' || t.id === 'inputDivPct2') {
+            const m = state.budgets[state.currentMonth];
+            if (!m) return;
+            const isP1 = t.id === 'inputDivPct1';
+            const val = round2(isP1 ? m.division.pctP1 : m.division.pctP2);
+            t.value = String(val);
+            t.dataset.lastValid = t.value;
             return;
           }
 
@@ -3572,6 +4091,9 @@
         applyTheme();
         applyLogoEverywhere();
         renderAll();
+        if (safeGetItem(ONBOARDING_KEY) !== '1') {
+          openInfoModal(true);
+        }
       }
 
       if (document.readyState === 'loading') {
